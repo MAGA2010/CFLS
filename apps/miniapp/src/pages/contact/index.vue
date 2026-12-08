@@ -3,7 +3,7 @@ import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
 import { publicApi } from '../../api'
 import ArticleDetail from '../../components/ArticleDetail.vue'
 import EmptyState from '../../components/EmptyState.vue'
-import PageContainer from '../../components/PageContainer.vue'
+import AppPageContainer from '../../components/PageContainer.vue'
 import { useResource } from '../../composables/useResource'
 
 const { state, load } = useResource(async () => {
@@ -18,9 +18,9 @@ onPullDownRefresh(async () => {
 </script>
 
 <template>
-  <PageContainer title="联系我们" back>
+  <AppPageContainer title="联系我们" back>
     <EmptyState v-if="state.status === 'ready' && !state.data" kind="pending-school" />
     <ArticleDetail v-else-if="state.status !== 'ready'" :state="state" @retry="load" />
     <ArticleDetail v-else-if="state.data" :state="{ status: 'ready', data: state.data }" @retry="load" />
-  </PageContainer>
+  </AppPageContainer>
 </template>

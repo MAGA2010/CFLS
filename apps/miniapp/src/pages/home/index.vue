@@ -3,7 +3,7 @@ import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
 import { canSubmitInquiry, publicApi } from '../../api'
 import AppButton from '../../components/AppButton.vue'
 import HomeSection from '../../components/HomeSection.vue'
-import PageContainer from '../../components/PageContainer.vue'
+import AppPageContainer from '../../components/PageContainer.vue'
 import { useResource } from '../../composables/useResource'
 import { openDetail, openList, route, type ContentFilter } from '../../lib/routes'
 
@@ -33,7 +33,7 @@ const showInquiry = () => uni.navigateTo({ url: route.inquiry })
 </script>
 
 <template>
-  <PageContainer title="校园指南">
+  <AppPageContainer title="校园指南">
     <view class="home">
       <view class="school-intro">
         <view class="school-illustration" aria-hidden="true">
@@ -77,7 +77,7 @@ const showInquiry = () => uni.navigateTo({ url: route.inquiry })
         <!-- #endif -->
       </HomeSection>
     </view>
-  </PageContainer>
+  </AppPageContainer>
 </template>
 
 <style scoped lang="scss">

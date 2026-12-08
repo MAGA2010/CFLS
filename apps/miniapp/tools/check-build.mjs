@@ -15,6 +15,9 @@ assert.deepEqual(new Set(app.pages), new Set(inquiry ? [...required, inquiryPath
 assert.equal(existsSync(join(dir, inquiryPath + '.wxml')), inquiry)
 for (const page of app.pages) {
   for (const extension of ['js', 'json', 'wxml']) assert(existsSync(join(dir, `${page}.${extension}`)), page)
+  const pageConfig = JSON.parse(await readFile(join(dir, `${page}.json`), 'utf8'))
+  assert(!Object.hasOwn(pageConfig.usingComponents ?? {}, 'page-container'),
+    `${page}.json must not shadow the built-in WeChat page-container component`)
 }
 for (const { pagePath, iconPath, selectedIconPath } of app.tabBar.list) {
   assert(app.pages.includes(pagePath))

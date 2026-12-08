@@ -8,7 +8,7 @@ import type { InquiryResult } from '../../api/public'
 import AppButton from '../../components/AppButton.vue'
 import ErrorState from '../../components/ErrorState.vue'
 import FormField from '../../components/FormField.vue'
-import PageContainer from '../../components/PageContainer.vue'
+import AppPageContainer from '../../components/PageContainer.vue'
 import { useIdempotentSubmit } from '../../composables/useIdempotentSubmit'
 import {
   emptyInquiry, mapInquiryErrors, toInquiryRequest, validateInquiry,
@@ -78,7 +78,7 @@ onUnload(() => {
 </script>
 
 <template>
-  <PageContainer title="测试咨询" back>
+  <AppPageContainer title="测试咨询" back>
     <view v-if="!canSubmitInquiry" class="notice">
       <text>测试咨询暂未开放</text>
       <AppButton text="返回" type="plain" @tap="goBackOrHome" />
@@ -146,7 +146,7 @@ onUnload(() => {
         <AppButton v-else :text="submitting ? '正在提交' : '提交测试咨询'" :loading="submitting" type="primary" @tap="submit" />
       </view>
     </view>
-  </PageContainer>
+  </AppPageContainer>
 </template>
 
 <style scoped lang="scss">
@@ -188,8 +188,9 @@ onUnload(() => {
 .control {
   box-sizing: border-box;
   width: 100%;
+  height: $tap-min-height;
   min-height: $tap-min-height;
-  padding: $space-2;
+  padding: 0 $space-2;
   border: $border-hairline solid $border;
   border-radius: $radius-md;
   background: $bg-page;
@@ -197,5 +198,5 @@ onUnload(() => {
   font-size: calc(#{$font-body} * var(--cfls-font-scale, 1));
   line-height: $leading-body;
 }
-.message { height: 180rpx; }
+.message { height: 180rpx; padding: $space-2; }
 </style>

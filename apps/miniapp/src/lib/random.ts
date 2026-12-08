@@ -1,22 +1,29 @@
 export async function createUuid(): Promise<string> {
   const bytes = new Uint8Array(16)
-  if (typeof wx !== 'undefined') {
-    const buffer = await new Promise<ArrayBuffer>((resolve, reject) => {
-      const failure = new Error('Random values unavailable.')
-      const timer = setTimeout(() => reject(failure), 3_000)
-      try {
-        wx.getRandomValues({
-          length: bytes.length,
-          success: ({ randomValues }) => { clearTimeout(timer); resolve(randomValues) },
-          fail: () => { clearTimeout(timer); reject(failure) },
-        })
-      } catch {
-        clearTimeout(timer)
-        reject(failure)
-      }
-    })
-    bytes.set(new Uint8Array(buffer))
-  } else {
+  let filled = false
+  if (typeof wx !== 'undefined' && typeof wx.getRandomValues === 'function') {
+    try {
+      const buffer = await new Promise<ArrayBuffer>((resolve, reject) => {
+        const failure = new Error('Random values unavailable.')
+        const timer = setTimeout(() => reject(failure), 3_000)
+        try {
+          wx.getRandomValues({
+            length: bytes.length,
+            success: ({ randomValues }) => { clearTimeout(timer); resolve(randomValues) },
+            fail: () => { clearTimeout(timer); reject(failure) },
+          })
+        } catch {
+          clearTimeout(timer)
+          reject(failure)
+        }
+      })
+      bytes.set(new Uint8Array(buffer))
+      filled = true
+    } catch (error) {
+      if (typeof globalThis.crypto?.getRandomValues !== 'function') throw error
+    }
+  }
+  if (!filled) {
     globalThis.crypto.getRandomValues(bytes)
   }
   bytes[6] = (bytes[6] & 0x0f) | 0x40

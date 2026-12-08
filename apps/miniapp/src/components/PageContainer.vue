@@ -10,12 +10,12 @@ let trailing = 0
 let minHeight = 44
 let fontScale = 1
 // #ifdef MP-WEIXIN
-const windowInfo = wx.getWindowInfo()
-const menu = wx.getMenuButtonBoundingClientRect()
-top = menu.top || windowInfo.statusBarHeight || 0
-trailing = menu.left > 0 ? windowInfo.windowWidth - menu.left + 8 : 0
-minHeight = Math.max(44, menu.height)
-const systemSize = wx.getAppBaseInfo().fontSizeSetting ?? 16
+const windowInfo = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : undefined
+const menu = typeof wx.getMenuButtonBoundingClientRect === 'function' ? wx.getMenuButtonBoundingClientRect() : undefined
+top = menu?.top || windowInfo?.statusBarHeight || 0
+trailing = menu && menu.left > 0 && windowInfo ? windowInfo.windowWidth - menu.left + 8 : 0
+minHeight = Math.max(44, menu?.height ?? 0)
+const systemSize = (typeof wx.getAppBaseInfo === 'function' ? wx.getAppBaseInfo().fontSizeSetting : undefined) ?? 16
 if (systemSize > 16) fontScale = Math.min(systemSize / 16, 2)
 // #endif
 

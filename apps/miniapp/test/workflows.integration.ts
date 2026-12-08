@@ -9,6 +9,7 @@ import { toInquiryRequest } from '../src/lib/inquiry'
 
 const origin = process.env.CFLS_B_API_URL
 const seedFile = process.env.CFLS_B_SEED_FILE
+const trustedOrigin = process.env.CFLS_B_ORIGIN || 'http://127.0.0.1:5173'
 if (!origin || !seedFile) throw new Error('Set CFLS_B_API_URL and CFLS_B_SEED_FILE for a synthetic test environment.')
 const seedOutput = readFileSync(seedFile, 'utf8')
 const { credentials } = JSON.parse(seedOutput.slice(seedOutput.indexOf('{'))) as {
@@ -32,7 +33,7 @@ const api = createPublicApi(createClient({ baseUrl: origin, transport: http }), 
 async function login(role: keyof typeof credentials) {
   const response = await fetch(origin + '/v1/admin/sessions', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', Origin: trustedOrigin },
     body: JSON.stringify({ username: 'demo-' + role, password: credentials[role] }),
   })
   expect(response.status).toBe(200)

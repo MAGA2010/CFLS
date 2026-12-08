@@ -21,7 +21,7 @@ function tap() {
     :disabled="disabled || loading"
     :aria-busy="loading"
     hover-class="button-pressed"
-    @tap="tap"
+    @tap.stop="tap"
   >{{ text }}</button>
 </template>
 

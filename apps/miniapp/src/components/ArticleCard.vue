@@ -10,7 +10,7 @@ const timestamp = computed(() => formatLocalTime(props.article.publishedAt))
 </script>
 
 <template>
-  <button class="article-card" hover-class="card-pressed" :aria-label="article.title" @tap="emit('tap', article.id)">
+  <button class="article-card" hover-class="card-pressed" :aria-label="article.title" @tap.stop="emit('tap', article.id)">
     <view class="article-copy">
       <text class="article-title">{{ article.title }}</text>
       <text v-if="article.summary" class="article-summary">{{ article.summary }}</text>

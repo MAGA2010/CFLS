@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import PageContainer from '../../components/PageContainer.vue'
+import AppPageContainer from '../../components/PageContainer.vue'
 import { catalogGroups, openList } from '../../lib/routes'
 </script>
 
 <template>
-  <PageContainer title="栏目">
+  <AppPageContainer title="栏目">
     <view class="catalog">
       <view v-for="group in catalogGroups" :key="group.type" class="catalog-group">
         <text class="group-title">{{ group.title }}</text>
@@ -22,7 +22,7 @@ import { catalogGroups, openList } from '../../lib/routes'
         </view>
       </view>
     </view>
-  </PageContainer>
+  </AppPageContainer>
 </template>
 
 <style scoped lang="scss">
