@@ -4,7 +4,6 @@ import { onLoad } from '@dcloudio/uni-app'
 import { publicApi } from '../../api'
 import type { ContentType } from '../../api/public'
 import ArticleCard from '../../components/ArticleCard.vue'
-import EmptyState from '../../components/EmptyState.vue'
 import ErrorState from '../../components/ErrorState.vue'
 import LoadingSkeleton from '../../components/LoadingSkeleton.vue'
 import AppPageContainer from '../../components/PageContainer.vue'
@@ -118,7 +117,6 @@ onLoad((options) => {
             @tap="open"
           />
         </view>
-        <EmptyState v-else-if="noResults" kind="no-content" />
         <view v-if="noResults" class="search-empty-hint">
           <text>没有找到与“{{ keyword }}”匹配的已发布内容，可尝试更短的关键词。</text>
         </view>

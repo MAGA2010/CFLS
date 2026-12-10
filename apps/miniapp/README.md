@@ -111,9 +111,14 @@ GitHub Actions（`.github/workflows/miniapp-ci.yml`）已自动启动 PostgreSQL
 1. 先按仓库根目录 README 启动本地后端与合成种子数据（默认监听 `http://127.0.0.1:3000`，确保 `INQUIRY_ENABLED=true`）。
 2. 运行上方 `pnpm build:staging` 生成 `apps/miniapp/dist/staging/mp-weixin`（或 `pnpm dev:mp-weixin` 生成 `dist/dev/mp-weixin`）。
 3. 打开微信开发者工具 → **导入项目** → 选择 `apps/miniapp/dist/staging/mp-weixin`（或 `dist/dev/mp-weixin`）。
-4. AppID 可直接使用测试号或游客模式（`touristappid`，模拟器联调无需正式 AppID）。
-5. 仅在本地联调阶段，点击右上角 **详情 → 本地设置 → 勾选「不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书」**。
+4. AppID 使用 IDE 创建项目时的 **测试号**（自动分配，如 `wxfa82394d1b862974`）。不要用 `touristappid` 导入：
+   CLI/项目配置会以 `CLI_INVALID_APPID` 拒绝游客 AppID（2026-12-10 实测）。
+5. 本地联调必须关闭域名校验：**详情 → 本地设置 → 勾选「不校验合法域名…」**。若通过 CLI/自动化打开，
+   还需把 `project.private.config.json` 的 `setting.urlCheck` 置为 `false`，否则 `wx.request` 报
+   `url not in domain list`。
 6. 在模拟器内按首页、栏目、新闻列表/详情、搜索、内容详情、学生会、联系我们、测试咨询顺序走查。
+7. 2026-12-10 已用测试号 + miniprogram-automator 完成模拟器走查与 390px 横向溢出实测，记录见
+   [`docs/evidence/wechat-devtools/wechat-devtools-report-20261210.md`](docs/evidence/wechat-devtools/wechat-devtools-report-20261210.md)。
 
 ## 受控内容块
 
@@ -132,7 +137,7 @@ OpenAPI 内容块 schema**，细节见 [`docs/内容块渲染协议-候选v1.md`
 | 正式内容块 schema | **阻塞（等待 A 契约 v3）** | 现按候选协议渲染；A 发布后需对齐并重新生成类型 |
 | 学生会 动态/通知/招新 category | **待 A 确认** | 页面按真实接口请求，空时显示空态；不伪造内容 |
 | 联系我们渠道数据 | **待学校确认** | 地址/电话/坐标/公众号均未确认，页面不渲染可点击拨号或导航 |
-| 微信开发者工具走查 | **未执行** | 本机未安装微信开发者工具，无截图证据；H5 截图不能替代 |
+| 微信开发者工具走查 | **部分完成（模拟器已走查）** | 2026-12-10 晚使用测试号 + miniprogram-automator 完成 10 页走查、404/空态/搜索态截图与 390px 横向溢出实测（`docs/evidence/wechat-devtools/`）；375px / 系统最大字体 / 原生分享面板 / `wx.addPhoneCalendar` 真机路径仍未验证 |
 | 真机验证（iOS/Android） | **未执行** | 缺测试号/体验版/设备 |
 | 原生 PostgreSQL 16 CI | **未在本地执行** | 本地用 PGlite（Postgres 16 兼容）跑集成测试；真实 PG16 CI 需推送权限，当前 GitHub 认证不可用 |
 | 依赖审计 | 2 条 dev-only high | 见下方说明，未虚报为零告警 |

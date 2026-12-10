@@ -79,32 +79,34 @@ onPullDownRefresh(async () => {
         </view>
       </scroll-view>
 
-      <view v-for="segment in segments" v-show="active === segment.key" :key="segment.key" class="segment">
-        <text v-if="segment.note" class="segment-note" role="status">{{ segment.note }}</text>
-        <LoadingSkeleton v-if="segment.resource.state.value.status === 'loading'" variant="list" />
-        <ErrorState
-          v-else-if="segment.resource.state.value.status === 'error'"
-          :error="segment.resource.state.value.error"
-          @retry="segment.resource.load"
-        />
-        <template v-else-if="segment.resource.state.value.status === 'ready'">
-          <view v-if="segment.resource.state.value.data.length" class="segment-list">
-            <ArticleCard
-              v-for="article in segment.resource.state.value.data"
-              :key="article.id"
-              :article="article"
-              @tap="openArticle"
-            />
-          </view>
-          <EmptyState v-else :kind="segment.empty" />
-          <button
-            v-if="segment.resource.state.value.data.length"
-            class="segment-all"
-            hover-class="tab-pressed"
-            @tap="openAll"
-          >查看全部{{ segment.title }}</button>
+      <template v-for="segment in segments" :key="segment.key">
+        <view v-if="active === segment.key" class="segment">
+          <text v-if="segment.note" class="segment-note" role="status">{{ segment.note }}</text>
+          <LoadingSkeleton v-if="segment.resource.state.value.status === 'loading'" variant="list" />
+          <ErrorState
+            v-else-if="segment.resource.state.value.status === 'error'"
+            :error="segment.resource.state.value.error"
+            @retry="segment.resource.load"
+          />
+          <template v-else-if="segment.resource.state.value.status === 'ready'">
+            <view v-if="segment.resource.state.value.data.length" class="segment-list">
+              <ArticleCard
+                v-for="article in segment.resource.state.value.data"
+                :key="article.id"
+                :article="article"
+                @tap="openArticle"
+              />
+            </view>
+            <EmptyState v-else :kind="segment.empty" />
+            <button
+              v-if="segment.resource.state.value.data.length"
+              class="segment-all"
+              hover-class="tab-pressed"
+              @tap="openAll"
+            >查看全部{{ segment.title }}</button>
         </template>
       </view>
+      </template>
 
       <view class="union-blocked" role="status">
         <text class="blocked-title">意见反馈与联系</text>
