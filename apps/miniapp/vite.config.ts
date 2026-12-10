@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => {
         scss: { additionalData: `${sassTokens}\n`, silenceDeprecations: ['legacy-js-api'] },
       },
     },
-    server: { host: '127.0.0.1', port: 5173, strictPort: true },
+    // H5 仅用于本地开发与演示：固定 5174，避免与管理后台（5173）冲突。
+    server: { host: '127.0.0.1', port: 5174, strictPort: true },
   }
 })

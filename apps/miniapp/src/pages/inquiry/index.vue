@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, shallowRef } from 'vue'
-import { onUnload } from '@dcloudio/uni-app'
+import { onLoad, onUnload } from '@dcloudio/uni-app'
 import { canSubmitInquiry, publicApi } from '../../api'
 import type { ClientError } from '../../api/client'
 import { inquiryKinds, inquiryLimits } from '../../api/generated'
@@ -67,6 +67,12 @@ async function submit() {
     }
   }
 }
+
+// 首页“预约参观”通过 ?kind=visit 复用同一套测试咨询流程。
+onLoad((options) => {
+  const kind = inquiryKinds.find((value) => value === options?.kind)
+  if (kind) form.kind = kind
+})
 
 onUnload(() => {
   machine.dispose()

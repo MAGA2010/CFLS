@@ -7,6 +7,8 @@ export const route = {
   newsDetail: '/pages/news/detail',
   contentList: '/pages/content/list',
   contentDetail: '/pages/content/detail',
+  search: '/pages/search/index',
+  studentUnion: '/pages/student-union/index',
   inquiry: '/pages/inquiry/index',
   contact: '/pages/contact/index',
 } as const
@@ -55,7 +57,7 @@ export const catalogGroups = [
     [23, 'facilities', '校园设施'],
   ]),
   group('student_union', '学生会', [
-    [null, 'overview', '学生会简介与动态'],
+    [null, 'overview', '学生会专区'],
   ]),
   group('news', '校园新闻', [
     [24, 'updates', '新闻、活动与通知'],
@@ -78,6 +80,13 @@ export function getListContext(options?: Record<string, unknown>): (ContentFilte
 export function listUrl({ type, category }: ContentFilter): string {
   if (type === 'news') return route.news
   if (type === 'contact') return route.contact
+  if (type === 'student_union') return route.studentUnion
+  const query = category ? `&category=${encodeURIComponent(category)}` : ''
+  return `${route.contentList}?type=${encodeURIComponent(type)}${query}`
+}
+
+/** 学生会分段等场景需要直接打开某个 category 的列表页。 */
+export function contentListUrl({ type, category }: ContentFilter): string {
   const query = category ? `&category=${encodeURIComponent(category)}` : ''
   return `${route.contentList}?type=${encodeURIComponent(type)}${query}`
 }
@@ -94,6 +103,10 @@ export function openList(filter: ContentFilter) {
 
 export function openDetail(id: string, news = false) {
   uni.navigateTo({ url: detailUrl(id, news) })
+}
+
+export function openSearch() {
+  uni.navigateTo({ url: route.search })
 }
 
 const goHome = () => uni.switchTab({ url: route.home })

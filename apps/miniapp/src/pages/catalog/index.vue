@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import AppPageContainer from '../../components/PageContainer.vue'
-import { catalogGroups, openList } from '../../lib/routes'
+import { catalogGroups, openList, openSearch } from '../../lib/routes'
 </script>
 
 <template>
   <AppPageContainer title="栏目">
     <view class="catalog">
+      <button class="catalog-search" hover-class="catalog-pressed" @tap="openSearch">
+        搜索标题或摘要
+      </button>
       <view v-for="group in catalogGroups" :key="group.type" class="catalog-group">
         <text class="group-title">{{ group.title }}</text>
         <view class="group-entries">
@@ -27,6 +30,19 @@ import { catalogGroups, openList } from '../../lib/routes'
 
 <style scoped lang="scss">
 .catalog { display: flex; flex-direction: column; gap: $space-4; }
+.catalog-search {
+  width: 100%;
+  min-height: $tap-min-height;
+  margin: 0;
+  padding: 0 $space-3;
+  border: $border-hairline solid $border;
+  border-radius: $radius-md;
+  background: $surface;
+  color: $text-secondary;
+  font-size: calc(#{$font-body} * var(--cfls-font-scale, 1));
+  line-height: 1.4;
+  text-align: left;
+}
 .catalog-group { display: flex; flex-direction: column; gap: $space-2; }
 .group-title {
   font-size: calc(#{$font-title} * var(--cfls-font-scale, 1));
