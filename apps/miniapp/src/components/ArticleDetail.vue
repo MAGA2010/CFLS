@@ -2,6 +2,7 @@
 import type { ContentSummary } from '../api/public'
 import type { ResourceState } from '../composables/useResource'
 import { formatLocalTime } from '../lib/time'
+import ArticleBody from './ArticleBody.vue'
 import ErrorState from './ErrorState.vue'
 import LoadingSkeleton from './LoadingSkeleton.vue'
 import SafeImage from './SafeImage.vue'
@@ -20,7 +21,7 @@ const emit = defineEmits<{ retry: [] }>()
       <text v-if="state.data.isDemo" class="detail-demo">合成示例</text>
     </view>
     <SafeImage ratio="2:1" />
-    <text class="detail-body" user-select>{{ state.data.body }}</text>
+    <ArticleBody :body="state.data.body" />
   </view>
 </template>
 
@@ -52,12 +53,4 @@ const emit = defineEmits<{ retry: [] }>()
   font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
 }
 .detail-demo { color: $brand-ink; }
-.detail-body {
-  min-width: 0;
-  font-size: calc(#{$font-body} * var(--cfls-font-scale, 1));
-  line-height: $leading-body;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  white-space: pre-wrap;
-}
 </style>
