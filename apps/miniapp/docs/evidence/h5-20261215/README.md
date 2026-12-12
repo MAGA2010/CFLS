@@ -32,3 +32,10 @@ CFLS_B_SEED_FILE=/tmp/cfls-b-seed.json node tools/h5-audit.mjs --start-dev
 ```
 
 该脚本会输出同结构的 JSON 与逐条截图；本次证据的字段与脚本输出保持一致。
+
+## 后续：CDP 实跑证据
+
+负责人已在本机终端实跑 `tools/h5-audit.mjs`，真实 CDP 产物（含截图，仓库收录 13 张代表性子集）在
+[`../h5-20261215-cdp/`](../h5-20261215-cdp/)。本目录保留为「沙箱无法启动 Chromium」时的采集记录，两份证据场景一致。
+
+> 注意：脚本默认 `--out docs/evidence/h5-20261215`，复跑会**覆盖**本目录；请显式指定 `--out`。

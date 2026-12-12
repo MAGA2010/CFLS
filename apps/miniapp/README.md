@@ -79,12 +79,14 @@ CFLS_B_ORIGIN=http://127.0.0.1:5174 \
 node tools/verify-baseline.mjs            # 可加 --no-install / --skip-integration / --continue
 
 # H5 适配巡检：页面 × 视口 × 场景（正常 / 长标题 / 无图 / 空数据 / 错误态），零依赖 CDP
-CFLS_B_SEED_FILE=/tmp/cfls-b-seed.json node tools/h5-audit.mjs --start-dev
+# 注意：默认 --out docs/evidence/h5-20261215 会覆盖已提交证据，复跑请显式指定 --out
+CFLS_B_SEED_FILE=/tmp/cfls-b-seed.json node tools/h5-audit.mjs --start-dev --out docs/evidence/h5-<日期>
 ```
 
 - `tools/verify-baseline.mjs`：缺少 `CFLS_B_API_URL` / `CFLS_B_SEED_FILE` 时明确 FAIL，不会静默跳过集成测试。
-- `tools/h5-audit.mjs`：需要可启动的系统 Chrome（`--chrome` 或 `CHROME_PATH`）；输出 `docs/evidence/h5-<日期>/`
-  下的 JSON 与逐条截图，并采集首页业务请求数（BX-601）。**它只产出 H5 证据，不覆盖微信端、真机与系统最大字体。**
+- `tools/h5-audit.mjs`：需要可启动的系统 Chrome（`--chrome` 或 `CHROME_PATH`）；输出 `--out` 目录下的 JSON 与逐条截图，
+  并采集首页业务请求数（BX-601）。有后置动作的条目（如网络错误后点击「重试」）会在动作后再存一张 `-after` 截图。
+  **它只产出 H5 证据，不覆盖微信端、真机与系统最大字体。**
 
 ## H5 本地演示（仅开发/演示，不等于微信验收）
 

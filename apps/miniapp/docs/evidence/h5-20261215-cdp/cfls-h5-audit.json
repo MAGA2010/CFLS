@@ -1,0 +1,2103 @@
+{
+  "tool": "apps/miniapp/tools/h5-audit.mjs",
+  "capturedAt": "2026-12-12T05:51:01.119Z",
+  "git": {
+    "commit": "1a6a62bf2ee248ff632b2b4fc4d81470c4abf380",
+    "branch": "feat/b-wp4-delivery"
+  },
+  "environment": {
+    "h5": "http://127.0.0.1:5174 (vite dev server, unminified; NOT the WeChat production package)",
+    "api": "http://127.0.0.1:3000 (local synthetic API on PGlite, a Postgres 16 compatible layer, not a native PostgreSQL 16 server)",
+    "browser": "Chrome/158.0.8127.108",
+    "node": "v22.23.2",
+    "viewports": [
+      {
+        "width": 375,
+        "height": 844,
+        "deviceScaleFactor": 2,
+        "mobile": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 2,
+        "mobile": true
+      }
+    ],
+    "screenshotFormat": "png",
+    "scenarios": [
+      "normal",
+      "long-title",
+      "no-image",
+      "empty",
+      "error"
+    ]
+  },
+  "fixtures": {
+    "longTitle": {
+      "id": "8066d635-8b28-4552-a86b-e3b0e65de88d",
+      "title": "长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断"
+    },
+    "longContent": {
+      "id": "262cba4a-25ec-43c4-ba19-b2c3998dda0f",
+      "title": "长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断"
+    },
+    "noImage": {
+      "id": "f6cfd8f6-986b-4def-ac39-7cb1d084020a",
+      "title": "无图巡检 d565faa2"
+    },
+    "emptyCategory": [
+      "school",
+      "head_message"
+    ],
+    "emptyKeyword": "巡检空结果a223d8b8",
+    "cleanup": "all published fixtures are unpublished in a finally block"
+  },
+  "summary": {
+    "entries": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "pageOverflow": [],
+    "homeBusinessRequests": [
+      {
+        "viewport": 375,
+        "businessGet": 7
+      },
+      {
+        "viewport": 390,
+        "businessGet": 7
+      }
+    ]
+  },
+  "notVerified": [
+    "WeChat runtime (375px, system maximum font, first paint, native sharing, wx.addPhoneCalendar)",
+    "Real devices and the WeChat developer tools simulator",
+    "The H5 dev server is unminified; its timings do not represent the WeChat production package",
+    "System font scaling: the font scale variable is only computed under MP-WEIXIN, so H5 always renders at scale 1"
+  ],
+  "entries": [
+    {
+      "scenario": "normal",
+      "page": "home",
+      "path": "/pages/home/index",
+      "viewport": 375,
+      "expect": [
+        "最新新闻",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-view",
+          "cls": "hero-orbit hero-orbit-large",
+          "right": 437,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "uni-view",
+          "cls": "hero-orbit hero-orbit-small",
+          "right": 418,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 1388,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "校园指南 测试环境·合成数据 成都外国语学校 国际部 测试环境演示页面 · 内容以已发布数据为准 搜索 浏览栏目 通知 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:50 学校介绍 课程体系 升学指导 招生信息 校园生活 学生会 校园新闻 联系我们 最新新闻 全部新闻 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标",
+      "location": "/#/pages/home/index",
+      "apiRequests": {
+        "total": 99,
+        "apiTotal": 14,
+        "apiGet": 7,
+        "apiPost": 0,
+        "apiOptions": 7,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=3",
+          "GET /v1/public/contents?type=news&page=1&pageSize=3",
+          "GET /v1/public/contents?type=school&category=overview&page=1&pageSize=1",
+          "GET /v1/public/contents?type=academics&page=1&pageSize=1",
+          "GET /v1/public/contents?type=outcomes&page=1&pageSize=1",
+          "GET /v1/public/contents?type=campus&page=1&pageSize=1",
+          "GET /v1/public/contents?type=student_union&page=1&pageSize=1",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=school&category=overview&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=academics&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=outcomes&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=campus&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=student_union&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=1"
+        ]
+      },
+      "expectFound": true,
+      "paint": {
+        "firstContentfulPaint": 128,
+        "domContentLoaded": 123,
+        "load": 124
+      },
+      "homeBusinessRequests": 7,
+      "screenshot": "cfls-h5-375-normal-home.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "catalog",
+      "path": "/pages/catalog/index",
+      "viewport": 375,
+      "expect": [
+        "搜索标题或摘要",
+        "课程体系"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "栏目 测试环境·合成数据 搜索标题或摘要 学校介绍 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 课程体系 课程体系总览 基础课程 AP 课程 A-Level 课程 学科目录 校历 升学指导 升学指导体系 升学去向与成就 招生信息 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 校园生活 社团、体育与艺术 寄宿、餐饮与健康 校园设施 学生会 学生会专区 校园新闻 新闻、活动与通知 联系学校 联系我们 首页 栏目 新闻",
+      "location": "/#/pages/catalog/index",
+      "apiRequests": {
+        "total": 63,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-catalog.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 375,
+      "expect": [
+        "搜索内容",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 89,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-news-list.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=bb124a36-7f0f-40f0-8699-01c15a8aba9f",
+      "viewport": 375,
+      "expect": [
+        "新闻详情",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 合成新闻：联调通知一 2026-12-11 21:34 合成示例 这是一条合成新闻。",
+      "location": "/#/pages/news/detail?id=bb124a36-7f0f-40f0-8699-01c15a8aba9f",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/bb124a36-7f0f-40f0-8699-01c15a8aba9f",
+          "OPTIONS /v1/public/contents/bb124a36-7f0f-40f0-8699-01c15a8aba9f"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-news-detail.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-list",
+      "path": "/pages/content/list?type=admissions",
+      "viewport": 375,
+      "expect": [
+        "招生信息",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 389,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 484,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 567,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 663,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "招生信息 测试环境·合成数据 搜索内容 全部 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 测试咨询 合成：招生常见问题 用于测试招生栏目。 2026-12-11 21:31 合成示例 没有更多了",
+      "location": "/#/pages/content/list?type=admissions",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-content-list.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=f3288b64-2ce2-4672-b7d8-856c8ec3fd09",
+      "viewport": 375,
+      "expect": [
+        "内容详情",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 合成：招生常见问题 2026-12-11 21:31 合成示例 合成招生问答。",
+      "location": "/#/pages/content/detail?id=f3288b64-2ce2-4672-b7d8-856c8ec3fd09",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/f3288b64-2ce2-4672-b7d8-856c8ec3fd09",
+          "OPTIONS /v1/public/contents/f3288b64-2ce2-4672-b7d8-856c8ec3fd09"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-content-detail.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "search",
+      "path": "/pages/search/index",
+      "viewport": 375,
+      "expect": [
+        "输入关键词开始搜索",
+        "当前为客户端检索"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 399,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 469,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 528,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 611,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 694,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 搜索标题或摘要 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 输入关键词开始搜索 在 8 个内容类型各自最新一页中检索标题与摘要。 当前为客户端检索：服务端搜索接口尚未提供，结果仅覆盖已加载范围。",
+      "location": "/#/pages/search/index",
+      "apiRequests": {
+        "total": 81,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-search.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "search-result",
+      "path": "/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "viewport": 375,
+      "expect": [
+        "找到",
+        "条相关内容",
+        "已检查"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 399,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 469,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 528,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 611,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 694,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 找到 12 条相关内容 已检查 13 条已发布内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标",
+      "location": "/#/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "apiRequests": {
+        "total": 95,
+        "apiTotal": 14,
+        "apiGet": 8,
+        "apiPost": 0,
+        "apiOptions": 6,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=school&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=academics&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=campus&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=contact&page=1&pageSize=20",
+          "GET /v1/public/contents?type=school&page=1&pageSize=20",
+          "GET /v1/public/contents?type=academics&page=1&pageSize=20",
+          "GET /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "GET /v1/public/contents?type=campus&page=1&pageSize=20",
+          "GET /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=contact&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-search-result.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "student-union",
+      "path": "/pages/student-union/index",
+      "viewport": 375,
+      "expect": [
+        "学生会专区",
+        "合成：学生会"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "学生会 测试环境·合成数据 学生会专区 简介、动态、通知与招新分开展示，内容均来自已发布数据。 简介 动态 通知 招新 合成：学生会 用于测试学生会栏目。 2026-12-11 21:35 合成示例 查看全部简介 意见反馈与联系 如需联系学生会，请通过“联系我们”页面的已发布渠道；当前未提供在线收集表单。 本页为测试环境页面，所有示例内容均为合成数据。",
+      "location": "/#/pages/student-union/index",
+      "apiRequests": {
+        "total": 84,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=student_union&category=overview&page=1&pageSize=5",
+          "GET /v1/public/contents?type=student_union&category=overview&page=1&pageSize=5"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-student-union.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "contact",
+      "path": "/pages/contact/index",
+      "viewport": 375,
+      "expect": [
+        "联系渠道",
+        "待学校确认"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "联系我们 测试环境·合成数据 合成：联系我们 2026-12-11 21:30 合成示例 合成联系方式页面，不包含真实联系人。 联系渠道 地址、电话、地图与社交账号仅在收到学校确认后展示。当前未取得确认信息，因此不提供可点击的拨号或导航入口。 学校地址 待学校确认 咨询电话 待学校确认 地图位置 待学校确认 公众号 / 社交账号 待学校确认 联系邮箱 待学校确认 微信客服 需在小程序后台配置后开放，当前未接入 微信客服需要在小程序后台完成配置后开放，当前未接入。 本页为测试环境页面，仅展示已发布的合成数据。",
+      "location": "/#/pages/contact/index",
+      "apiRequests": {
+        "total": 104,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?type=contact&category=contact&page=1&pageSize=5",
+          "OPTIONS /v1/public/contents?type=contact&category=contact&page=1&pageSize=5"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-contact.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "inquiry-visit",
+      "path": "/pages/inquiry/index?kind=visit",
+      "viewport": 375,
+      "expect": [
+        "测试环境：仅可填写虚构信息",
+        "提交测试咨询"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "测试咨询 测试环境·合成数据 测试环境：仅可填写虚构信息，非正式报名渠道 类型（必填） 咨询 参观 测试称呼（必填） 0/40 填写虚构称呼 测试联系方式（必填） 0/100 例如 demo@example.invalid 留言 0/500 可选，填写虚构内容 提交测试咨询",
+      "location": "/#/pages/inquiry/index?kind=visit",
+      "apiRequests": {
+        "total": 81,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-inquiry-visit.png"
+    },
+    {
+      "scenario": "long-title",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 375,
+      "expect": [
+        "搜索内容",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 89,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-long-title-news-list.png"
+    },
+    {
+      "scenario": "long-title",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=8066d635-8b28-4552-a86b-e3b0e65de88d",
+      "viewport": 375,
+      "expect": [
+        "新闻详情",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:50 合成示例 长标题与长摘要巡检正文。",
+      "location": "/#/pages/news/detail?id=8066d635-8b28-4552-a86b-e3b0e65de88d",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/8066d635-8b28-4552-a86b-e3b0e65de88d",
+          "OPTIONS /v1/public/contents/8066d635-8b28-4552-a86b-e3b0e65de88d"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-long-title-news-detail.png"
+    },
+    {
+      "scenario": "long-title",
+      "page": "content-list",
+      "path": "/pages/content/list?type=campus&category=clubs",
+      "viewport": 375,
+      "expect": [
+        "长标题巡检 LONGTO",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 414,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "社团、体育与艺术 测试环境·合成数据 搜索内容 全部 社团、体育与艺术 寄宿、餐饮与健康 校园设施 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证",
+      "location": "/#/pages/content/list?type=campus&category=clubs",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=campus&category=clubs&page=1&pageSize=20",
+          "GET /v1/public/contents?type=campus&category=clubs&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-long-title-content-list.png"
+    },
+    {
+      "scenario": "long-title",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=262cba4a-25ec-43c4-ba19-b2c3998dda0f",
+      "viewport": 375,
+      "expect": [
+        "内容详情",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:50 合成示例 长标题与长摘要巡检正文。",
+      "location": "/#/pages/content/detail?id=262cba4a-25ec-43c4-ba19-b2c3998dda0f",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/262cba4a-25ec-43c4-ba19-b2c3998dda0f",
+          "OPTIONS /v1/public/contents/262cba4a-25ec-43c4-ba19-b2c3998dda0f"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-long-title-content-detail.png"
+    },
+    {
+      "scenario": "no-image",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=f6cfd8f6-986b-4def-ac39-7cb1d084020a",
+      "viewport": 375,
+      "expect": [
+        "内容详情",
+        "无图巡检"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 无图巡检 d565faa2 2026-12-11 21:50 合成示例 无图巡检 本条内容不含任何可用图片，用于验证无图场景的排版与占位。 项目 说明 无图 详情页使用授权占位图",
+      "location": "/#/pages/content/detail?id=f6cfd8f6-986b-4def-ac39-7cb1d084020a",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/f6cfd8f6-986b-4def-ac39-7cb1d084020a",
+          "OPTIONS /v1/public/contents/f6cfd8f6-986b-4def-ac39-7cb1d084020a"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-no-image-content-detail.png"
+    },
+    {
+      "scenario": "empty",
+      "page": "content-list-empty",
+      "path": "/pages/content/list?type=school&category=head_message",
+      "viewport": 375,
+      "expect": [
+        "待学校确认",
+        "学校发布资料后将在此展示。"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 423,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 543,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 638,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "校长致辞 测试环境·合成数据 搜索内容 全部 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 待学校确认 学校发布资料后将在此展示。",
+      "location": "/#/pages/content/list?type=school&category=head_message",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=school&category=head_message&page=1&pageSize=20",
+          "GET /v1/public/contents?type=school&category=head_message&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-empty-content-list-empty.png"
+    },
+    {
+      "scenario": "empty",
+      "page": "search-no-result",
+      "path": "/pages/search/index?keyword=%E5%B7%A1%E6%A3%80%E7%A9%BA%E7%BB%93%E6%9E%9Ca223d8b8",
+      "viewport": 375,
+      "expect": [
+        "没有找到与"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 399,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 469,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 528,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 611,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 694,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 没有找到与“巡检空结果a223d8b8”匹配的已发布内容，可尝试更短的关键词。",
+      "location": "/#/pages/search/index?keyword=%E5%B7%A1%E6%A3%80%E7%A9%BA%E7%BB%93%E6%9E%9Ca223d8b8",
+      "apiRequests": {
+        "total": 96,
+        "apiTotal": 15,
+        "apiGet": 8,
+        "apiPost": 0,
+        "apiOptions": 7,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=school&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=academics&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=campus&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=contact&page=1&pageSize=20",
+          "GET /v1/public/contents?type=school&page=1&pageSize=20",
+          "GET /v1/public/contents?type=academics&page=1&pageSize=20",
+          "GET /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "GET /v1/public/contents?type=campus&page=1&pageSize=20",
+          "GET /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=contact&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-empty-search-no-result.png"
+    },
+    {
+      "scenario": "error",
+      "page": "detail-404",
+      "path": "/pages/content/detail?id=b69815d7-5421-47ba-9a1f-6fea28469d1a",
+      "viewport": 375,
+      "expect": [
+        "内容不存在或已下架"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 内容不存在或已下架 请求编号 709fa171-4975-41c7-8a1c-90d40cd6d4e5 返回",
+      "location": "/#/pages/content/detail?id=b69815d7-5421-47ba-9a1f-6fea28469d1a",
+      "apiRequests": {
+        "total": 107,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/b69815d7-5421-47ba-9a1f-6fea28469d1a",
+          "OPTIONS /v1/public/contents/b69815d7-5421-47ba-9a1f-6fea28469d1a"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-error-detail-404.png"
+    },
+    {
+      "scenario": "error",
+      "page": "detail-invalid-id",
+      "path": "/pages/content/detail?id=not-a-uuid",
+      "viewport": 375,
+      "expect": [
+        "内容不存在或已下架"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 内容不存在或已下架 返回",
+      "location": "/#/pages/content/detail?id=not-a-uuid",
+      "apiRequests": {
+        "total": 105,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-error-detail-invalid-id.png"
+    },
+    {
+      "scenario": "error",
+      "page": "news-list-network-error",
+      "path": "/pages/news/list",
+      "viewport": 375,
+      "expect": [
+        "网络不可用，请检查连接后重试"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 网络不可用，请检查连接后重试 重试 首页 栏目 新闻",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 89,
+        "apiTotal": 2,
+        "apiGet": 2,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "GET /v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-error-news-list-network-error.png",
+      "after": {
+        "ok": true,
+        "clicked": "重试",
+        "recovered": true,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "screenshot": "cfls-h5-375-error-news-list-network-error-after.png"
+      }
+    },
+    {
+      "scenario": "normal",
+      "page": "home",
+      "path": "/pages/home/index",
+      "viewport": 390,
+      "expect": [
+        "最新新闻",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-view",
+          "cls": "hero-orbit hero-orbit-large",
+          "right": 454,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "uni-view",
+          "cls": "hero-orbit hero-orbit-small",
+          "right": 435,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 1442,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "校园指南 测试环境·合成数据 成都外国语学校 国际部 测试环境演示页面 · 内容以已发布数据为准 搜索 浏览栏目 通知 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:50 学校介绍 课程体系 升学指导 招生信息 校园生活 学生会 校园新闻 联系我们 最新新闻 全部新闻 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标",
+      "location": "/#/pages/home/index",
+      "apiRequests": {
+        "total": 97,
+        "apiTotal": 14,
+        "apiGet": 7,
+        "apiPost": 0,
+        "apiOptions": 7,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=3",
+          "GET /v1/public/contents?type=school&category=overview&page=1&pageSize=1",
+          "GET /v1/public/contents?type=academics&page=1&pageSize=1",
+          "GET /v1/public/contents?type=outcomes&page=1&pageSize=1",
+          "GET /v1/public/contents?type=campus&page=1&pageSize=1",
+          "GET /v1/public/contents?type=student_union&page=1&pageSize=1",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=3",
+          "OPTIONS /v1/public/contents?type=school&category=overview&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=academics&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=outcomes&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=campus&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=student_union&page=1&pageSize=1",
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=1"
+        ]
+      },
+      "expectFound": true,
+      "paint": {
+        "firstContentfulPaint": 100,
+        "domContentLoaded": 81,
+        "load": 83
+      },
+      "homeBusinessRequests": 7,
+      "screenshot": "cfls-h5-390-normal-home.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "catalog",
+      "path": "/pages/catalog/index",
+      "viewport": 390,
+      "expect": [
+        "搜索标题或摘要",
+        "课程体系"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "栏目 测试环境·合成数据 搜索标题或摘要 学校介绍 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 课程体系 课程体系总览 基础课程 AP 课程 A-Level 课程 学科目录 校历 升学指导 升学指导体系 升学去向与成就 招生信息 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 校园生活 社团、体育与艺术 寄宿、餐饮与健康 校园设施 学生会 学生会专区 校园新闻 新闻、活动与通知 联系学校 联系我们 首页 栏目 新闻",
+      "location": "/#/pages/catalog/index",
+      "apiRequests": {
+        "total": 63,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-catalog.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 390,
+      "expect": [
+        "搜索内容",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-news-list.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=bb124a36-7f0f-40f0-8699-01c15a8aba9f",
+      "viewport": 390,
+      "expect": [
+        "新闻详情",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 合成新闻：联调通知一 2026-12-11 21:34 合成示例 这是一条合成新闻。",
+      "location": "/#/pages/news/detail?id=bb124a36-7f0f-40f0-8699-01c15a8aba9f",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/bb124a36-7f0f-40f0-8699-01c15a8aba9f",
+          "OPTIONS /v1/public/contents/bb124a36-7f0f-40f0-8699-01c15a8aba9f"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-news-detail.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-list",
+      "path": "/pages/content/list?type=admissions",
+      "viewport": 390,
+      "expect": [
+        "招生信息",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 404,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 503,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 589,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 688,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "招生信息 测试环境·合成数据 搜索内容 全部 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 测试咨询 合成：招生常见问题 用于测试招生栏目。 2026-12-11 21:31 合成示例 没有更多了",
+      "location": "/#/pages/content/list?type=admissions",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-content-list.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=f3288b64-2ce2-4672-b7d8-856c8ec3fd09",
+      "viewport": 390,
+      "expect": [
+        "内容详情",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 合成：招生常见问题 2026-12-11 21:31 合成示例 合成招生问答。",
+      "location": "/#/pages/content/detail?id=f3288b64-2ce2-4672-b7d8-856c8ec3fd09",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/f3288b64-2ce2-4672-b7d8-856c8ec3fd09",
+          "OPTIONS /v1/public/contents/f3288b64-2ce2-4672-b7d8-856c8ec3fd09"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-content-detail.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "search",
+      "path": "/pages/search/index",
+      "viewport": 390,
+      "expect": [
+        "输入关键词开始搜索",
+        "当前为客户端检索"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 414,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 487,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 548,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 634,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 720,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 搜索标题或摘要 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 输入关键词开始搜索 在 8 个内容类型各自最新一页中检索标题与摘要。 当前为客户端检索：服务端搜索接口尚未提供，结果仅覆盖已加载范围。",
+      "location": "/#/pages/search/index",
+      "apiRequests": {
+        "total": 81,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-search.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "search-result",
+      "path": "/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "viewport": 390,
+      "expect": [
+        "找到",
+        "条相关内容",
+        "已检查"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 414,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 487,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 548,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 634,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 720,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 找到 12 条相关内容 已检查 13 条已发布内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标",
+      "location": "/#/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "apiRequests": {
+        "total": 96,
+        "apiTotal": 15,
+        "apiGet": 8,
+        "apiPost": 0,
+        "apiOptions": 7,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=school&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=academics&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=campus&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=contact&page=1&pageSize=20",
+          "GET /v1/public/contents?type=school&page=1&pageSize=20",
+          "GET /v1/public/contents?type=academics&page=1&pageSize=20",
+          "GET /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "GET /v1/public/contents?type=campus&page=1&pageSize=20",
+          "GET /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=contact&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-search-result.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "student-union",
+      "path": "/pages/student-union/index",
+      "viewport": 390,
+      "expect": [
+        "学生会专区",
+        "合成：学生会"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "学生会 测试环境·合成数据 学生会专区 简介、动态、通知与招新分开展示，内容均来自已发布数据。 简介 动态 通知 招新 合成：学生会 用于测试学生会栏目。 2026-12-11 21:35 合成示例 查看全部简介 意见反馈与联系 如需联系学生会，请通过“联系我们”页面的已发布渠道；当前未提供在线收集表单。 本页为测试环境页面，所有示例内容均为合成数据。",
+      "location": "/#/pages/student-union/index",
+      "apiRequests": {
+        "total": 84,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=student_union&category=overview&page=1&pageSize=5",
+          "GET /v1/public/contents?type=student_union&category=overview&page=1&pageSize=5"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-student-union.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "contact",
+      "path": "/pages/contact/index",
+      "viewport": 390,
+      "expect": [
+        "联系渠道",
+        "待学校确认"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "联系我们 测试环境·合成数据 合成：联系我们 2026-12-11 21:30 合成示例 合成联系方式页面，不包含真实联系人。 联系渠道 地址、电话、地图与社交账号仅在收到学校确认后展示。当前未取得确认信息，因此不提供可点击的拨号或导航入口。 学校地址 待学校确认 咨询电话 待学校确认 地图位置 待学校确认 公众号 / 社交账号 待学校确认 联系邮箱 待学校确认 微信客服 需在小程序后台配置后开放，当前未接入 微信客服需要在小程序后台完成配置后开放，当前未接入。 本页为测试环境页面，仅展示已发布的合成数据。",
+      "location": "/#/pages/contact/index",
+      "apiRequests": {
+        "total": 104,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?type=contact&category=contact&page=1&pageSize=5",
+          "OPTIONS /v1/public/contents?type=contact&category=contact&page=1&pageSize=5"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-contact.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "inquiry-visit",
+      "path": "/pages/inquiry/index?kind=visit",
+      "viewport": 390,
+      "expect": [
+        "测试环境：仅可填写虚构信息",
+        "提交测试咨询"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "测试咨询 测试环境·合成数据 测试环境：仅可填写虚构信息，非正式报名渠道 类型（必填） 咨询 参观 测试称呼（必填） 0/40 填写虚构称呼 测试联系方式（必填） 0/100 例如 demo@example.invalid 留言 0/500 可选，填写虚构内容 提交测试咨询",
+      "location": "/#/pages/inquiry/index?kind=visit",
+      "apiRequests": {
+        "total": 81,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-inquiry-visit.png"
+    },
+    {
+      "scenario": "long-title",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 390,
+      "expect": [
+        "搜索内容",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-long-title-news-list.png"
+    },
+    {
+      "scenario": "long-title",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=8066d635-8b28-4552-a86b-e3b0e65de88d",
+      "viewport": 390,
+      "expect": [
+        "新闻详情",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:50 合成示例 长标题与长摘要巡检正文。",
+      "location": "/#/pages/news/detail?id=8066d635-8b28-4552-a86b-e3b0e65de88d",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/8066d635-8b28-4552-a86b-e3b0e65de88d",
+          "OPTIONS /v1/public/contents/8066d635-8b28-4552-a86b-e3b0e65de88d"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-long-title-news-detail.png"
+    },
+    {
+      "scenario": "long-title",
+      "page": "content-list",
+      "path": "/pages/content/list?type=campus&category=clubs",
+      "viewport": 390,
+      "expect": [
+        "长标题巡检 LONGTO",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 430,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "社团、体育与艺术 测试环境·合成数据 搜索内容 全部 社团、体育与艺术 寄宿、餐饮与健康 校园设施 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证",
+      "location": "/#/pages/content/list?type=campus&category=clubs",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=campus&category=clubs&page=1&pageSize=20",
+          "GET /v1/public/contents?type=campus&category=clubs&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-long-title-content-list.png"
+    },
+    {
+      "scenario": "long-title",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=262cba4a-25ec-43c4-ba19-b2c3998dda0f",
+      "viewport": 390,
+      "expect": [
+        "内容详情",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:50 合成示例 长标题与长摘要巡检正文。",
+      "location": "/#/pages/content/detail?id=262cba4a-25ec-43c4-ba19-b2c3998dda0f",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/262cba4a-25ec-43c4-ba19-b2c3998dda0f",
+          "OPTIONS /v1/public/contents/262cba4a-25ec-43c4-ba19-b2c3998dda0f"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-long-title-content-detail.png"
+    },
+    {
+      "scenario": "no-image",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=f6cfd8f6-986b-4def-ac39-7cb1d084020a",
+      "viewport": 390,
+      "expect": [
+        "内容详情",
+        "无图巡检"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 无图巡检 d565faa2 2026-12-11 21:50 合成示例 无图巡检 本条内容不含任何可用图片，用于验证无图场景的排版与占位。 项目 说明 无图 详情页使用授权占位图",
+      "location": "/#/pages/content/detail?id=f6cfd8f6-986b-4def-ac39-7cb1d084020a",
+      "apiRequests": {
+        "total": 108,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/f6cfd8f6-986b-4def-ac39-7cb1d084020a",
+          "OPTIONS /v1/public/contents/f6cfd8f6-986b-4def-ac39-7cb1d084020a"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-no-image-content-detail.png"
+    },
+    {
+      "scenario": "empty",
+      "page": "content-list-empty",
+      "path": "/pages/content/list?type=school&category=head_message",
+      "viewport": 390,
+      "expect": [
+        "待学校确认",
+        "学校发布资料后将在此展示。"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 439,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 564,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 663,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "校长致辞 测试环境·合成数据 搜索内容 全部 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 待学校确认 学校发布资料后将在此展示。",
+      "location": "/#/pages/content/list?type=school&category=head_message",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=school&category=head_message&page=1&pageSize=20",
+          "GET /v1/public/contents?type=school&category=head_message&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-empty-content-list-empty.png"
+    },
+    {
+      "scenario": "empty",
+      "page": "search-no-result",
+      "path": "/pages/search/index?keyword=%E5%B7%A1%E6%A3%80%E7%A9%BA%E7%BB%93%E6%9E%9Ca223d8b8",
+      "viewport": 390,
+      "expect": [
+        "没有找到与"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 414,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 487,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 548,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 634,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 720,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 没有找到与“巡检空结果a223d8b8”匹配的已发布内容，可尝试更短的关键词。",
+      "location": "/#/pages/search/index?keyword=%E5%B7%A1%E6%A3%80%E7%A9%BA%E7%BB%93%E6%9E%9Ca223d8b8",
+      "apiRequests": {
+        "total": 97,
+        "apiTotal": 16,
+        "apiGet": 8,
+        "apiPost": 0,
+        "apiOptions": 8,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=school&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=academics&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=campus&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=contact&page=1&pageSize=20",
+          "GET /v1/public/contents?type=school&page=1&pageSize=20",
+          "GET /v1/public/contents?type=academics&page=1&pageSize=20",
+          "GET /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "GET /v1/public/contents?type=campus&page=1&pageSize=20",
+          "GET /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=contact&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-empty-search-no-result.png"
+    },
+    {
+      "scenario": "error",
+      "page": "detail-404",
+      "path": "/pages/content/detail?id=b69815d7-5421-47ba-9a1f-6fea28469d1a",
+      "viewport": 390,
+      "expect": [
+        "内容不存在或已下架"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 内容不存在或已下架 请求编号 d23c3797-88cf-4496-ad19-fb4b5fe56a1e 返回",
+      "location": "/#/pages/content/detail?id=b69815d7-5421-47ba-9a1f-6fea28469d1a",
+      "apiRequests": {
+        "total": 107,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/b69815d7-5421-47ba-9a1f-6fea28469d1a",
+          "OPTIONS /v1/public/contents/b69815d7-5421-47ba-9a1f-6fea28469d1a"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-error-detail-404.png"
+    },
+    {
+      "scenario": "error",
+      "page": "detail-invalid-id",
+      "path": "/pages/content/detail?id=not-a-uuid",
+      "viewport": 390,
+      "expect": [
+        "内容不存在或已下架"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 内容不存在或已下架 返回",
+      "location": "/#/pages/content/detail?id=not-a-uuid",
+      "apiRequests": {
+        "total": 105,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-error-detail-invalid-id.png"
+    },
+    {
+      "scenario": "error",
+      "page": "news-list-network-error",
+      "path": "/pages/news/list",
+      "viewport": 390,
+      "expect": [
+        "网络不可用，请检查连接后重试"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 网络不可用，请检查连接后重试 重试 首页 栏目 新闻",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 89,
+        "apiTotal": 2,
+        "apiGet": 2,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "GET /v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-error-news-list-network-error.png",
+      "after": {
+        "ok": true,
+        "clicked": "重试",
+        "recovered": true,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "screenshot": "cfls-h5-390-error-news-list-network-error-after.png"
+      }
+    }
+  ]
+}
