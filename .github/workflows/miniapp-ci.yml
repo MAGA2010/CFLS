@@ -86,7 +86,7 @@ jobs:
       PG_PASSWORD: cfls-ci-only
       PG_DB: cfls_test
       SESSION_SECRET: ci-only-session-secret-at-least-32-bytes
-      CORS_ORIGIN: http://127.0.0.1:5173
+      CORS_ORIGIN: http://127.0.0.1:5174
       INQUIRY_ENABLED: 'true'
     steps:
       - uses: actions/checkout@v4

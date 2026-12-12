@@ -1,0 +1,39 @@
+{
+  "capturedAt": "2026-12-10T23:33:00+08:00",
+  "environment": "H5 dev server (127.0.0.1:5174) + local synthetic API (127.0.0.1:3000, PGlite) + headless Chrome mobile emulation",
+  "contentId": "ecfb8646-18b2-4593-b220-bcbda1d46f7a",
+  "content": "合成：校历 2026 冬季（B 端联调） — academics/calendar, published through real admin review flow, isDemo=true",
+  "viewports": {
+    "390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "monthLabel": "2026 年 12 月",
+      "weekStartsOn": "Monday",
+      "dayCells": 35,
+      "highlightedDays": 2
+    },
+    "375": {
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "monthLabel": "2026 年 12 月",
+      "weekStartsOn": "Monday",
+      "dayCells": 35,
+      "highlightedDays": 2
+    }
+  },
+  "interactions": {
+    "selectDay": "点击 18 日显示 2026-12-18 的日程（2 条）",
+    "addToCalendar": "H5 无 wx.addPhoneCalendar → 降级复制；无头 Chrome 剪贴板权限被拒 → 显示『复制日程失败，请稍后重试。』"
+  },
+  "notVerified": [
+    "微信端 wx.addPhoneCalendar 真实行为（需微信开发者工具/真机）",
+    "微信端用户取消/系统授权失败路径",
+    "真实校历数据（需 A 日程接口或正式 schedule 块）"
+  ],
+  "screenshots": [
+    "cfls-h5-390-calendar-view.png",
+    "cfls-h5-375-calendar-view.png",
+    "cfls-h5-390-calendar-added.png",
+    "cfls-h5-375-calendar-added.png"
+  ]
+}

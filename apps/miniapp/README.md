@@ -1,6 +1,6 @@
 # CFLS 微信小程序用户端（B 端）
 
-基于 uni-app（Vite）+ Vue 3 + TypeScript 的微信小程序公开用户端，覆盖 25 项学校与课程栏目、学生会、新闻列表与详情、联系页以及仅在非生产环境开放的合成测试咨询流程。
+基于 uni-app（Vite）+ Vue 3 + TypeScript 的微信小程序公开用户端，覆盖 25 项学校与课程栏目、学生会专区、新闻列表与详情、内容详情（含受控内容块渲染）、搜索与分类筛选、联系我们、升级后的首页，以及仅在非生产环境开放的合成测试咨询流程。
 
 ## 目录与依赖隔离
 
@@ -13,6 +13,19 @@
 
 - Node.js 22+
 - pnpm 11.25.0（通过 `packageManager` 字段锁定）
+
+## 页面清单
+
+| 页面 | 路径 | 说明 |
+| --- | --- | --- |
+| 首页 | `pages/home/index` | 7 个数据区块（≤7 次请求）+ 通知条 + 栏目标格 + 招生与课程入口 |
+| 栏目 | `pages/catalog/index` | 25 项栏目 + 学生会入口；搜索入口 |
+| 新闻列表/详情 | `pages/news/list`、`pages/news/detail` | 分类筛选、搜索入口、分页、404/空态 |
+| 内容列表/详情 | `pages/content/list`、`pages/content/detail` | 按 type/category 展示已发布内容；详情支持候选内容块，含 `schedule` 块时显示月历视图与「添加到日历」 |
+| 搜索 | `pages/search/index` | 客户端检索（服务端搜索接口未提供，见「已知限制」） |
+| 学生会专区 | `pages/student-union/index` | 简介/动态/通知/招新四个分段，各自空态 |
+| 联系我们 | `pages/contact/index` | 已发布正文 + 渠道占位（未确认数据不可点击） |
+| 测试咨询 | `pages/inquiry/index` | **仅测试/暂存构建**，生产构建物理移除；支持 `?kind=visit` 预填 |
 
 ## 环境变量
 
@@ -51,16 +64,45 @@ pnpm build:staging
 node tools/check-build.mjs dist/staging/mp-weixin --inquiry
 ```
 
-### B × A 真实后端集成测试
+`tools/check-build.mjs` 会校验：页面集合（生产 9 页 / 测试 10 页）、每页 js/json/wxml 齐全、不使用
+`page-container` 同名组件、tabBar 页面与图标存在、生产包首页与内容列表不含测试咨询/预约参观入口、
+测试包咨询页存在、主包总字节数 ≤1.5MB。
+
+## H5 本地演示（仅开发/演示，不等于微信验收）
+
+H5 固定使用 **5174** 端口（`strictPort`），避免与管理后台的 5173 冲突。H5 只用于本地开发与演示，
+**不能替代微信开发者工具或真机验收**。
+
+启动顺序：
+
+1. 在仓库根目录安装依赖并启动合成后端（PostgreSQL 或本地兼容数据库 + `pnpm migrate` + `pnpm seed:local`），
+   确保 `CORS_ORIGIN` 允许 `http://127.0.0.1:5174`、`INQUIRY_ENABLED=true`；
+2. 在 `apps/miniapp` 执行：
+
+```bash
+VITE_API_BASE_URL=http://127.0.0.1:3000 \
+VITE_INQUIRY_ENABLED=true \
+pnpm dev:h5
+```
+
+3. 打开 `http://127.0.0.1:5174`，逐页走查首页、栏目、新闻、详情、搜索、学生会、联系我们与测试咨询。
+
+接口来源请以 `apps/miniapp/.env.example` 为准，不通过关闭/绕过 CORS 或切换纯 mock 来宣称联调成功。
+
+## B × A 真实后端集成测试
 
 在启动 PostgreSQL 并于仓库根目录完成 `pnpm migrate`、`pnpm seed:local > /tmp/cfls-seed.json` 与启动 `apps/api` 后：
 
 ```bash
 CFLS_B_API_URL=http://127.0.0.1:3000 \
 CFLS_B_SEED_FILE=/tmp/cfls-seed.json \
-CFLS_B_ORIGIN=http://127.0.0.1:5173 \
+CFLS_B_ORIGIN=http://127.0.0.1:5174 \
 pnpm test:integration
 ```
+
+覆盖：BX-303～305（审核发布/下架可见性）、BX-403/BX-405（幂等重放仅一条）、E04（无效分页）、
+BX-103（不存在内容 404 + requestId）、BX-204/BX-302（分类筛选与分页）、WP-03（真实 API 正文中的
+候选内容块可解析为类型化块并安全降级）。
 
 GitHub Actions（`.github/workflows/miniapp-ci.yml`）已自动启动 PostgreSQL 16 与 `apps/api` 执行该集成测试。
 
@@ -69,9 +111,36 @@ GitHub Actions（`.github/workflows/miniapp-ci.yml`）已自动启动 PostgreSQL
 1. 先按仓库根目录 README 启动本地后端与合成种子数据（默认监听 `http://127.0.0.1:3000`，确保 `INQUIRY_ENABLED=true`）。
 2. 运行上方 `pnpm build:staging` 生成 `apps/miniapp/dist/staging/mp-weixin`（或 `pnpm dev:mp-weixin` 生成 `dist/dev/mp-weixin`）。
 3. 打开微信开发者工具 → **导入项目** → 选择 `apps/miniapp/dist/staging/mp-weixin`（或 `dist/dev/mp-weixin`）。
-4. AppID 可直接使用测试号或游客模式（`touristappid`，模拟器联调无需正式 AppID）。
-5. 仅在本地联调阶段，点击右上角 **详情 → 本地设置 → 勾选「不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书」**。
-6. 在模拟器内按首页、栏目、新闻列表/详情、测试咨询表单顺序走查。
+4. AppID 使用 IDE 创建项目时的 **测试号**（自动分配，如 `wxfa82394d1b862974`）。不要用 `touristappid` 导入：
+   CLI/项目配置会以 `CLI_INVALID_APPID` 拒绝游客 AppID（2026-12-10 实测）。
+5. 本地联调必须关闭域名校验：**详情 → 本地设置 → 勾选「不校验合法域名…」**。若通过 CLI/自动化打开，
+   还需把 `project.private.config.json` 的 `setting.urlCheck` 置为 `false`，否则 `wx.request` 报
+   `url not in domain list`。
+6. 在模拟器内按首页、栏目、新闻列表/详情、搜索、内容详情、学生会、联系我们、测试咨询顺序走查。
+7. 2026-12-10 已用测试号 + miniprogram-automator 完成模拟器走查与 390px 横向溢出实测，记录见
+   [`docs/evidence/wechat-devtools/wechat-devtools-report-20261210.md`](docs/evidence/wechat-devtools/wechat-devtools-report-20261210.md)。
+
+## 受控内容块
+
+重点栏目（发展历程、申请流程、常见问题、师资、校长致辞、课程体系、升学去向、校园设施、社团、学费等）
+的呈现依赖受控内容块渲染器：段落、小标题、时间轴、折叠问答、图片组、表格、日程。客户端不使用
+`rich-text`/`v-html`，未知块与非法结构安全降级。当前协议为 **B 端候选 v1，等待 A 的正式
+OpenAPI 内容块 schema**，细节见 [`docs/内容块渲染协议-候选v1.md`](docs/内容块渲染协议-候选v1.md)。
+
+## 已知限制与阻塞（截至 2026-12-10）
+
+| 项 | 状态 | 说明 |
+| --- | --- | --- |
+| 服务端搜索/筛选参数 | **阻塞（等待 A 契约 v3）** | 当前为客户端检索：只能检索已加载的 8 类已发布内容（标题/摘要），最多 3 页/类型，可能 partial/truncated；不宣称真实服务端搜索完成 |
+| 校历 | **部分完成（等待 A 日程接口）** | 月历视图与「添加到手机日历」（失败降级复制）已实现并有单测；真实日程数据未接入，无数据时不显示假日程 |
+| 活动与报名 | **阻塞（等待 A 活动接口）** | 首页活动区块显示「接口尚未接入」；不实现假报名，不采集真实报名信息 |
+| 正式内容块 schema | **阻塞（等待 A 契约 v3）** | 现按候选协议渲染；A 发布后需对齐并重新生成类型 |
+| 学生会 动态/通知/招新 category | **待 A 确认** | 页面按真实接口请求，空时显示空态；不伪造内容 |
+| 联系我们渠道数据 | **待学校确认** | 地址/电话/坐标/公众号均未确认，页面不渲染可点击拨号或导航 |
+| 微信开发者工具走查 | **部分完成（模拟器已走查）** | 2026-12-10 晚使用测试号 + miniprogram-automator 完成 10 页走查、404/空态/搜索态截图与 390px 横向溢出实测（`docs/evidence/wechat-devtools/`）；375px / 系统最大字体 / 原生分享面板 / `wx.addPhoneCalendar` 真机路径仍未验证 |
+| 真机验证（iOS/Android） | **未执行** | 缺测试号/体验版/设备 |
+| 原生 PostgreSQL 16 CI | **未在本地执行** | 本地用 PGlite（Postgres 16 兼容）跑集成测试；真实 PG16 CI 需推送权限，当前 GitHub 认证不可用 |
+| 依赖审计 | 2 条 dev-only high | 见下方说明，未虚报为零告警 |
 
 ## 依赖审计说明
 

@@ -1,0 +1,149 @@
+[
+  {
+    "page": "home",
+    "path": "/pages/home/index",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [],
+    "text": "校园指南 测试环境·合成数据 成都外国语学校 国际部 测试环境演示页面 · 内容以已发布数据为准 搜索 浏览栏目 通知 合成新闻：联调通知一 2026-12-10 23:12 学校介绍 课程体系 升学指导 招生信息 校园生活 学生会 校园新闻 联系我们 最新新闻 全部新闻 合成新闻：联调通知一 第一条合成新闻。 2026-12-10 23:12 合成示例 合成新闻：联调通知二 第二条合成新闻。 2026-12-10 23:11 合成示例"
+  },
+  {
+    "page": "catalog",
+    "path": "/pages/catalog/index",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [],
+    "text": "栏目 测试环境·合成数据 搜索标题或摘要 学校介绍 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 课程体系 课程体系总览 基础课程 AP 课程 A-Level 课程 学科目录 校历 升学指导 升学指导体系 升学去向与成就 招生信息 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 校园生活 社团、体育与艺术 寄宿、餐饮与健康 校园设施 学生会 学生会专区 校园新闻 新闻、活动与通知 联"
+  },
+  {
+    "page": "news-list",
+    "path": "/pages/news/list",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [],
+    "text": "新闻 测试环境·合成数据 搜索内容 合成新闻：联调通知一 第一条合成新闻。 2026-12-10 23:12 合成示例 合成新闻：联调通知二 第二条合成新闻。 2026-12-10 23:11 合成示例 合成新闻：联调通知三 第三条合成新闻。 2026-12-10 23:10 合成示例 没有更多了 首页 栏目 新闻"
+  },
+  {
+    "page": "news-detail",
+    "path": "/pages/news/detail?id=2ae8f67f-4321-4c44-a094-b10ba168ce1d",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [],
+    "text": "新闻详情 测试环境·合成数据 合成新闻：联调通知一 2026-12-10 23:12 合成示例 这是一条合成新闻。"
+  },
+  {
+    "page": "search",
+    "path": "/pages/search/index",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [
+      {
+        "cls": "filter-chip",
+        "right": 394
+      },
+      {
+        "cls": "filter-chip",
+        "right": 464
+      },
+      {
+        "cls": "filter-chip",
+        "right": 522
+      },
+      {
+        "cls": "filter-chip",
+        "right": 604
+      },
+      {
+        "cls": "filter-chip",
+        "right": 686
+      }
+    ],
+    "text": "搜索 测试环境·合成数据 搜索标题或摘要 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 输入关键词开始搜索 在 8 个内容类型各自最新一页中检索标题与摘要。 当前为客户端检索：服务端搜索接口尚未提供，结果仅覆盖已加载范围。"
+  },
+  {
+    "page": "search-result",
+    "path": "/pages/search/index?keyword=%E5%90%88%E6%88%90",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [
+      {
+        "cls": "filter-chip",
+        "right": 394
+      },
+      {
+        "cls": "filter-chip",
+        "right": 464
+      },
+      {
+        "cls": "filter-chip",
+        "right": 522
+      },
+      {
+        "cls": "filter-chip",
+        "right": 604
+      },
+      {
+        "cls": "filter-chip",
+        "right": 686
+      }
+    ],
+    "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 找到 10 条相关内容 已检查 10 条已发布内容 合成：学校概况 用于本地联调的虚构学校介绍。 2026-12-10 23:17 合成示例 合成：课程体系总览 用于测试课程栏目。 2026-12-10 23:16 合成示例 合成：升学成果 用于测试升学栏目。 2026-12-10 23:15 合成示例 合成：校园设施 "
+  },
+  {
+    "page": "content-list",
+    "path": "/pages/content/list?type=admissions",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [
+      {
+        "cls": "filter-chip",
+        "right": 384
+      },
+      {
+        "cls": "filter-chip",
+        "right": 478
+      },
+      {
+        "cls": "filter-chip",
+        "right": 560
+      },
+      {
+        "cls": "filter-chip",
+        "right": 654
+      }
+    ],
+    "text": "招生信息 测试环境·合成数据 搜索内容 全部 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 测试咨询 合成：招生常见问题 用于测试招生栏目。 2026-12-10 23:09 合成示例 没有更多了"
+  },
+  {
+    "page": "content-detail",
+    "path": "/pages/content/detail?id=6afdffa2-f6d5-4b9b-89c3-8c40f76687e1",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [],
+    "text": "内容详情 测试环境·合成数据 合成：招生常见问题 2026-12-10 23:09 合成示例 合成招生问答。"
+  },
+  {
+    "page": "student-union",
+    "path": "/pages/student-union/index",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [],
+    "text": "学生会 测试环境·合成数据 学生会专区 简介、动态、通知与招新分开展示，内容均来自已发布数据。 简介 动态 通知 招新 合成：学生会 用于测试学生会栏目。 2026-12-10 23:13 合成示例 查看全部简介 意见反馈与联系 如需联系学生会，请通过“联系我们”页面的已发布渠道；当前未提供在线收集表单。 本页为测试环境页面，所有示例内容均为合成数据。"
+  },
+  {
+    "page": "contact",
+    "path": "/pages/contact/index",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [],
+    "text": "联系我们 测试环境·合成数据 合成：联系我们 2026-12-10 23:08 合成示例 合成联系方式页面，不包含真实联系人。 联系渠道 地址、电话、地图与社交账号仅在收到学校确认后展示。当前未取得确认信息，因此不提供可点击的拨号或导航入口。 学校地址 待学校确认 咨询电话 待学校确认 地图位置 待学校确认 公众号 / 社交账号 待学校确认 联系邮箱 待学校确认 微信客服 需在小程序后台配置后开放，当前未接入 微信客服需要在小程序后台完"
+  },
+  {
+    "page": "inquiry-visit",
+    "path": "/pages/inquiry/index?kind=visit",
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "offenders": [],
+    "text": "测试咨询 测试环境·合成数据 测试环境：仅可填写虚构信息，非正式报名渠道 类型（必填） 咨询 参观 测试称呼（必填） 0/40 填写虚构称呼 测试联系方式（必填） 0/100 例如 demo@example.invalid 留言 0/500 可选，填写虚构内容 提交测试咨询"
+  }
+]

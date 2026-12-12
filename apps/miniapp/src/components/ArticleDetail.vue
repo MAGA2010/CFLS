@@ -1,13 +1,22 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { ContentSummary } from '../api/public'
 import type { ResourceState } from '../composables/useResource'
+import { extractScheduleItems } from '../lib/calendar'
+import { parseContentDocument } from '../lib/contentBlocks'
 import { formatLocalTime } from '../lib/time'
+import ArticleBody from './ArticleBody.vue'
+import CalendarMonth from './CalendarMonth.vue'
 import ErrorState from './ErrorState.vue'
 import LoadingSkeleton from './LoadingSkeleton.vue'
 import SafeImage from './SafeImage.vue'
 
-defineProps<{ state: ResourceState<ContentSummary> }>()
+const props = defineProps<{ state: ResourceState<ContentSummary> }>()
 const emit = defineEmits<{ retry: [] }>()
+
+const scheduleItems = computed(() =>
+  props.state.status === 'ready' ? extractScheduleItems(parseContentDocument(props.state.data.body)) : [],
+)
 </script>
 
 <template>
@@ -20,7 +29,11 @@ const emit = defineEmits<{ retry: [] }>()
       <text v-if="state.data.isDemo" class="detail-demo">合成示例</text>
     </view>
     <SafeImage ratio="2:1" />
-    <text class="detail-body" user-select>{{ state.data.body }}</text>
+    <ArticleBody :body="state.data.body" />
+    <view v-if="scheduleItems.length > 0" class="detail-calendar">
+      <text class="detail-section-title">月历视图</text>
+      <CalendarMonth :items="scheduleItems" />
+    </view>
   </view>
 </template>
 
@@ -52,12 +65,16 @@ const emit = defineEmits<{ retry: [] }>()
   font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
 }
 .detail-demo { color: $brand-ink; }
-.detail-body {
-  min-width: 0;
-  font-size: calc(#{$font-body} * var(--cfls-font-scale, 1));
-  line-height: $leading-body;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  white-space: pre-wrap;
+.detail-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding-top: $space-2;
+  border-top: $border-hairline solid $border;
+}
+.detail-section-title {
+  font-size: $font-body;
+  font-weight: 600;
+  color: $text-primary;
 }
 </style>
