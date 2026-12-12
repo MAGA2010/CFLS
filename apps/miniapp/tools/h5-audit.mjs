@@ -19,7 +19,7 @@
 //                           [--screenshots all|scenario|none] [--screenshot-format png|jpeg]
 //                           [--base-url http://127.0.0.1:5174] [--api-url http://127.0.0.1:3000]
 //                           [--origin http://127.0.0.1:5174] [--seed-file /tmp/cfls-b-seed.json]
-//                           [--chrome /path/to/Chrome]
+//                           [--chrome /path/to/Chrome] [--cdp-port 9223]
 //
 // Requirements: a running synthetic API and, unless --start-dev is passed, a running
 // H5 dev server. Scenarios that publish fixtures need the seed credentials file
@@ -74,6 +74,9 @@ function parseArgs(argv) {
     screenshotFormat: 'png',
     seedFile: process.env.CFLS_B_SEED_FILE || '',
     chrome: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    // Chrome prints a random CDP port to stderr; some Windows Chrome/Edge builds
+    // exit their launcher process early, so allow a fixed port and poll /json/version.
+    cdpPort: Number(process.env.CFLS_H5_CDP_PORT || 0),
     startDev: false,
     help: false,
   }
@@ -95,6 +98,7 @@ function parseArgs(argv) {
     else if (arg === '--out') options.out = value()
     else if (arg === '--seed-file') options.seedFile = value()
     else if (arg === '--chrome') options.chrome = value()
+    else if (arg === '--cdp-port') options.cdpPort = Number(value())
     else if (arg === '--viewports') {
       options.viewports = value().split(',').map((entry) => Number(entry.trim())).filter((entry) => Number.isInteger(entry) && entry > 0)
       if (options.viewports.length === 0) fail('--viewports needs at least one positive integer')
@@ -110,6 +114,9 @@ function parseArgs(argv) {
       if (!['png', 'jpeg'].includes(options.screenshotFormat)) fail('--screenshot-format must be png or jpeg')
     } else fail('unknown argument: ' + arg)
   }
+  if (!Number.isInteger(options.cdpPort) || options.cdpPort < 0 || options.cdpPort > 65535) {
+    fail('--cdp-port must be an integer between 0 and 65535')
+  }
   return options
 }
 
@@ -118,7 +125,7 @@ function printUsage() {
   console.log('                           [--scenarios normal,long-title,no-image,empty,error]')
   console.log('                           [--screenshots all|scenario|none] [--screenshot-format png|jpeg]')
   console.log('                           [--base-url <url>] [--api-url <url>] [--origin <url>]')
-  console.log('                           [--seed-file <path>] [--chrome <path>]')
+  console.log('                           [--seed-file <path>] [--chrome <path>] [--cdp-port <port>]')
   console.log('')
   console.log('H5 evidence only; the WeChat runtime, real devices and WeChat font scaling are not covered.')
 }
@@ -216,10 +223,10 @@ async function unpublishFixture(sessions, record) {
   await sessions.reviewer('/v1/admin/contents/' + record.id + '/unpublish', 200, { version: record.version })
 }
 
-function launchChrome(chromePath, userDataDir) {
+function launchChrome(chromePath, userDataDir, cdpPort = 0) {
   const args = [
     '--headless=new',
-    '--remote-debugging-port=0',
+    '--remote-debugging-port=' + cdpPort,
     '--user-data-dir=' + userDataDir,
     '--no-first-run',
     '--no-default-browser-check',
@@ -232,22 +239,61 @@ function launchChrome(chromePath, userDataDir) {
   const child = spawn(chromePath, args, { stdio: ['ignore', 'ignore', 'pipe'] })
   return new Promise((resolvePromise, rejectPromise) => {
     let buffer = ''
+    let settled = false
+    const label = 'Chrome/Edge'
+    const finish = (error, wsUrl) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      if (error) rejectPromise(error)
+      else resolvePromise({ child, wsUrl })
+    }
     const timer = setTimeout(() => {
-      child.kill('SIGKILL')
-      rejectPromise(new Error('Chrome did not expose a DevTools endpoint within 30s'))
+      if (!settled) child.kill('SIGKILL')
+      finish(new Error(label + ' did not expose a DevTools endpoint within 30s'))
     }, 30000)
+
+    if (cdpPort > 0) {
+      // Some Windows launchers exit immediately after spawning the real browser,
+      // so the DevTools endpoint is the source of truth, not the child process.
+      const poll = async () => {
+        try {
+          const response = await fetch('http://127.0.0.1:' + cdpPort + '/json/version', {
+            signal: AbortSignal.timeout(2000),
+          })
+          if (response.ok) {
+            const info = await response.json()
+            if (typeof info.webSocketDebuggerUrl === 'string') {
+              finish(null, info.webSocketDebuggerUrl)
+              return
+            }
+          }
+        } catch {
+          // The browser has not bound the port yet.
+        }
+        if (Date.now() >= Date.parse(startedAt) + 30000) {
+          if (!settled) child.kill('SIGKILL')
+          finish(new Error(label + ' did not expose a DevTools endpoint on port ' + cdpPort + ' within 30s'))
+          return
+        }
+        setTimeout(() => { void poll() }, 200)
+      }
+      const startedAt = new Date().toISOString()
+      void poll()
+      return
+    }
+
     child.stderr.on('data', (chunk) => {
       buffer += String(chunk)
       const marker = 'DevTools listening on '
       const at = buffer.indexOf(marker)
       if (at >= 0) {
-        clearTimeout(timer)
-        resolvePromise({ child, wsUrl: buffer.slice(at + marker.length).split('\n')[0].trim().split(' ')[0] })
+        finish(null, buffer.slice(at + marker.length).split('\n')[0].trim().split(' ')[0])
       }
     })
     child.on('exit', (code) => {
-      clearTimeout(timer)
-      rejectPromise(new Error('Chrome exited early with code ' + code + ': ' + buffer.slice(0, 400)))
+      if (!settled) child.kill('SIGKILL')
+      finish(new Error(label + ' exited early with code ' + code + ': ' + buffer.slice(0, 400)))
     })
   })
 }
@@ -557,7 +603,12 @@ function buildEntries(context) {
   const entries = []
   const push = (scenario, entry) => entries.push({ scenario, ...entry })
   if (options.scenarios.includes('normal')) {
-    push('normal', { page: 'home', path: '/pages/home/index', expect: ['最新新闻', baseline.newsTitle], home: 7 })
+    push('normal', {
+      page: 'home',
+      path: '/pages/home/index',
+      expect: ['学校发布', '成都外国语学校国际部', baseline.feedTitle],
+      home: 1,
+    })
     push('normal', { page: 'catalog', path: '/pages/catalog/index', expect: ['搜索标题或摘要', '课程体系'] })
     push('normal', { page: 'news-list', path: '/pages/news/list', expect: ['搜索内容', baseline.newsTitle] })
     push('normal', {
@@ -735,6 +786,11 @@ async function main() {
   }
 
   const baseline = {}
+  // The parent home is one global reverse-chronological feed, so its first card
+  // comes from the unfiltered public list, not from the news-only list.
+  const feed = await listPublic(options, { page: 1, pageSize: 20 })
+  if (!feed.data.length) fail('the synthetic API has no published content; seed it before auditing')
+  baseline.feedTitle = feed.data[0].title
   const news = await listPublic(options, { type: 'news', page: 1, pageSize: 20 })
   if (!news.data.length) fail('the synthetic API has no published news; seed it before auditing')
   baseline.newsId = news.data[0].id
@@ -751,6 +807,7 @@ async function main() {
   const published = []
   let browser = null
   let socket = null
+  let cdp = null
   let userDataDir = null
   const records = []
   let report = null
@@ -823,14 +880,14 @@ async function main() {
 
     mkdirSync(join(repoRoot, '.tmp'), { recursive: true })
     userDataDir = mkdtempSync(join(repoRoot, '.tmp', 'h5-audit-chrome-'))
-    browser = await launchChrome(options.chrome, userDataDir)
+    browser = await launchChrome(options.chrome, userDataDir, options.cdpPort)
     const version = await (await fetch('http://127.0.0.1:' + new URL(browser.wsUrl).port + '/json/version')).json()
     socket = new WebSocket(browser.wsUrl)
     await new Promise((resolvePromise, rejectPromise) => {
       socket.addEventListener('open', () => resolvePromise(), { once: true })
       socket.addEventListener('error', () => rejectPromise(new Error('CDP socket failed to open')), { once: true })
     })
-    const cdp = new CdpClient(socket)
+    cdp = new CdpClient(socket)
     const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' })
     const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true })
     await cdp.send('Page.enable', {}, sessionId)
@@ -916,6 +973,7 @@ async function main() {
       report.summary.skipped + ' skipped')
     return failed.length > 0 ? 1 : 0
   } finally {
+    if (cdp) await cdp.send('Browser.close').catch(() => {})
     if (socket) socket.close()
     if (browser) {
       browser.child.kill('SIGTERM')
