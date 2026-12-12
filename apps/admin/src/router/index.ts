@@ -21,9 +21,9 @@ export const routes: RouteRecordRaw[] = [
   },
   {
     path: '/',
+    name: 'home',
     component: () => import('@/layouts/AppLayout.vue'),
     children: [
-      { path: '', redirect: { name: 'contents' } },
       {
         path: 'contents',
         name: 'contents',
@@ -87,8 +87,10 @@ export function createAppRouter(history: RouterHistory = createWebHistory()) {
     // Wait for the one-time session probe before deciding anything.
     if (session.status === 'unknown') await session.restore()
 
-    if (to.name === 'login') {
-      return session.isAuthenticated ? { name: 'contents' } : true
+    if (session.isAuthenticated && (to.name === 'login' || to.name === 'home')) {
+      if (session.canReadContent) return { name: 'contents' }
+      if (session.canReadInquiries) return { name: 'inquiries' }
+      return { name: 'forbidden' }
     }
     if (to.meta.public) return true
 

@@ -334,8 +334,11 @@ describe('content workflow across two accounts', () => {
     })
     expect(response.status).toBe(201)
     const { data } = await response.json() as { data: { id: string } }
+    await goto('/')
     await signIn(E2E_USERS.admissions)
-    await goto('/inquiries')
+    await waitFor(() => router.currentRoute.value.name === 'inquiries', 'the admissions landing page')
+    await goto('/login')
+    expect(router.currentRoute.value.name).toBe('inquiries')
     await waitFor(() => text().includes('合成参观者'), 'the submitted visit')
     const kind = document.querySelector<HTMLSelectElement>('#filter-kind')!
     await choose(kind, 'consultation')
