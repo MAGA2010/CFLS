@@ -6,6 +6,7 @@ const props = withDefaults(
     open: boolean
     title: string
     description?: string
+    placement?: 'center' | 'end'
     width?: number
     closeOnEsc?: boolean
     closeOnOverlay?: boolean
@@ -81,7 +82,7 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <div v-if="open" class="overlay" @mousedown.self="closeOnOverlay && emit('close')">
+    <div v-if="open" class="overlay" :class="{ 'overlay-end': placement === 'end' }" @mousedown.self="closeOnOverlay && emit('close')">
       <div
         ref="panel"
         class="panel"
@@ -128,6 +129,28 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   animation: rise 0.14s ease-out;
+}
+
+.overlay-end {
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.overlay-end .panel {
+  height: 100%;
+  max-height: 100%;
+  max-width: 92vw;
+  border-radius: 0;
+  animation-name: slide-in;
+}
+
+.overlay-end .panel-body {
+  flex: 1;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(12px); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
 }
 
 @keyframes rise {

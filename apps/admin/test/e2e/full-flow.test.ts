@@ -8,7 +8,7 @@
  * on loopback. Only the cookie jar is simulated — see `harness.ts`.
  */
 
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import { createMemoryHistory, type Router } from 'vue-router'
 import * as api from '@/api'
@@ -67,6 +67,10 @@ function requireButton(label: string, scope: ParentNode = document): HTMLButtonE
 function panelByTitle(title: string): HTMLElement | null {
   const panels = Array.from(document.querySelectorAll<HTMLElement>('.overlay .panel'))
   return panels.find((panel) => panel.querySelector('.panel-title')?.textContent?.trim() === title) ?? null
+}
+
+function inquiryDialog(): HTMLElement | null {
+  return panelByTitle('测试咨询详情')
 }
 
 async function goto(path: string): Promise<void> {
@@ -317,6 +321,73 @@ describe('content workflow across two accounts', () => {
     expect(router.currentRoute.value.path).toBe('/contents')
     expect(text()).toContain('审计记录')
   })
+
+  it('lets admissions read a public test submission and clears it on account switch', async () => {
+    if (useSessionStore().isAuthenticated) await signOut()
+    const message = '合成留言：请介绍校园参观安排。'
+    const response = await fetch(`${server.url}/v1/public/test-inquiries`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'idempotency-key': crypto.randomUUID() },
+      body: JSON.stringify({
+        kind: 'visit', testName: '合成参观者', testContact: 'visitor@example.invalid', message, isTest: true,
+      }),
+    })
+    expect(response.status).toBe(201)
+    const { data } = await response.json() as { data: { id: string } }
+    await goto('/')
+    await signIn(E2E_USERS.admissions)
+    await waitFor(() => router.currentRoute.value.name === 'inquiries', 'the admissions landing page')
+    await goto('/login')
+    expect(router.currentRoute.value.name).toBe('inquiries')
+    await waitFor(() => text().includes('合成参观者'), 'the submitted visit')
+    const kind = document.querySelector<HTMLSelectElement>('#filter-kind')!
+    await choose(kind, 'consultation')
+    await waitFor(() => text().includes('还没有测试咨询'), 'the empty consultation filter')
+    await choose(kind, 'visit')
+    await waitFor(() => text().includes('合成参观者'), 'the visit filter')
+    const trigger = requireButton('查看')
+    trigger.focus()
+    trigger.click()
+
+    await waitFor(() => Boolean(inquiryDialog()?.textContent?.includes(data.id)), 'the matching inquiry receipt')
+    expect(inquiryDialog()!.textContent).toContain(message)
+    expect(inquiryDialog()!.contains(document.activeElement)).toBe(true)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await waitFor(() => !inquiryDialog(), 'closing the inquiry with Escape')
+    expect(document.activeElement).toBe(trigger)
+
+    // Hold a real response until after the operator dismisses the drawer.
+    const getInquiry = api.getInquiry
+    let release!: () => void
+    const gate = new Promise<void>((resolve) => { release = resolve })
+    const delayed = vi.spyOn(api, 'getInquiry').mockImplementationOnce(async (id) => {
+      const record = await getInquiry(id)
+      await gate
+      return record
+    })
+    try {
+      trigger.click()
+      await waitFor(() => Boolean(inquiryDialog()), 'the loading drawer')
+      requireButton('关闭', inquiryDialog()!).click()
+      release()
+      await delayed.mock.results[0]!.value
+      await flushPromises()
+      expect(inquiryDialog()).toBeNull()
+    } finally {
+      release()
+      delayed.mockRestore()
+    }
+
+    await signOut()
+    await signIn(E2E_USERS.editor)
+    await goto('/inquiries')
+    await waitFor(() => router.currentRoute.value.name === 'forbidden', 'the inquiry role guard')
+    expect(text()).not.toContain('合成参观者')
+    expect(text()).not.toContain(message)
+    const denied = await fetch(`${server.url}/v1/admin/inquiries/${data.id}`)
+    expect(denied.status).toBe(403)
+  })
+
 })
 
 function currentContentId(): string {

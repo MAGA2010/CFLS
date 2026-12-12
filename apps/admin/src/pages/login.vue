@@ -21,10 +21,10 @@ const hostWarning = computed(
   () => typeof window !== 'undefined' && window.location.hostname !== '127.0.0.1',
 )
 
-function safeRedirect(): string | { name: 'contents' } {
+function safeRedirect(): string {
   const value = route.query.redirect
   if (typeof value === 'string' && value.startsWith('/') && !value.startsWith('//')) return value
-  return { name: 'contents' }
+  return '/'
 }
 
 async function submit(): Promise<void> {
