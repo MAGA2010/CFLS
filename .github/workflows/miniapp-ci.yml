@@ -88,6 +88,9 @@ jobs:
       SESSION_SECRET: ci-only-session-secret-at-least-32-bytes
       CORS_ORIGIN: http://127.0.0.1:5174
       INQUIRY_ENABLED: 'true'
+      # BX-302 publishes more than 20 synthetic articles through the admin workflow in one run;
+      # the default 120 requests per minute per IP is not enough for that batch plus the other cases.
+      RATE_LIMIT_API: '600'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
