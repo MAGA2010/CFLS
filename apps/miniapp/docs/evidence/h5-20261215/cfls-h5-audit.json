@@ -1,0 +1,2175 @@
+{
+  "tool": "apps/miniapp/tools/h5-audit.mjs",
+  "toolExecuted": false,
+  "toolBlockedReason": "headless Chrome cannot start in this sandbox (macOS sandbox extension and Mach bootstrap registration are denied for every Chromium build on this machine), so tools/h5-audit.mjs could not run here. The same measurements were produced with the session in-app browser instead; re-run the committed tool on a machine where Chrome starts to obtain the JSON plus screenshots.",
+  "capturedAt": "2026-12-12T05:27:08.679Z",
+  "git": {
+    "commit": "11bd61c44bca3c4cd5c4394ba5cee60ae2b95201",
+    "branch": "feat/b-remaining"
+  },
+  "environment": {
+    "h5": "http://127.0.0.1:5174 (vite dev server, unminified; NOT the WeChat production package)",
+    "api": "http://127.0.0.1:3000 (local synthetic API on PGlite, a Postgres 16 compatible layer, not a native PostgreSQL 16 server)",
+    "browser": "session in-app browser (Electron FilePanel, Chromium based); system Chrome Google Chrome 158.0.8127.108 could not be launched",
+    "driver": "in-app browser programs; measurements run inside a same-origin iframe via page.evaluate",
+    "viewportEmulation": "same-origin iframe fixed at the audited width and 844 CSS px height; devicePixelRatio and touch emulation are not controlled, and the top-level browser viewport stays 1280x720",
+    "node": "v22.23.2",
+    "viewports": [
+      {
+        "width": 375,
+        "height": 844
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "screenshotFormat": "none (in-app browser screenshots are model-visible only and cannot be written into the repository)",
+    "paintTiming": "first-contentful-paint was not exposed for the audited iframes in this driver; domContentLoaded and load are recorded",
+    "scenarios": [
+      "normal",
+      "long-title",
+      "no-image",
+      "empty",
+      "error"
+    ],
+    "requestCounting": "business requests are counted from Resource Timing entries of the audited document; CORS preflight requests are not exposed by Resource Timing and are therefore not counted"
+  },
+  "fixtures": {
+    "longTitle": {
+      "id": "4258340a-473d-4fc1-af39-94599e1815f4",
+      "title": "长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断"
+    },
+    "longContent": {
+      "id": "5a95a153-91a5-48f1-9bac-add9c72f4397",
+      "title": "长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断"
+    },
+    "noImage": {
+      "id": "4d68ff21-b806-4915-a087-57dcc8fcae40",
+      "title": "无图巡检 241dffe1"
+    },
+    "emptyCategory": [
+      "school",
+      "head_message"
+    ],
+    "emptyKeyword": "巡检空结果cd69d75e",
+    "cleanup": "the fixtures were published through the real admin review flow in the first API process; the API process was stopped and restarted for the network error scenario, which reset the in-memory database, so no fixture cleanup was required afterwards"
+  },
+  "summary": {
+    "entries": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "pageOverflow": [],
+    "homeBusinessRequests": [
+      {
+        "viewport": 375,
+        "businessRequests": 7
+      },
+      {
+        "viewport": 390,
+        "businessRequests": 7
+      }
+    ]
+  },
+  "notVerified": [
+    "WeChat runtime: 375px layout, system maximum font, first paint, native sharing and wx.addPhoneCalendar",
+    "real devices and the WeChat developer tools simulator",
+    "screenshots were not captured: the in-app browser cannot write image files into the repository",
+    "devicePixelRatio and touch emulation (the audit runs at the in-app browser defaults)",
+    "the H5 dev server is unminified; its timings do not represent the WeChat production package",
+    "system font scaling: the font scale variable is only computed under MP-WEIXIN, so H5 always renders at scale 1"
+  ],
+  "entries": [
+    {
+      "scenario": "normal",
+      "page": "home",
+      "path": "/pages/home/index",
+      "viewport": 375,
+      "expect": [
+        "最新新闻",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-view",
+          "cls": "hero-orbit hero-orbit-large",
+          "right": 437,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "uni-view",
+          "cls": "hero-orbit hero-orbit-small",
+          "right": 418,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 1388,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "校园指南 测试环境·合成数据 成都外国语学校 国际部 测试环境演示页面 · 内容以已发布数据为准 搜索 浏览栏目 通知 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:21 学校介绍 课程体系 升学指导 招生信息 校园生活 学生会 校园新闻 联系我们 最新新闻 全部新闻 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标",
+      "location": "/#/pages/home/index",
+      "apiRequests": {
+        "total": 89,
+        "apiTotal": 7,
+        "apiGet": 7,
+        "apiPaths": [
+          "/v1/public/contents?type=news&page=1&pageSize=3",
+          "/v1/public/contents?type=outcomes&page=1&pageSize=1",
+          "/v1/public/contents?type=school&category=overview&page=1&pageSize=1",
+          "/v1/public/contents?type=academics&page=1&pageSize=1",
+          "/v1/public/contents?type=campus&page=1&pageSize=1",
+          "/v1/public/contents?type=admissions&page=1&pageSize=1",
+          "/v1/public/contents?type=student_union&page=1&pageSize=1"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": null,
+        "domContentLoaded": 54,
+        "load": 66
+      },
+      "homeBusinessRequests": 7,
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "catalog",
+      "path": "/pages/catalog/index",
+      "viewport": 375,
+      "expect": [
+        "搜索标题或摘要",
+        "课程体系"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "栏目 测试环境·合成数据 搜索标题或摘要 学校介绍 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 课程体系 课程体系总览 基础课程 AP 课程 A-Level 课程 学科目录 校历 升学指导 升学指导体系 升学去向与成就 招生信息 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 校园生活 社团、体育与艺术 寄宿、餐饮与健康 校园设施 学生会 学生会专区 校园新闻 新闻、活动与通知 联系学校 联系我们 首页 栏目 新闻",
+      "location": "/#/pages/catalog/index",
+      "apiRequests": {
+        "total": 62,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPaths": []
+      },
+      "paint": {
+        "firstContentfulPaint": 64,
+        "domContentLoaded": 42,
+        "load": 57
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 375,
+      "expect": [
+        "搜索内容",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 64,
+        "domContentLoaded": 41,
+        "load": 53
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=a3ac1629-7f22-42ee-92c5-6344e8ec1dfb",
+      "viewport": 375,
+      "expect": [
+        "新闻详情",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 合成新闻：联调通知一 2026-12-11 21:00 合成示例 这是一条合成新闻。",
+      "location": "/#/pages/news/detail?id=a3ac1629-7f22-42ee-92c5-6344e8ec1dfb",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/a3ac1629-7f22-42ee-92c5-6344e8ec1dfb"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 168,
+        "domContentLoaded": 34,
+        "load": 35
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-list",
+      "path": "/pages/content/list?type=admissions",
+      "viewport": 375,
+      "expect": [
+        "招生信息",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 389,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 484,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 567,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 663,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "招生信息 测试环境·合成数据 搜索内容 全部 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 测试咨询 合成：招生常见问题 用于测试招生栏目。 2026-12-11 20:57 合成示例 没有更多了",
+      "location": "/#/pages/content/list?type=admissions",
+      "apiRequests": {
+        "total": 85,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=admissions&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 88,
+        "domContentLoaded": 31,
+        "load": 32
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=ecfe38b6-ff81-48f0-9362-04c5000d0116",
+      "viewport": 375,
+      "expect": [
+        "内容详情",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 合成：招生常见问题 2026-12-11 20:57 合成示例 合成招生问答。",
+      "location": "/#/pages/content/detail?id=ecfe38b6-ff81-48f0-9362-04c5000d0116",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/ecfe38b6-ff81-48f0-9362-04c5000d0116"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 92,
+        "domContentLoaded": 40,
+        "load": 42
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "search",
+      "path": "/pages/search/index",
+      "viewport": 375,
+      "expect": [
+        "输入关键词开始搜索",
+        "当前为客户端检索"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 399,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 469,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 528,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 611,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 694,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 搜索标题或摘要 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 输入关键词开始搜索 在 8 个内容类型各自最新一页中检索标题与摘要。 当前为客户端检索：服务端搜索接口尚未提供，结果仅覆盖已加载范围。",
+      "location": "/#/pages/search/index",
+      "apiRequests": {
+        "total": 80,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPaths": []
+      },
+      "paint": {
+        "firstContentfulPaint": 116,
+        "domContentLoaded": 47,
+        "load": 49
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "search-result",
+      "path": "/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "viewport": 375,
+      "expect": [
+        "找到",
+        "条相关内容",
+        "已检查"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 399,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 469,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 528,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 611,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 694,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 找到 12 条相关内容 已检查 13 条已发布内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标",
+      "location": "/#/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 8,
+        "apiGet": 8,
+        "apiPaths": [
+          "/v1/public/contents?type=school&page=1&pageSize=20",
+          "/v1/public/contents?type=academics&page=1&pageSize=20",
+          "/v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "/v1/public/contents?type=student_union&page=1&pageSize=20",
+          "/v1/public/contents?type=campus&page=1&pageSize=20",
+          "/v1/public/contents?type=admissions&page=1&pageSize=20",
+          "/v1/public/contents?type=news&page=1&pageSize=20",
+          "/v1/public/contents?type=contact&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 92,
+        "domContentLoaded": 50,
+        "load": 55
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "student-union",
+      "path": "/pages/student-union/index",
+      "viewport": 375,
+      "expect": [
+        "学生会专区",
+        "合成：学生会"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "学生会 测试环境·合成数据 学生会专区 简介、动态、通知与招新分开展示，内容均来自已发布数据。 简介 动态 通知 招新 合成：学生会 用于测试学生会栏目。 2026-12-11 21:01 合成示例 查看全部简介 意见反馈与联系 如需联系学生会，请通过“联系我们”页面的已发布渠道；当前未提供在线收集表单。 本页为测试环境页面，所有示例内容均为合成数据。",
+      "location": "/#/pages/student-union/index",
+      "apiRequests": {
+        "total": 82,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=student_union&category=overview&page=1&pageSize=5"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 124,
+        "domContentLoaded": 55,
+        "load": 56
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "contact",
+      "path": "/pages/contact/index",
+      "viewport": 375,
+      "expect": [
+        "联系渠道",
+        "待学校确认"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "联系我们 测试环境·合成数据 合成：联系我们 2026-12-11 20:56 合成示例 合成联系方式页面，不包含真实联系人。 联系渠道 地址、电话、地图与社交账号仅在收到学校确认后展示。当前未取得确认信息，因此不提供可点击的拨号或导航入口。 学校地址 待学校确认 咨询电话 待学校确认 地图位置 待学校确认 公众号 / 社交账号 待学校确认 联系邮箱 待学校确认 微信客服 需在小程序后台配置后开放，当前未接入 微信客服需要在小程序后台完成配置后开放，当前未接入。 本页为测试环境页面，仅展示已发布的合成数据。",
+      "location": "/#/pages/contact/index",
+      "apiRequests": {
+        "total": 102,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=contact&category=contact&page=1&pageSize=5"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 128,
+        "domContentLoaded": 54,
+        "load": 57
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "inquiry-visit",
+      "path": "/pages/inquiry/index?kind=visit",
+      "viewport": 375,
+      "expect": [
+        "测试环境：仅可填写虚构信息",
+        "提交测试咨询"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "测试咨询 测试环境·合成数据 测试环境：仅可填写虚构信息，非正式报名渠道 类型（必填） 咨询 参观 测试称呼（必填） 0/40 填写虚构称呼 测试联系方式（必填） 0/100 例如 demo@example.invalid 留言 0/500 可选，填写虚构内容 提交测试咨询",
+      "location": "/#/pages/inquiry/index?kind=visit",
+      "apiRequests": {
+        "total": 80,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPaths": []
+      },
+      "paint": {
+        "firstContentfulPaint": 168,
+        "domContentLoaded": 75,
+        "load": 76
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "long-title",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 375,
+      "expect": [
+        "搜索内容",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 64,
+        "domContentLoaded": 43,
+        "load": 45
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "long-title",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=4258340a-473d-4fc1-af39-94599e1815f4",
+      "viewport": 375,
+      "expect": [
+        "新闻详情",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:21 合成示例 长标题与长摘要巡检正文。",
+      "location": "/#/pages/news/detail?id=4258340a-473d-4fc1-af39-94599e1815f4",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/4258340a-473d-4fc1-af39-94599e1815f4"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 108,
+        "domContentLoaded": 53,
+        "load": 54
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "long-title",
+      "page": "content-list",
+      "path": "/pages/content/list?type=campus&category=clubs",
+      "viewport": 375,
+      "expect": [
+        "搜索内容",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 414,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4302,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "社团、体育与艺术 测试环境·合成数据 搜索内容 全部 社团、体育与艺术 寄宿、餐饮与健康 校园设施 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证",
+      "location": "/#/pages/content/list?type=campus&category=clubs",
+      "apiRequests": {
+        "total": 85,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=campus&category=clubs&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 88,
+        "domContentLoaded": 39,
+        "load": 40
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "long-title",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=5a95a153-91a5-48f1-9bac-add9c72f4397",
+      "viewport": 375,
+      "expect": [
+        "内容详情",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:21 合成示例 长标题与长摘要巡检正文。",
+      "location": "/#/pages/content/detail?id=5a95a153-91a5-48f1-9bac-add9c72f4397",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/5a95a153-91a5-48f1-9bac-add9c72f4397"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 100,
+        "domContentLoaded": 43,
+        "load": 47
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "no-image",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=4d68ff21-b806-4915-a087-57dcc8fcae40",
+      "viewport": 375,
+      "expect": [
+        "内容详情",
+        "无图巡检"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 无图巡检 241dffe1 2026-12-11 21:21 合成示例 无图巡检 本条内容不含任何可用图片，用于验证无图场景的排版与占位。 项目 说明 无图 详情页使用授权占位图",
+      "location": "/#/pages/content/detail?id=4d68ff21-b806-4915-a087-57dcc8fcae40",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/4d68ff21-b806-4915-a087-57dcc8fcae40"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 100,
+        "domContentLoaded": 41,
+        "load": 43
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "empty",
+      "page": "content-list-empty",
+      "path": "/pages/content/list?type=school&category=head_message",
+      "viewport": 375,
+      "expect": [
+        "待学校确认",
+        "学校发布资料后将在此展示。"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 423,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 543,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 638,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "校长致辞 测试环境·合成数据 搜索内容 全部 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 待学校确认 学校发布资料后将在此展示。",
+      "location": "/#/pages/content/list?type=school&category=head_message",
+      "apiRequests": {
+        "total": 85,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=school&category=head_message&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 88,
+        "domContentLoaded": 38,
+        "load": 40
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "empty",
+      "page": "search-no-result",
+      "path": "/pages/search/index?keyword=%E5%B7%A1%E6%A3%80%E7%A9%BA%E7%BB%93%E6%9E%9Ccd69d75e",
+      "viewport": 375,
+      "expect": [
+        "没有找到与"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 399,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 469,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 528,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 611,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 694,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 没有找到与“巡检空结果cd69d75e”匹配的已发布内容，可尝试更短的关键词。",
+      "location": "/#/pages/search/index?keyword=%E5%B7%A1%E6%A3%80%E7%A9%BA%E7%BB%93%E6%9E%9Ccd69d75e",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 8,
+        "apiGet": 8,
+        "apiPaths": [
+          "/v1/public/contents?type=school&page=1&pageSize=20",
+          "/v1/public/contents?type=academics&page=1&pageSize=20",
+          "/v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "/v1/public/contents?type=campus&page=1&pageSize=20",
+          "/v1/public/contents?type=student_union&page=1&pageSize=20",
+          "/v1/public/contents?type=news&page=1&pageSize=20",
+          "/v1/public/contents?type=contact&page=1&pageSize=20",
+          "/v1/public/contents?type=admissions&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 92,
+        "domContentLoaded": 39,
+        "load": 40
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "error",
+      "page": "detail-404",
+      "path": "/pages/content/detail?id=7334cdf8-7791-48b3-b0ca-4bf4be4e1cd3",
+      "viewport": 375,
+      "expect": [
+        "内容不存在或已下架"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 内容不存在或已下架 请求编号 d38c3863-7494-417f-b8bb-5f0ff1a8d950 返回",
+      "location": "/#/pages/content/detail?id=7334cdf8-7791-48b3-b0ca-4bf4be4e1cd3",
+      "apiRequests": {
+        "total": 105,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/7334cdf8-7791-48b3-b0ca-4bf4be4e1cd3"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 100,
+        "domContentLoaded": 52,
+        "load": 54
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "error",
+      "page": "detail-invalid-id",
+      "path": "/pages/content/detail?id=not-a-uuid",
+      "viewport": 375,
+      "expect": [
+        "内容不存在或已下架"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 内容不存在或已下架 返回",
+      "location": "/#/pages/content/detail?id=not-a-uuid",
+      "apiRequests": {
+        "total": 104,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPaths": []
+      },
+      "paint": {
+        "firstContentfulPaint": 88,
+        "domContentLoaded": 39,
+        "load": 40
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "home",
+      "path": "/pages/home/index",
+      "viewport": 390,
+      "expect": [
+        "最新新闻",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-view",
+          "cls": "hero-orbit hero-orbit-large",
+          "right": 454,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "uni-view",
+          "cls": "hero-orbit hero-orbit-small",
+          "right": 435,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 1442,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "校园指南 测试环境·合成数据 成都外国语学校 国际部 测试环境演示页面 · 内容以已发布数据为准 搜索 浏览栏目 通知 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:21 学校介绍 课程体系 升学指导 招生信息 校园生活 学生会 校园新闻 联系我们 最新新闻 全部新闻 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标",
+      "location": "/#/pages/home/index",
+      "apiRequests": {
+        "total": 89,
+        "apiTotal": 7,
+        "apiGet": 7,
+        "apiPaths": [
+          "/v1/public/contents?type=news&page=1&pageSize=3",
+          "/v1/public/contents?type=school&category=overview&page=1&pageSize=1",
+          "/v1/public/contents?type=academics&page=1&pageSize=1",
+          "/v1/public/contents?type=outcomes&page=1&pageSize=1",
+          "/v1/public/contents?type=campus&page=1&pageSize=1",
+          "/v1/public/contents?type=student_union&page=1&pageSize=1",
+          "/v1/public/contents?type=admissions&page=1&pageSize=1"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 96,
+        "domContentLoaded": 76,
+        "load": 78
+      },
+      "homeBusinessRequests": 7,
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "catalog",
+      "path": "/pages/catalog/index",
+      "viewport": 390,
+      "expect": [
+        "搜索标题或摘要",
+        "课程体系"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "栏目 测试环境·合成数据 搜索标题或摘要 学校介绍 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 课程体系 课程体系总览 基础课程 AP 课程 A-Level 课程 学科目录 校历 升学指导 升学指导体系 升学去向与成就 招生信息 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 校园生活 社团、体育与艺术 寄宿、餐饮与健康 校园设施 学生会 学生会专区 校园新闻 新闻、活动与通知 联系学校 联系我们 首页 栏目 新闻",
+      "location": "/#/pages/catalog/index",
+      "apiRequests": {
+        "total": 62,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPaths": []
+      },
+      "paint": {
+        "firstContentfulPaint": 80,
+        "domContentLoaded": 46,
+        "load": 48
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 390,
+      "expect": [
+        "搜索内容",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 88,
+        "domContentLoaded": 54,
+        "load": 56
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=a3ac1629-7f22-42ee-92c5-6344e8ec1dfb",
+      "viewport": 390,
+      "expect": [
+        "新闻详情",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 合成新闻：联调通知一 2026-12-11 21:00 合成示例 这是一条合成新闻。",
+      "location": "/#/pages/news/detail?id=a3ac1629-7f22-42ee-92c5-6344e8ec1dfb",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/a3ac1629-7f22-42ee-92c5-6344e8ec1dfb"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 120,
+        "domContentLoaded": 54,
+        "load": 55
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-list",
+      "path": "/pages/content/list?type=admissions",
+      "viewport": 390,
+      "expect": [
+        "招生信息",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 404,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 503,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 589,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 688,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "招生信息 测试环境·合成数据 搜索内容 全部 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 测试咨询 合成：招生常见问题 用于测试招生栏目。 2026-12-11 20:57 合成示例 没有更多了",
+      "location": "/#/pages/content/list?type=admissions",
+      "apiRequests": {
+        "total": 85,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=admissions&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 112,
+        "domContentLoaded": 42,
+        "load": 43
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=ecfe38b6-ff81-48f0-9362-04c5000d0116",
+      "viewport": 390,
+      "expect": [
+        "内容详情",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 合成：招生常见问题 2026-12-11 20:57 合成示例 合成招生问答。",
+      "location": "/#/pages/content/detail?id=ecfe38b6-ff81-48f0-9362-04c5000d0116",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/ecfe38b6-ff81-48f0-9362-04c5000d0116"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 116,
+        "domContentLoaded": 40,
+        "load": 42
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "search",
+      "path": "/pages/search/index",
+      "viewport": 390,
+      "expect": [
+        "输入关键词开始搜索",
+        "当前为客户端检索"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 414,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 487,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 548,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 634,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 721,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 搜索标题或摘要 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 输入关键词开始搜索 在 8 个内容类型各自最新一页中检索标题与摘要。 当前为客户端检索：服务端搜索接口尚未提供，结果仅覆盖已加载范围。",
+      "location": "/#/pages/search/index",
+      "apiRequests": {
+        "total": 80,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPaths": []
+      },
+      "paint": {
+        "firstContentfulPaint": 100,
+        "domContentLoaded": 40,
+        "load": 42
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "search-result",
+      "path": "/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "viewport": 390,
+      "expect": [
+        "找到",
+        "条相关内容",
+        "已检查"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 414,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 487,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 548,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 634,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 721,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 找到 12 条相关内容 已检查 13 条已发布内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标",
+      "location": "/#/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 8,
+        "apiGet": 8,
+        "apiPaths": [
+          "/v1/public/contents?type=school&page=1&pageSize=20",
+          "/v1/public/contents?type=academics&page=1&pageSize=20",
+          "/v1/public/contents?type=student_union&page=1&pageSize=20",
+          "/v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "/v1/public/contents?type=campus&page=1&pageSize=20",
+          "/v1/public/contents?type=admissions&page=1&pageSize=20",
+          "/v1/public/contents?type=news&page=1&pageSize=20",
+          "/v1/public/contents?type=contact&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 104,
+        "domContentLoaded": 39,
+        "load": 40
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "student-union",
+      "path": "/pages/student-union/index",
+      "viewport": 390,
+      "expect": [
+        "学生会专区",
+        "合成：学生会"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "学生会 测试环境·合成数据 学生会专区 简介、动态、通知与招新分开展示，内容均来自已发布数据。 简介 动态 通知 招新 合成：学生会 用于测试学生会栏目。 2026-12-11 21:01 合成示例 查看全部简介 意见反馈与联系 如需联系学生会，请通过“联系我们”页面的已发布渠道；当前未提供在线收集表单。 本页为测试环境页面，所有示例内容均为合成数据。",
+      "location": "/#/pages/student-union/index",
+      "apiRequests": {
+        "total": 82,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=student_union&category=overview&page=1&pageSize=5"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 108,
+        "domContentLoaded": 45,
+        "load": 46
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "contact",
+      "path": "/pages/contact/index",
+      "viewport": 390,
+      "expect": [
+        "联系渠道",
+        "待学校确认"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "联系我们 测试环境·合成数据 合成：联系我们 2026-12-11 20:56 合成示例 合成联系方式页面，不包含真实联系人。 联系渠道 地址、电话、地图与社交账号仅在收到学校确认后展示。当前未取得确认信息，因此不提供可点击的拨号或导航入口。 学校地址 待学校确认 咨询电话 待学校确认 地图位置 待学校确认 公众号 / 社交账号 待学校确认 联系邮箱 待学校确认 微信客服 需在小程序后台配置后开放，当前未接入 微信客服需要在小程序后台完成配置后开放，当前未接入。 本页为测试环境页面，仅展示已发布的合成数据。",
+      "location": "/#/pages/contact/index",
+      "apiRequests": {
+        "total": 102,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=contact&category=contact&page=1&pageSize=5"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 112,
+        "domContentLoaded": 40,
+        "load": 42
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "normal",
+      "page": "inquiry-visit",
+      "path": "/pages/inquiry/index?kind=visit",
+      "viewport": 390,
+      "expect": [
+        "测试环境：仅可填写虚构信息",
+        "提交测试咨询"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "测试咨询 测试环境·合成数据 测试环境：仅可填写虚构信息，非正式报名渠道 类型（必填） 咨询 参观 测试称呼（必填） 0/40 填写虚构称呼 测试联系方式（必填） 0/100 例如 demo@example.invalid 留言 0/500 可选，填写虚构内容 提交测试咨询",
+      "location": "/#/pages/inquiry/index?kind=visit",
+      "apiRequests": {
+        "total": 80,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPaths": []
+      },
+      "paint": {
+        "firstContentfulPaint": 108,
+        "domContentLoaded": 47,
+        "load": 49
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "long-title",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 390,
+      "expect": [
+        "搜索内容",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 87,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 76,
+        "domContentLoaded": 43,
+        "load": 48
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "long-title",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=4258340a-473d-4fc1-af39-94599e1815f4",
+      "viewport": 390,
+      "expect": [
+        "新闻详情",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:21 合成示例 长标题与长摘要巡检正文。",
+      "location": "/#/pages/news/detail?id=4258340a-473d-4fc1-af39-94599e1815f4",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/4258340a-473d-4fc1-af39-94599e1815f4"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 112,
+        "domContentLoaded": 43,
+        "load": 44
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "long-title",
+      "page": "content-list",
+      "path": "/pages/content/list?type=campus&category=clubs",
+      "viewport": 390,
+      "expect": [
+        "搜索内容",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 430,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "right": 4474,
+          "clipped": true,
+          "insideScrollContainer": false
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "社团、体育与艺术 测试环境·合成数据 搜索内容 全部 社团、体育与艺术 寄宿、餐饮与健康 校园设施 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 长摘要巡检 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证",
+      "location": "/#/pages/content/list?type=campus&category=clubs",
+      "apiRequests": {
+        "total": 85,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=campus&category=clubs&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 108,
+        "domContentLoaded": 45,
+        "load": 47
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "long-title",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=5a95a153-91a5-48f1-9bac-add9c72f4397",
+      "viewport": 390,
+      "expect": [
+        "内容详情",
+        "LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 长标题巡检 LONGTOKENXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断合成超长标题用于验证换行与截断 2026-12-11 21:21 合成示例 长标题与长摘要巡检正文。",
+      "location": "/#/pages/content/detail?id=5a95a153-91a5-48f1-9bac-add9c72f4397",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/5a95a153-91a5-48f1-9bac-add9c72f4397"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 116,
+        "domContentLoaded": 37,
+        "load": 39
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "no-image",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=4d68ff21-b806-4915-a087-57dcc8fcae40",
+      "viewport": 390,
+      "expect": [
+        "内容详情",
+        "无图巡检"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 4,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 无图巡检 241dffe1 2026-12-11 21:21 合成示例 无图巡检 本条内容不含任何可用图片，用于验证无图场景的排版与占位。 项目 说明 无图 详情页使用授权占位图",
+      "location": "/#/pages/content/detail?id=4d68ff21-b806-4915-a087-57dcc8fcae40",
+      "apiRequests": {
+        "total": 106,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/4d68ff21-b806-4915-a087-57dcc8fcae40"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 116,
+        "domContentLoaded": 42,
+        "load": 44
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "empty",
+      "page": "content-list-empty",
+      "path": "/pages/content/list?type=school&category=head_message",
+      "viewport": 390,
+      "expect": [
+        "待学校确认",
+        "学校发布资料后将在此展示。"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 439,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 564,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 663,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "校长致辞 测试环境·合成数据 搜索内容 全部 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 待学校确认 学校发布资料后将在此展示。",
+      "location": "/#/pages/content/list?type=school&category=head_message",
+      "apiRequests": {
+        "total": 85,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents?type=school&category=head_message&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 104,
+        "domContentLoaded": 43,
+        "load": 50
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "empty",
+      "page": "search-no-result",
+      "path": "/pages/search/index?keyword=%E5%B7%A1%E6%A3%80%E7%A9%BA%E7%BB%93%E6%9E%9Ccd69d75e",
+      "viewport": 390,
+      "expect": [
+        "没有找到与"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 414,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 487,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 548,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 634,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 721,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 没有找到与“巡检空结果cd69d75e”匹配的已发布内容，可尝试更短的关键词。",
+      "location": "/#/pages/search/index?keyword=%E5%B7%A1%E6%A3%80%E7%A9%BA%E7%BB%93%E6%9E%9Ccd69d75e",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 8,
+        "apiGet": 8,
+        "apiPaths": [
+          "/v1/public/contents?type=school&page=1&pageSize=20",
+          "/v1/public/contents?type=academics&page=1&pageSize=20",
+          "/v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "/v1/public/contents?type=campus&page=1&pageSize=20",
+          "/v1/public/contents?type=student_union&page=1&pageSize=20",
+          "/v1/public/contents?type=news&page=1&pageSize=20",
+          "/v1/public/contents?type=contact&page=1&pageSize=20",
+          "/v1/public/contents?type=admissions&page=1&pageSize=20"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 112,
+        "domContentLoaded": 48,
+        "load": 49
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "error",
+      "page": "detail-404",
+      "path": "/pages/content/detail?id=7334cdf8-7791-48b3-b0ca-4bf4be4e1cd3",
+      "viewport": 390,
+      "expect": [
+        "内容不存在或已下架"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 内容不存在或已下架 请求编号 2ab5ef4c-334b-42d3-8e14-77887bb6d9a3 返回",
+      "location": "/#/pages/content/detail?id=7334cdf8-7791-48b3-b0ca-4bf4be4e1cd3",
+      "apiRequests": {
+        "total": 105,
+        "apiTotal": 1,
+        "apiGet": 1,
+        "apiPaths": [
+          "/v1/public/contents/7334cdf8-7791-48b3-b0ca-4bf4be4e1cd3"
+        ]
+      },
+      "paint": {
+        "firstContentfulPaint": 120,
+        "domContentLoaded": 45,
+        "load": 52
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "error",
+      "page": "detail-invalid-id",
+      "path": "/pages/content/detail?id=not-a-uuid",
+      "viewport": 390,
+      "expect": [
+        "内容不存在或已下架"
+      ],
+      "status": "pass",
+      "notes": [],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 内容不存在或已下架 返回",
+      "location": "/#/pages/content/detail?id=not-a-uuid",
+      "apiRequests": {
+        "total": 104,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPaths": []
+      },
+      "paint": {
+        "firstContentfulPaint": 112,
+        "domContentLoaded": 40,
+        "load": 43
+      },
+      "method": "in-app browser (Electron FilePanel) + same-origin iframe fixed at 390x844 CSS px"
+    },
+    {
+      "scenario": "error",
+      "page": "news-list-network-error",
+      "path": "/pages/news/list",
+      "viewport": 375,
+      "expect": [
+        "网络不可用，请检查连接后重试"
+      ],
+      "status": "pass",
+      "notes": [
+        "measured while the local API process was stopped (real connection failure, not a simulated error)",
+        "the client issued 2 requests: the first attempt plus one automatic GET retry"
+      ],
+      "expectFound": true,
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 网络不可用，请检查连接后重试 重试 首页 栏目 新闻",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 2,
+        "apiGet": 2,
+        "apiPaths": [
+          "/v1/public/contents?type=news&page=1&pageSize=20",
+          "/v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "after": {
+        "action": "real mouse click on the retry button of the error state, after the API process was restarted",
+        "clicked": "重试",
+        "recovered": true,
+        "innerWidth": 375,
+        "scrollWidth": 375,
+        "offenders": [],
+        "apiRequests": {
+          "total": 89,
+          "apiTotal": 3,
+          "apiGet": 3,
+          "apiPaths": [
+            "/v1/public/contents?type=news&page=1&pageSize=20",
+            "/v1/public/contents?type=news&page=1&pageSize=20",
+            "/v1/public/contents?type=news&page=1&pageSize=20"
+          ]
+        },
+        "text": "新闻 测试环境·合成数据 搜索内容 合成新闻：联调通知一 第一条合成新闻。 2026-12-11 21:21 合成示例 合成新闻：联调通知二 第二条合成新闻。 2026-12-11 21:20 合成示例 合成新闻：联调通知三 第三条合成新闻。 2026-12-11 21:19 合成示例 没有更多了 首页 栏目 新闻"
+      },
+      "method": "session in-app browser (Electron FilePanel) driving a same-origin iframe fixed at 375x844 CSS px"
+    },
+    {
+      "scenario": "error",
+      "page": "news-list-network-error",
+      "path": "/pages/news/list",
+      "viewport": 390,
+      "expect": [
+        "网络不可用，请检查连接后重试"
+      ],
+      "status": "pass",
+      "notes": [
+        "measured while the local API process was stopped (real connection failure, not a simulated error)",
+        "the client issued 2 requests: the first attempt plus one automatic GET retry"
+      ],
+      "expectFound": true,
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 网络不可用，请检查连接后重试 重试 首页 栏目 新闻",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 2,
+        "apiGet": 2,
+        "apiPaths": [
+          "/v1/public/contents?type=news&page=1&pageSize=20",
+          "/v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "after": {
+        "action": "real mouse click on the retry button of the error state, after the API process was restarted",
+        "clicked": "重试",
+        "recovered": true,
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "offenders": [],
+        "apiRequests": {
+          "total": 89,
+          "apiTotal": 3,
+          "apiGet": 3,
+          "apiPaths": [
+            "/v1/public/contents?type=news&page=1&pageSize=20",
+            "/v1/public/contents?type=news&page=1&pageSize=20",
+            "/v1/public/contents?type=news&page=1&pageSize=20"
+          ]
+        },
+        "text": "新闻 测试环境·合成数据 搜索内容 合成新闻：联调通知一 第一条合成新闻。 2026-12-11 21:21 合成示例 合成新闻：联调通知二 第二条合成新闻。 2026-12-11 21:20 合成示例 合成新闻：联调通知三 第三条合成新闻。 2026-12-11 21:19 合成示例 没有更多了 首页 栏目 新闻"
+      },
+      "method": "session in-app browser (Electron FilePanel) driving a same-origin iframe fixed at 390x844 CSS px"
+    }
+  ]
+}
