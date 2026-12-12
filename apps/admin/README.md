@@ -36,10 +36,11 @@ Verified locally:
 
 Still open:
 
-- the GitHub-hosted Actions run for the workflow has not been observed; the same commands pass locally;
 - a non-developer rehearsal of the operations manual (CX-601) has not been performed;
 - sprint-two pages 9–14 (dashboard, content blocks, assets, activities, column permissions, keyword search) are **not implemented** — the contract has no endpoints for them yet. No placeholder buttons were added for them;
 - no production deployment, real PostgreSQL acceptance run, or WeChat-client validation is claimed.
+
+CI status for this branch: [Admin CI](https://github.com/MAGA2010/CFLS/actions/runs/48937356399) — install, generated-type diff, lint, typecheck, unit tests, end-to-end suite and build all pass on `ubuntu-latest` with Node 22.
 
 ## Prerequisites
 
