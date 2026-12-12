@@ -1,0 +1,27 @@
+﻿栏目,点击后的 H5 路径,页面首条内容或空态
+学校概况,/pages/content/list?type=school&category=overview,合成：学校概况
+校长致辞,/pages/content/list?type=school&category=head_message,待学校确认
+使命愿景校训,/pages/content/list?type=school&category=mission,待学校确认
+发展历程,/pages/content/list?type=school&category=history,待学校确认
+管理团队与师资,/pages/content/list?type=school&category=faculty,待学校确认
+认证与合作,/pages/content/list?type=school&category=partnerships,待学校确认
+课程体系总览,/pages/content/list?type=academics&category=overview,合成：课程体系总览
+基础课程,/pages/content/list?type=academics&category=foundation,待学校确认
+AP 课程,/pages/content/list?type=academics&category=ap,待学校确认
+A-Level 课程,/pages/content/list?type=academics&category=alevel,待学校确认
+学科目录,/pages/content/list?type=academics&category=subjects,待学校确认
+校历,/pages/content/list?type=academics&category=calendar,待学校确认
+升学指导体系,/pages/content/list?type=outcomes&category=counseling,待学校确认
+升学去向与成就,/pages/content/list?type=outcomes&category=outcomes,合成：升学成果
+为什么选择我们,/pages/content/list?type=admissions&category=why_us,待学校确认
+申请流程,/pages/content/list?type=admissions&category=application,待学校确认
+入学要求与测试,/pages/content/list?type=admissions&category=requirements,待学校确认
+学费与费用,/pages/content/list?type=admissions&category=fees,待学校确认
+常见问题,/pages/content/list?type=admissions&category=faq,合成：招生常见问题
+咨询与预约,/pages/content/list?type=admissions&category=consultation,待学校确认
+社团、体育与艺术,/pages/content/list?type=campus&category=clubs,待学校确认
+寄宿、餐饮与健康,/pages/content/list?type=campus&category=boarding,待学校确认
+校园设施,/pages/content/list?type=campus&category=facilities,合成：校园设施
+学生会专区,/pages/student-union/index,合成：学生会
+新闻、活动与通知,/pages/news/list,合成新闻：联调通知一
+联系我们,/pages/contact/index,合成：联系我们
