@@ -1,0 +1,37 @@
+{
+  "name": "@cfls/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit && vue-tsc --noEmit -p tsconfig.e2e.json",
+    "lint": "oxlint src test tools -D correctness -D suspicious",
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "generate:types": "node tools/generate-types.mjs"
+  },
+  "dependencies": {
+    "pinia": "^3.0.3",
+    "vue": "^3.4.38",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^25.0.1",
+    "openapi-typescript": "^7.13.0",
+    "oxlint": "^1.94.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^3.2.7",
+    "vue-tsc": "^3.1.8",
+    "yaml": "^2.8.3"
+  }
+}
