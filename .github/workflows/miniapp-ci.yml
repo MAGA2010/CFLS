@@ -1,0 +1,144 @@
+name: Miniapp CI
+
+on:
+  pull_request:
+    paths:
+      - apps/miniapp/**
+      - apps/api/**
+      - packages/contracts/openapi.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/miniapp-ci.yml
+  push:
+    branches: [main]
+    paths:
+      - apps/miniapp/**
+      - apps/api/**
+      - packages/contracts/openapi.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/miniapp-ci.yml
+
+permissions:
+  contents: read
+
+jobs:
+  miniapp:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/miniapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/miniapp/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/miniapp/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Check generated types when the upstream contract is present
+        run: |
+          if [ -f ../../packages/contracts/openapi.yaml ]; then
+            pnpm generate:contract
+            git diff --exit-code -- src/api/generated.ts
+          fi
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Verify production excludes the inquiry page even with the flag set
+        run: |
+          pnpm build:mp-weixin
+          node tools/check-build.mjs
+        env:
+          VITE_API_BASE_URL: https://example.invalid
+          VITE_INQUIRY_ENABLED: 'true'
+      - name: Verify a staging build can include the inquiry page
+        run: |
+          pnpm build:staging
+          node tools/check-build.mjs dist/staging/mp-weixin --inquiry
+        env:
+          UNI_OUTPUT_DIR: ${{ github.workspace }}/apps/miniapp/dist/staging/mp-weixin
+          VITE_API_BASE_URL: https://example.invalid
+          VITE_INQUIRY_ENABLED: 'true'
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.4-alpine
+        env:
+          POSTGRES_USER: cfls
+          POSTGRES_PASSWORD: cfls-ci-only
+          POSTGRES_DB: cfls_test
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cfls -d cfls_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      NODE_ENV: local
+      PORT: '3000'
+      PG_SCHEME: postgresql
+      PG_USER: cfls
+      PG_PASSWORD: cfls-ci-only
+      PG_DB: cfls_test
+      SESSION_SECRET: ci-only-session-secret-at-least-32-bytes
+      CORS_ORIGIN: http://127.0.0.1:5173
+      INQUIRY_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            apps/miniapp/pnpm-lock.yaml
+      - name: Install and build backend API
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Install miniapp dependencies
+        working-directory: apps/miniapp
+        run: pnpm install --frozen-lockfile
+      - name: Run miniapp integration tests against PostgreSQL and live API
+        run: |
+          set -euo pipefail
+          export DATABASE_URL="${PG_SCHEME}://${PG_USER}:${PG_PASSWORD}@127.0.0.1:5432/${PG_DB}"
+          SEED_FILE="${RUNNER_TEMP}/cfls-seed.json"
+          API_LOG="${RUNNER_TEMP}/cfls-api.log"
+          API_PID=""
+          cleanup() {
+            if [ -n "$API_PID" ]; then kill "$API_PID" 2>/dev/null || true; fi
+            rm -f "$SEED_FILE" "$API_LOG"
+          }
+          trap cleanup EXIT
+
+          pnpm migrate
+          pnpm seed:local > "$SEED_FILE"
+          node apps/api/dist/server.js > "$API_LOG" 2>&1 &
+          API_PID=$!
+
+          ready=0
+          for _ in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000/health/ready >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 0.5
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat "$API_LOG"
+            exit 1
+          fi
+
+          CFLS_B_API_URL="http://127.0.0.1:3000" \
+          CFLS_B_SEED_FILE="$SEED_FILE" \
+          CFLS_B_ORIGIN="${CORS_ORIGIN}" \
+          pnpm --dir apps/miniapp test:integration
