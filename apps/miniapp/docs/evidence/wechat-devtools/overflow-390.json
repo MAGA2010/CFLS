@@ -1,0 +1,24 @@
+{
+  "environment": {
+    "tool": "wechatwebdevtools 2.02.2611301 (darwin_arm64 dmg)",
+    "runtime": "iPhone 12/13 (Pro), iOS 10.0.1, WeChat 8.0.5, SDKVersion 2.32.3, windowWidth 390, windowHeight 762, pixelRatio 3",
+    "platform": "devtools",
+    "appid": "wxfa82394d1b862974 (test appid)",
+    "build": "apps/miniapp/dist/staging/mp-weixin",
+    "api": "local synthetic API http://127.0.0.1:3000 (PGlite memory://, published data only)",
+    "measuredAt": "2026-12-10T23:5x+08:00"
+  },
+  "method": "CDP Runtime.evaluate in the simulator renderer webview: documentElement.scrollWidth/clientWidth, plus scan of all elements whose bounding rect exceeds [0, innerWidth]",
+  "results": [
+    { "route": "/pages/home/index", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false, "offenders": ["hero-orbit decorative views clipped inside hero container (right 454>390)", "hero overlay span width 420 clipped by hero overflow"] },
+    { "route": "/pages/catalog/index", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false },
+    { "route": "/pages/news/list", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false },
+    { "route": "/pages/content/list?type=academics&category=calendar", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false, "offenders": ["filter-chip inside horizontal scroll-view (expected scrollable content)"] },
+    { "route": "/pages/content/detail?id=ecfb8646-18b2-4593-b220-bcbda1d46f7a", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false },
+    { "route": "/pages/search/index", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false, "offenders": ["filter-chip inside horizontal scroll-view (expected scrollable content)"] },
+    { "route": "/pages/student-union/index", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false },
+    { "route": "/pages/contact/index", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false },
+    { "route": "/pages/inquiry/index?kind=visit", "innerWidth": 390, "docScrollWidth": 390, "docClientWidth": 390, "pageOverflow": false }
+  ],
+  "note": "No page-level horizontal overflow (docScrollWidth == innerWidth == 390) on all measured routes. The only rect offenders are intended horizontal scroll-views and decorative hero elements clipped by the hero container."
+}
