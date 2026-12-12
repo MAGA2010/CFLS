@@ -46,7 +46,8 @@ pnpm install --frozen-lockfile
 pnpm generate:contract   # 从 ../../packages/contracts/openapi.yaml 生成 src/api/generated.ts
 pnpm lint                # oxlint
 pnpm typecheck           # vue-tsc --noEmit
-pnpm test                # Vitest 单元测试
+pnpm test                # Vitest 单元测试（9 个文件 / 116 条）
+pnpm test:integration   # 真实 API 集成测试（需 CFLS_B_API_URL 与 CFLS_B_SEED_FILE）
 ```
 
 ### 微信端构建与校验
@@ -67,6 +68,23 @@ node tools/check-build.mjs dist/staging/mp-weixin --inquiry
 `tools/check-build.mjs` 会校验：页面集合（生产 9 页 / 测试 10 页）、每页 js/json/wxml 齐全、不使用
 `page-container` 同名组件、tabBar 页面与图标存在、生产包首页与内容列表不含测试咨询/预约参观入口、
 测试包咨询页存在、主包总字节数 ≤1.5MB。
+
+## 一键回归与 H5 适配巡检
+
+```bash
+# 根 + 小程序 + 双构建 + 真实 API 集成，按顺序执行并逐条打印命令与退出码
+CFLS_B_API_URL=http://127.0.0.1:3000 \
+CFLS_B_SEED_FILE=/tmp/cfls-b-seed.json \
+CFLS_B_ORIGIN=http://127.0.0.1:5174 \
+node tools/verify-baseline.mjs            # 可加 --no-install / --skip-integration / --continue
+
+# H5 适配巡检：页面 × 视口 × 场景（正常 / 长标题 / 无图 / 空数据 / 错误态），零依赖 CDP
+CFLS_B_SEED_FILE=/tmp/cfls-b-seed.json node tools/h5-audit.mjs --start-dev
+```
+
+- `tools/verify-baseline.mjs`：缺少 `CFLS_B_API_URL` / `CFLS_B_SEED_FILE` 时明确 FAIL，不会静默跳过集成测试。
+- `tools/h5-audit.mjs`：需要可启动的系统 Chrome（`--chrome` 或 `CHROME_PATH`）；输出 `docs/evidence/h5-<日期>/`
+  下的 JSON 与逐条截图，并采集首页业务请求数（BX-601）。**它只产出 H5 证据，不覆盖微信端、真机与系统最大字体。**
 
 ## H5 本地演示（仅开发/演示，不等于微信验收）
 
@@ -104,6 +122,12 @@ pnpm test:integration
 BX-103（不存在内容 404 + requestId）、BX-204/BX-302（分类筛选与分页）、WP-03（真实 API 正文中的
 候选内容块可解析为类型化块并安全降级）。
 
+第二个 `describe` 在真实 API 上覆盖 BX-302 真实翻页（发布 21 条合成新闻后触底加载、去重、末页结束、
+下拉刷新回到第一页）、WP-02 客户端检索（标题/摘要命中、仅正文不命中、`all` 只扫各类型第一页）与
+BX-104 限流。BX-104 为 **opt-in**：加 `CFLS_B_EXPECT_RATE_LIMIT=1` 才会真实打到 429 并断言文案与
+「POST 不自动重试」，CI 默认不启用。集成套件内每个角色只登录一次（登录接口按 IP 与用户名各限流
+5 次/分钟），且发布批次需要 `RATE_LIMIT_API=600`（CI 已配置）。
+
 GitHub Actions（`.github/workflows/miniapp-ci.yml`）已自动启动 PostgreSQL 16 与 `apps/api` 执行该集成测试。
 
 ## 微信开发者工具导入步骤
@@ -127,7 +151,7 @@ GitHub Actions（`.github/workflows/miniapp-ci.yml`）已自动启动 PostgreSQL
 `rich-text`/`v-html`，未知块与非法结构安全降级。当前协议为 **B 端候选 v1，等待 A 的正式
 OpenAPI 内容块 schema**，细节见 [`docs/内容块渲染协议-候选v1.md`](docs/内容块渲染协议-候选v1.md)。
 
-## 已知限制与阻塞（截至 2026-12-10）
+## 已知限制与阻塞（截至 2026-12-15）
 
 | 项 | 状态 | 说明 |
 | --- | --- | --- |
@@ -138,6 +162,8 @@ OpenAPI 内容块 schema**，细节见 [`docs/内容块渲染协议-候选v1.md`
 | 学生会 动态/通知/招新 category | **待 A 确认** | 页面按真实接口请求，空时显示空态；不伪造内容 |
 | 联系我们渠道数据 | **待学校确认** | 地址/电话/坐标/公众号均未确认，页面不渲染可点击拨号或导航 |
 | 微信开发者工具走查 | **部分完成（模拟器已走查）** | 2026-12-10 晚使用测试号 + miniprogram-automator 完成 10 页走查、404/空态/搜索态截图与 390px 横向溢出实测（`docs/evidence/wechat-devtools/`）；375px / 系统最大字体 / 原生分享面板 / `wx.addPhoneCalendar` 真机路径仍未验证 |
+| H5 适配巡检 | **已完成（375 / 390，21 个场景）** | 2026-12-15 采集 42 条记录（`docs/evidence/h5-20261215/`），全部无页面级横向溢出，首页业务请求数 = 7；**该轮未能截图**，且 H5 结果不能替代微信端验收 |
+| 状态矩阵单元测试 | 已完成 | `test/stateMatrix.test.ts`（19 条）覆盖列表/详情/首页分区块/联系页/咨询的加载、空、404、5xx、分页失败与重试语义 |
 | 真机验证（iOS/Android） | **未执行** | 缺测试号/体验版/设备 |
 | 原生 PostgreSQL 16 CI | **未在本地执行** | 本地用 PGlite（Postgres 16 兼容）跑集成测试；真实 PG16 CI 需推送权限，当前 GitHub 认证不可用 |
 | 依赖审计 | 2 条 dev-only high | 见下方说明，未虚报为零告警 |

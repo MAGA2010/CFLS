@@ -1,12 +1,15 @@
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
-import { createClient, type Transport } from '../src/api/client'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { asClientError, createClient, type ClientError, type Transport } from '../src/api/client'
 import { apiPaths } from '../src/api/generated'
-import { createPublicApi } from '../src/api/public'
+import { createPublicApi, type ContentType } from '../src/api/public'
+import { useContentList } from '../src/composables/useContentList'
 import { useIdempotentSubmit } from '../src/composables/useIdempotentSubmit'
-import { toInquiryRequest } from '../src/lib/inquiry'
 import { parseContentDocument } from '../src/lib/contentBlocks'
+import { errorMessage } from '../src/lib/errorMessage'
+import { toInquiryRequest } from '../src/lib/inquiry'
+import { collectSearchResults, matchesKeyword, type SearchRead } from '../src/lib/search'
 
 const origin = process.env.CFLS_B_API_URL
 const seedFile = process.env.CFLS_B_SEED_FILE
@@ -30,8 +33,20 @@ const http: Transport = async ({ url, method, headers, body, signal }) => {
   }
 }
 const api = createPublicApi(createClient({ baseUrl: origin, transport: http }), true)
+const read: SearchRead = (filter, page) => api.list({ type: filter as ContentType, page, pageSize: 20 })
 
-async function login(role: keyof typeof credentials) {
+const sessions = new Map<keyof typeof credentials, ReturnType<typeof createSession>>()
+
+/** 登录接口按 IP 与用户名各限流 5 次/分钟，因此整个集成文件内每个角色只登录一次。 */
+function login(role: keyof typeof credentials) {
+  const cached = sessions.get(role)
+  if (cached) return cached
+  const created = createSession(role)
+  sessions.set(role, created)
+  return created
+}
+
+async function createSession(role: keyof typeof credentials) {
   const response = await fetch(origin + '/v1/admin/sessions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Origin: trustedOrigin },
@@ -199,4 +214,118 @@ describe('A 的真实测试 API 与 B 客户端', () => {
     }
     await expect(api.detail(record!.id)).rejects.toMatchObject({ status: 404 })
   })
+})
+
+describe('真实 API 上的翻页、客户端检索与限流（BX-302 / WP-02 / BX-104）', () => {
+  const batchSize = 21
+  const token = '检索标记' + randomUUID().slice(0, 8)
+  const bodyOnlyToken = '仅正文标记' + randomUUID().slice(0, 8)
+  const published: Array<{ id: string; version: number }> = []
+  let editor: Awaited<ReturnType<typeof login>> | undefined
+  let reviewer: Awaited<ReturnType<typeof login>> | undefined
+
+  beforeAll(async () => {
+    editor = await login('editor')
+    reviewer = await login('reviewer')
+    for (let index = 0; index < batchSize; index += 1) {
+      const inTitle = index < 3
+      const inSummary = index >= 3 && index < 6
+      const title = inTitle ? token + ' 标题命中 ' + index : '合成新闻 ' + index
+      const summary = inSummary ? token + ' 摘要命中 ' + index : '合成摘要 ' + index
+      const body = index === 6 ? '正文包含 ' + bodyOnlyToken + '，标题与摘要不含' : '合成正文 ' + index
+      const created = await editor('/v1/admin/contents', 201, {
+        type: 'news', category: 'updates', title, summary, body, isDemo: true,
+      })
+      const id = String(created.data.id)
+      const contentPath = '/v1/admin/contents/' + id
+      const submitted = await editor(contentPath + '/submit', 200, { version: Number(created.data.version) })
+      const approved = await reviewer(contentPath + '/approve', 200, { version: submitted.data.version })
+      const result = await reviewer(contentPath + '/publish', 200, { version: approved.data.version })
+      published.push({ id, version: Number(result.data.version) })
+    }
+  }, 120_000)
+
+  afterAll(async () => {
+    if (!reviewer) return
+    for (const record of published) {
+      await reviewer('/v1/admin/contents/' + record.id + '/unpublish', 200, { version: record.version })
+    }
+  }, 120_000)
+
+  it('BX-302 真实数据超过一页时触底加载、去重并在末页结束，下拉刷新回到第一页', async () => {
+    const list = useContentList((page) => api.list({ type: 'news', page, pageSize: 20 }))
+    await list.refresh()
+    expect(list.items.value).toHaveLength(20)
+    expect(list.hasMore.value).toBe(true)
+    expect(list.error.value).toBeUndefined()
+    await list.loadMore()
+    const ids = list.items.value.map((item) => item.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(ids.length).toBeGreaterThan(20)
+    expect(list.hasMore.value).toBe(false)
+    expect(list.paginationError.value).toBeUndefined()
+    const total = (await api.list({ type: 'news', page: 1, pageSize: 20 })).meta.total
+    expect(ids).toHaveLength(total)
+    await list.refresh()
+    expect(list.items.value).toHaveLength(20)
+  })
+
+  it('WP-02 客户端检索在真实 API 上只命中标题与摘要，并如实报告扫描范围', async () => {
+    const typed = await collectSearchResults(read, 'news', token)
+    expect(typed.items).toHaveLength(6)
+    expect(typed.items.every((item) => matchesKeyword(item, token))).toBe(true)
+    expect(typed.partial).toBe(false)
+    expect(typed.truncated).toBe(false)
+    expect(typed.scanned).toBeGreaterThanOrEqual(batchSize)
+
+    const bodyOnly = await collectSearchResults(read, 'news', bodyOnlyToken)
+    expect(bodyOnly.items).toEqual([])
+
+    // “全部”只检索各内容类型的第一页，因此命中数不超过按类型翻页的检索结果。
+    const firstPage = await api.list({ type: 'news', page: 1, pageSize: 20 })
+    const firstPageMatches = firstPage.data.filter((item) => matchesKeyword(item, token)).length
+    const all = await collectSearchResults(read, 'all', token)
+    expect(all.items).toHaveLength(firstPageMatches)
+    expect(all.items.every((item) => matchesKeyword(item, token))).toBe(true)
+    expect(all.partial).toBe(false)
+    expect(typed.items.length).toBeGreaterThanOrEqual(all.items.length)
+
+    const otherType = await collectSearchResults(read, 'school', token)
+    expect(otherType.items).toEqual([])
+  })
+
+  it.runIf(process.env.CFLS_B_EXPECT_RATE_LIMIT === '1')(
+    'BX-104 真实限流返回 429：客户端按错误码提示，且 POST 不自动重试',
+    async () => {
+      let attempts = 0
+      const counting: Transport = async (request) => {
+        attempts += 1
+        return http(request)
+      }
+      const client = createClient({ baseUrl: origin, transport: counting })
+      let limited: ClientError | undefined
+      let iterations = 0
+      for (let index = 0; index < 12 && !limited; index += 1) {
+        iterations += 1
+        try {
+          await client.request(apiPaths.createTestInquiry, {
+            method: 'POST',
+            body: {
+              kind: 'consultation',
+              testName: '限流联调',
+              testContact: 'rate-limit@example.invalid',
+              message: '',
+              isTest: true,
+            },
+            idempotencyKey: randomUUID(),
+          })
+        } catch (cause) {
+          limited = asClientError(cause)
+        }
+      }
+      expect(limited).toMatchObject({ kind: 'api', status: 429, code: 'RATE_LIMITED' })
+      expect(errorMessage(limited as ClientError)).toBe('操作太频繁，请稍后再试')
+      expect(attempts).toBe(iterations)
+    },
+  )
 })
