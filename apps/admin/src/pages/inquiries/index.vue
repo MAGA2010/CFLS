@@ -7,12 +7,14 @@ import DataTableWrap from '@/components/DataTableWrap.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import ErrorState from '@/components/ErrorState.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import { useRoutePagination } from '@/lib/useRoutePagination'
 import PaginationBar from '@/components/PaginationBar.vue'
 import { INQUIRY_KIND_LABEL, INQUIRY_STATUS_LABEL } from '@/lib/dict'
 import { describeError } from '@/lib/errors'
 import { formatDateTime } from '@/lib/format'
 
 const route = useRoute()
+const { page, pageSize, changePage, changePageSize } = useRoutePagination()
 const router = useRouter()
 
 const items = ref<Inquiry[]>([])
@@ -28,11 +30,8 @@ const filters = computed(() => {
   const kind = route.query.kind
   return {
     kind: kind === 'consultation' || kind === 'visit' ? (kind as InquiryKind) : undefined,
-    page: (() => {
-      const value = Number(route.query.page)
-      return Number.isInteger(value) && value > 0 ? value : 1
-    })(),
-    pageSize: 20,
+    page: page.value,
+    pageSize: pageSize.value,
   }
 })
 
@@ -65,10 +64,6 @@ function onKindChange(event: Event): void {
   else delete query.kind
   delete query.page
   void router.replace({ query })
-}
-
-function changePage(page: number): void {
-  void router.replace({ query: { ...route.query, page: String(page) } })
 }
 
 async function openDetail(row: Inquiry): Promise<void> {
@@ -178,6 +173,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
         :page-size="filters.pageSize"
         :total="total"
         @update:page="changePage"
+        @update:page-size="changePageSize"
       />
     </template>
 
