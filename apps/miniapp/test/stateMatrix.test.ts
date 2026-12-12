@@ -7,6 +7,7 @@ import type { ContentSummary, ListPublicContents } from '../src/api/public'
 import { useContentList } from '../src/composables/useContentList'
 import { useIdempotentSubmit } from '../src/composables/useIdempotentSubmit'
 import { useResource } from '../src/composables/useResource'
+import { feedTitle } from '../src/lib/feed'
 import { errorMessage } from '../src/lib/errorMessage'
 import { mapInquiryErrors, toInquiryRequest } from '../src/lib/inquiry'
 
@@ -194,7 +195,7 @@ describe('新闻详情页（useDetailPage）', () => {
     mocks.detail.mockRejectedValue({ kind: 'network' })
     await page.load()
     expect(page.state.value.status).toBe('error')
-    expect(mocks.onShare?.()).toEqual({ title: '校园指南', path: '/pages/home/index' })
+    expect(mocks.onShare?.()).toEqual({ title: feedTitle, path: '/pages/home/index' })
   })
 
   it('新闻详情拒绝非新闻内容，避免列表与详情错配', async () => {
@@ -210,20 +211,26 @@ describe('新闻详情页（useDetailPage）', () => {
   })
 })
 
-describe('首页分区块与联系页状态矩阵', () => {
-  it('首页区块：成功、空与失败互不阻塞（BX-301）', async () => {
-    const sections = [
-      useResource(async () => [makeItem('a')]),
-      useResource(async () => []),
-      useResource(async () => {
-        throw { kind: 'api', status: 500, code: 'INTERNAL_ERROR', requestId }
-      }),
-    ]
-    expect(sections.map((section) => section.state.value.status)).toEqual(['loading', 'loading', 'loading'])
-    await Promise.all(sections.map((section) => section.load()))
-    expect(sections[0].state.value.status).toBe('ready')
-    expect(sections[1].state.value).toEqual({ status: 'ready', data: [] })
-    expect(sections[2].state.value).toMatchObject({ status: 'error' })
+describe('首页图文流与联系页状态矩阵', () => {
+  it('首页图文流：一次请求成功、空态与失败态边界清楚（BX-301）', async () => {
+    const read = vi.fn().mockResolvedValueOnce(listPage(1, 1, ['a']))
+    const feed = useContentList(read)
+    await feed.refresh()
+    expect(read).toHaveBeenCalledTimes(1)
+    expect(feed.items.value.map((item) => item.id)).toEqual(['a'])
+    expect(feed.error.value).toBeUndefined()
+
+    const empty = useContentList(async () => listPage(1, 0, []))
+    await empty.refresh()
+    expect(empty.items.value).toEqual([])
+    expect(empty.error.value).toBeUndefined()
+
+    const failed = useContentList(async () => {
+      throw { kind: 'api', status: 500, code: 'INTERNAL_ERROR', requestId }
+    })
+    await failed.refresh()
+    expect(failed.items.value).toEqual([])
+    expect(failed.error.value).toMatchObject({ status: 500, code: 'INTERNAL_ERROR', requestId })
   })
 
   it('联系页：加载中骨架、无已发布内容时进入待学校确认空态', async () => {
@@ -255,6 +262,26 @@ describe('页面状态到界面的映射守卫（任务书第 6 节）', () => {
     expect(detail).toContain('variant="detail"')
     expect(detail).toContain('back-on-not-found')
     expect(detail).toContain("emit('retry')")
+  })
+
+  it('详情体是公众号式正文：显示账号、分类标签与摘要，不添加假封面图', () => {
+    const detail = source('../src/components/ArticleDetail.vue')
+    expect(detail).toContain('detail-source')
+    expect(detail).toContain('detail-tag')
+    expect(detail).toContain('detail-summary')
+    expect(detail).not.toContain('<SafeImage')
+  })
+
+  it('首页渲染单列图文流、骨架/错误/空态与触底分页，不再按栏目切块', () => {
+    const home = source('../src/pages/home/index.vue')
+    expect(home).toContain('useContentList')
+    expect(home).toContain('FeedCard')
+    expect(home).toContain('publicApi.list({ page, pageSize: feedPageSize })')
+    expect(home).toContain('onReachBottom')
+    expect(home).toContain('v-if="initialLoading"')
+    expect(home).toContain('v-else-if="error"')
+    expect(home).toContain('v-else-if="items.length === 0"')
+    expect(home).not.toContain('HomeSection')
   })
 
   it('联系页渲染骨架、错误重试与待学校确认空态，且不提供拨号或导航', () => {

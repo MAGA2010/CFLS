@@ -1,121 +1,88 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
+import { onLoad, onPullDownRefresh, onReachBottom } from '@dcloudio/uni-app'
 import { canSubmitInquiry, publicApi } from '../../api'
 import AppButton from '../../components/AppButton.vue'
-import HomeSection from '../../components/HomeSection.vue'
+import EmptyState from '../../components/EmptyState.vue'
+import ErrorState from '../../components/ErrorState.vue'
+import FeedCard from '../../components/FeedCard.vue'
+import LoadingSkeleton from '../../components/LoadingSkeleton.vue'
 import AppPageContainer from '../../components/PageContainer.vue'
-import { useResource } from '../../composables/useResource'
-import { formatLocalTime } from '../../lib/time'
-import {
-  homeGridEntries, homeSections, upcomingActivitiesBlockedNote, upcomingActivitiesTitle,
-} from '../../lib/home'
+import { useContentList } from '../../composables/useContentList'
+import { feedIntro, feedNavTitle, feedPageSize, feedTitle } from '../../lib/feed'
 import { openDetail, openList, openSearch, route } from '../../lib/routes'
-const sections = homeSections.map((section) => ({
-  ...section,
-  ...useResource(async () =>
-    (await publicApi.list({ ...section.filter, page: 1, pageSize: section.size })).data),
-}))
 
-const newsSection = sections[0]
-const notice = computed(() => {
-  const state = newsSection.state.value
-  if (state.status !== 'ready') return undefined
-  return state.data[0]
-})
+const { items, initialLoading, loadingMore, error, paginationError, hasMore, refresh, loadMore } =
+  useContentList((page) => publicApi.list({ page, pageSize: feedPageSize }))
 
-const load = () => Promise.all(sections.map((section) => section.load()))
-onLoad(() => { void load() })
+const lead = computed(() => items.value[0])
+const rest = computed(() => items.value.slice(1))
+
+const isNews = (type: string) => type === 'news'
+const open = (id: string, type: string) => openDetail(id, isNews(type))
+
+onLoad(() => { void refresh() })
 onPullDownRefresh(async () => {
-  try { await load() } finally { uni.stopPullDownRefresh() }
+  try { await refresh() } finally { uni.stopPullDownRefresh() }
 })
+onReachBottom(() => { void loadMore() })
 
 const showCatalog = () => uni.switchTab({ url: route.catalog })
-const showNews = () => uni.switchTab({ url: route.news })
 const showCourses = () => openList({ type: 'academics' })
 const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `${route.inquiry}?kind=${kind}` })
 </script>
 
 <template>
-  <AppPageContainer title="校园指南">
+  <AppPageContainer :title="feedNavTitle">
     <view class="home">
-      <view class="school-intro">
-        <view class="school-illustration" aria-hidden="true">
-          <view class="hero-orbit hero-orbit-large" />
-          <view class="hero-orbit hero-orbit-small" />
-          <view class="hero-page hero-page-back" />
-          <view class="hero-page hero-page-front">
-            <view class="hero-rule hero-rule-long" />
-            <view class="hero-rule" />
-            <view class="hero-rule hero-rule-short" />
-          </view>
+      <view class="masthead">
+        <view class="masthead-copy">
+          <text class="masthead-name">{{ feedTitle }}</text>
+          <text class="masthead-intro">{{ feedIntro }}</text>
         </view>
-        <view class="school-intro-content">
-          <view class="school-name">
-            <text class="school-name-line">成都外国语学校</text>
-            <text class="school-name-line">国际部</text>
-          </view>
-          <text class="school-slogan">测试环境演示页面 · 内容以已发布数据为准</text>
-          <view class="hero-actions">
-            <button class="school-link" hover-class="school-link-pressed" @tap="openSearch">搜索</button>
-            <button class="school-link" hover-class="school-link-pressed" @tap="showCatalog">
-              <text>浏览栏目</text><view class="school-link-arrow" aria-hidden="true" />
-            </button>
-          </view>
-        </view>
-      </view>
-
-      <button v-if="notice" class="notice-bar" hover-class="notice-pressed" @tap="openDetail(notice.id, true)">
-        <text class="notice-tag">通知</text>
-        <text class="notice-text">{{ notice.title }}</text>
-        <text class="notice-time">{{ formatLocalTime(notice.publishedAt) }}</text>
-      </button>
-      <view v-else-if="newsSection.state.value.status === 'error'" class="notice-bar notice-muted" role="status">
-        <text class="notice-text">通知栏暂时不可用，可稍后下拉刷新。</text>
-      </view>
-      <view v-else class="notice-bar notice-muted" role="status">
-        <text class="notice-text">暂无通知。</text>
-      </view>
-
-      <view class="home-grid" aria-label="栏目快捷入口">
-        <button
-          v-for="entry in homeGridEntries"
-          :key="entry.filter.type"
-          class="grid-cell"
-          hover-class="grid-pressed"
-          @tap="openList(entry.filter)"
-        >
-          <text class="grid-label">{{ entry.label }}</text>
+        <button class="search-entry" hover-class="search-pressed" aria-label="搜索内容" @tap="openSearch">
+          <view class="search-glass" aria-hidden="true" />
+          <text class="search-label">搜索</text>
         </button>
       </view>
 
-      <HomeSection
-        v-for="section in sections"
-        :key="section.filter.type"
-        :title="section.title"
-        :link="section.link"
-        :state="section.state.value"
-        :empty="section.filter.type === 'news' ? 'no-content' : 'pending-school'"
-        :hide-empty="section.filter.type === 'admissions'"
-        @open="openList(section.filter)"
-        @article="openDetail($event, section.filter.type === 'news')"
-        @retry="section.load"
-      />
+      <LoadingSkeleton v-if="initialLoading" variant="list" />
 
-      <view class="home-block" role="status">
-        <view class="block-head">
-          <text class="block-title">{{ upcomingActivitiesTitle }}</text>
-          <button class="block-link" hover-class="grid-pressed" @tap="showNews">全部新闻</button>
+      <ErrorState v-else-if="error" :error="error" @retry="refresh" />
+
+      <EmptyState v-else-if="items.length === 0" kind="no-content" />
+
+      <template v-else>
+        <view class="feed">
+          <view v-if="lead" class="feed-lead">
+            <FeedCard :article="lead" lead @tap="open(lead.id, lead.type)" />
+          </view>
+          <view v-for="item in rest" :key="item.id" class="feed-row">
+            <FeedCard :article="item" @tap="open(item.id, item.type)" />
+          </view>
         </view>
-        <text class="block-note">{{ upcomingActivitiesBlockedNote }}</text>
+
+        <view class="feed-foot" role="status">
+          <text v-if="paginationError" class="feed-foot-error">这一页没加载出来</text>
+          <AppButton v-if="paginationError" text="重试" type="plain" @tap="loadMore" />
+          <text v-else-if="loadingMore">正在加载…</text>
+          <text v-else-if="hasMore">继续上滑，查看更早的内容</text>
+          <text v-else>已经到底了</text>
+        </view>
+      </template>
+
+      <view class="browse">
+        <text class="browse-title">按栏目浏览</text>
+        <text class="browse-note">学校介绍、课程、招生、校园生活等 25 个栏目，适合查找特定信息。</text>
+        <view class="browse-actions">
+          <AppButton text="打开栏目" type="plain" @tap="showCatalog" />
+          <AppButton text="了解课程" type="plain" @tap="showCourses" />
+        </view>
       </view>
 
-      <view class="home-block">
-        <view class="block-head">
-          <text class="block-title">招生与课程</text>
-        </view>
-        <view class="block-actions">
-          <AppButton text="了解课程" type="plain" @tap="showCourses" />
+      <view class="admissions">
+        <text class="admissions-title">招生与咨询</text>
+        <view class="admissions-actions">
           <!-- #ifdef CFLS_TEST_INQUIRY -->
           <AppButton
             v-if="canSubmitInquiry"
@@ -132,51 +99,49 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
           <!-- #endif -->
         </view>
         <!-- #ifdef CFLS_TEST_INQUIRY -->
-        <text class="block-note">测试咨询与报名仅保存虚构信息，不是正式报名渠道。</text>
+        <text class="admissions-note">测试咨询与预约仅保存虚构信息，不是正式报名渠道。</text>
         <!-- #endif -->
-        <text class="block-note">招生咨询与到访预约入口以正式上线版本为准。</text>
+        <text class="admissions-note">正式招生咨询与到访预约入口以学校公布为准。</text>
       </view>
+
+      <text class="footnote">本页内容为合成数据，不代表学校正式发布内容。</text>
     </view>
   </AppPageContainer>
 </template>
 
 <style scoped lang="scss">
-.home { display: flex; flex-direction: column; gap: $space-4; }
-.school-intro {
+.home { display: flex; flex-direction: column; gap: $space-3; }
+
+.masthead {
   position: relative;
-  min-height: 282rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-4;
   overflow: hidden;
   border-radius: $radius-md;
   background: #183F9E;
   color: $surface;
 }
-.school-intro-content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $space-2;
-  max-width: 82%;
-  padding: $space-4;
-}
-.school-name {
-  font-size: calc(46rpx * var(--cfls-font-scale, 1));
-  font-weight: 750;
-  line-height: 1.16;
+.masthead-copy { display: flex; flex-direction: column; gap: $space-1; min-width: 0; }
+.masthead-name {
+  font-size: calc(36rpx * var(--cfls-font-scale, 1));
+  font-weight: 700;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
-.school-name-line { display: block; }
-.school-slogan {
+.masthead-intro {
   color: #C9D8FF;
   font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: $space-2; }
-.school-link {
+.search-entry {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: $space-2;
+  gap: $space-1;
   min-height: $tap-min-height;
   margin: 0;
   padding: 0 $space-3;
@@ -184,99 +149,43 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
   border-radius: $radius-md;
   background: #F2F5FF;
   color: $brand-ink;
-  font-size: calc(#{$font-body} * var(--cfls-font-scale, 1));
+  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
   font-weight: 700;
-  line-height: 1.25;
-  text-align: left;
-  white-space: normal;
+  line-height: 1.3;
 }
-.school-link-pressed { background: #D5E2FF; }
-.school-link-arrow {
-  flex: 0 0 $space-1;
-  height: $space-1;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-  transform: rotate(45deg);
+.search-pressed { background: #D5E2FF; }
+.search-glass {
+  width: 22rpx;
+  height: 22rpx;
+  border: 2px solid currentColor;
+  border-radius: 50%;
 }
-.school-illustration { position: absolute; right: 0; bottom: 0; width: 48%; height: 100%; pointer-events: none; }
-.hero-orbit { position: absolute; border: 1px solid #6C92EF; border-radius: 50%; }
-.hero-orbit-large { width: 340rpx; height: 340rpx; right: -155rpx; top: -58rpx; }
-.hero-orbit-small { width: 290rpx; height: 290rpx; right: -118rpx; top: -30rpx; opacity: 0.65; }
-.hero-page {
-  position: absolute;
-  bottom: -42rpx;
-  width: 147rpx;
-  height: 206rpx;
-  border: 1px solid #799AFF;
-  border-radius: $radius-md;
-}
-.hero-page-back { right: 76rpx; transform: rotate(-20deg); background: #2F5BC6; }
-.hero-page-front { right: 24rpx; transform: rotate(12deg); background: #426DDB; }
-.hero-rule { width: 72rpx; height: 4rpx; margin: $space-2 auto 0; border-radius: 5rpx; background: #B2C7FF; }
-.hero-rule-long { width: 88rpx; margin-top: $space-4; }
-.hero-rule-short { width: 52rpx; }
-.notice-bar {
-  display: flex;
-  align-items: center;
-  gap: $space-2;
-  width: 100%;
-  min-height: $tap-min-height;
-  margin: 0;
-  padding: $space-2 $space-3;
-  border-radius: $radius-md;
+
+.feed {
+  padding: 0 $space-3;
   background: $surface;
-  color: $text-primary;
-  text-align: left;
-  line-height: 1.35;
-}
-.notice-pressed { background: $brand-wash; }
-.notice-muted { color: $text-secondary; }
-.notice-tag {
-  flex: 0 0 auto;
-  padding: 2rpx $space-1;
-  border-radius: 6rpx;
-  background: $brand-wash;
-  color: $brand-ink;
-  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-}
-.notice-text {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  font-size: calc(#{$font-body} * var(--cfls-font-scale, 1));
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.notice-time {
-  flex: 0 0 auto;
-  color: $text-secondary;
-  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-}
-.home-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: $space-2;
-  padding: $space-3;
   border-radius: $radius-md;
-  background: $surface;
 }
-.grid-cell {
+.feed-lead {
+  padding: $space-2 0 $space-3;
+  border-bottom: $border-hairline solid $border;
+}
+.feed-row + .feed-row { border-top: $border-hairline solid $border; }
+
+.feed-foot {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: $tap-min-height;
-  margin: 0;
-  padding: $space-1;
-  border-radius: $radius-md;
-  background: $bg-page;
-  color: $text-primary;
+  gap: $space-2;
+  padding: $space-2 0;
+  color: $text-secondary;
   font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-  line-height: 1.3;
-  text-align: center;
+  line-height: 1.5;
 }
-.grid-pressed { background: $brand-wash; }
-.grid-label { overflow-wrap: anywhere; }
-.home-block {
+.feed-foot-error { color: $state-error; }
+
+.browse,
+.admissions {
   display: flex;
   flex-direction: column;
   gap: $space-2;
@@ -284,22 +193,27 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
   border-radius: $radius-md;
   background: $surface;
 }
-.block-head { display: flex; align-items: center; justify-content: space-between; gap: $space-2; }
-.block-title { font-size: calc(#{$font-title} * var(--cfls-font-scale, 1)); font-weight: 700; }
-.block-link {
-  min-height: $tap-min-height;
-  margin: 0;
-  padding: 0 $space-1;
-  background: transparent;
-  color: $brand-ink;
-  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-  line-height: 1.3;
+.browse-title,
+.admissions-title {
+  font-size: calc(#{$font-body} * var(--cfls-font-scale, 1));
+  font-weight: 700;
+  line-height: 1.4;
 }
-.block-note {
+.browse-note,
+.admissions-note {
   color: $text-secondary;
   font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-  line-height: $leading-body;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.block-actions { display: flex; flex-wrap: wrap; gap: $space-2; }
+.browse-actions,
+.admissions-actions { display: flex; flex-wrap: wrap; gap: $space-2; }
+
+.footnote {
+  padding: 0 $space-1 $space-2;
+  color: $text-secondary;
+  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
+  line-height: 1.5;
+  text-align: center;
+}
 </style>
