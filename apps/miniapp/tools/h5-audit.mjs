@@ -4,7 +4,9 @@
 // Drives the local H5 dev server with headless Chrome over the DevTools protocol
 // (Node 22 global WebSocket, no extra dependencies) and records, for every
 // page x viewport x scenario, the document scroll width, the elements that stick out
-// of the viewport, the rendered text and a screenshot.
+// of the viewport, the rendered text and a screenshot. Entries with a post-action
+// (for example a retry that recovers from a blocked API) get a second screenshot with
+// an `-after` suffix, taken once the action has run.
 //
 // Scope warning: this produces H5 evidence only. It does NOT verify the WeChat
 // runtime, real devices, WeChat system font scaling, native sharing or
@@ -514,23 +516,31 @@ async function runEntry(context, entry, viewport) {
         record.notes.push('home page issued ' + record.apiRequests.apiGet + ' business GET requests, budget is ' + entry.home)
       }
     }
-    if (entry.afterMeasure) {
-      record.after = await entry.afterMeasure(context, record)
-      if (record.after && record.after.ok === false) {
-        record.status = 'fail'
-        record.notes.push('post-action check failed: ' + (record.after.reason || 'unknown'))
-      }
-    }
-    if (options.screenshots === 'all' || (options.screenshots === 'scenario' && entry.scenario !== 'normal')) {
+    const wantScreenshot = options.screenshots === 'all' ||
+      (options.screenshots === 'scenario' && entry.scenario !== 'normal')
+    const capture = async (suffix) => {
       const shot = await cdp.send('Page.captureScreenshot', {
         format: options.screenshotFormat,
         ...(options.screenshotFormat === 'jpeg' ? { quality: 85 } : {}),
         captureBeyondViewport: false,
       }, sessionId)
-      const name = 'cfls-h5-' + viewport + '-' + entry.scenario + '-' + entry.page + '.' +
+      const name = 'cfls-h5-' + viewport + '-' + entry.scenario + '-' + entry.page + suffix + '.' +
         (options.screenshotFormat === 'jpeg' ? 'jpg' : 'png')
       writeFileSync(join(context.outDir, name), Buffer.from(shot.data, 'base64'))
-      record.screenshot = name
+      return name
+    }
+    // The screenshot must show the state the assertions were made against, so it is
+    // captured before any post-action (for example the retry that recovers from a
+    // blocked API) changes the page.
+    if (wantScreenshot) record.screenshot = await capture('')
+    if (entry.afterMeasure) {
+      record.after = await entry.afterMeasure(context, record)
+      if (record.after && record.after.ok === false) {
+        record.status = 'fail'
+        record.notes.push('post-action check failed: ' + (record.after.reason || 'unknown'))
+      } else if (wantScreenshot && record.after) {
+        record.after.screenshot = await capture('-after')
+      }
     }
   } catch (error) {
     record.status = 'fail'
