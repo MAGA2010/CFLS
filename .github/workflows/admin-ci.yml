@@ -1,0 +1,45 @@
+name: Admin CI
+
+on:
+  pull_request:
+    paths:
+      - apps/admin/**
+      - packages/contracts/openapi.yaml
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/admin-ci.yml
+  push:
+    branches: [main]
+    paths:
+      - apps/admin/**
+      - packages/contracts/openapi.yaml
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/admin-ci.yml
+
+permissions:
+  contents: read
+
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generated types must match the frozen contract
+        run: |
+          pnpm --filter @cfls/admin generate:types
+          git diff --exit-code -- apps/admin/src/api/generated.ts
+      - run: pnpm --filter @cfls/admin lint
+      - run: pnpm --filter @cfls/admin typecheck
+      - run: pnpm --filter @cfls/admin test
+      - name: End-to-end workflow against the real API
+        run: pnpm --filter @cfls/admin test:e2e
+      - run: pnpm --filter @cfls/admin build

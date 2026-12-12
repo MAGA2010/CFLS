@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // The end-to-end test imports the API source directly, and that code uses
+    // ES2023 array helpers. The app itself keeps the ES2022 lib from
+    // tsconfig.json; only this test program needs the wider lib.
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue", "test/e2e/**/*.ts"]
+}
