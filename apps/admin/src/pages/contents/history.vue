@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import * as api from '@/api'
 import type { AdminContent, Revision } from '@/api/types'
 import AppIcon from '@/components/AppIcon.vue'
@@ -8,6 +8,7 @@ import DataTableWrap from '@/components/DataTableWrap.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import ErrorState from '@/components/ErrorState.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import { useRoutePagination } from '@/lib/useRoutePagination'
 import PaginationBar from '@/components/PaginationBar.vue'
 import StatusTag from '@/components/StatusTag.vue'
 import { describeError } from '@/lib/errors'
@@ -15,7 +16,7 @@ import { actorLabel, charCount, formatDateTime } from '@/lib/format'
 import { useSessionStore } from '@/stores/session'
 
 const route = useRoute()
-const router = useRouter()
+const { page, pageSize, changePage, changePageSize } = useRoutePagination()
 const session = useSessionStore()
 
 const contentId = computed(() => String(route.params.id ?? ''))
@@ -25,17 +26,11 @@ const total = ref(0)
 const loading = ref(true)
 const errorMessage = ref('')
 
-const page = computed(() => {
-  const value = Number(route.query.page)
-  return Number.isInteger(value) && value > 0 ? value : 1
-})
-const pageSize = 20
-
 async function load(): Promise<void> {
   loading.value = true
   errorMessage.value = ''
   try {
-    const result = await api.listRevisions(contentId.value, { page: page.value, pageSize })
+    const result = await api.listRevisions(contentId.value, { page: page.value, pageSize: pageSize.value })
     revisions.value = result.items
     total.value = result.meta.total
   } catch (error) {
@@ -55,18 +50,8 @@ async function loadContent(): Promise<void> {
   }
 }
 
-watch(
-  [contentId, page],
-  () => {
-    void load()
-    void loadContent()
-  },
-  { immediate: true },
-)
-
-function changePage(next: number): void {
-  void router.replace({ query: { ...route.query, page: String(next) } })
-}
+watch([contentId, page, pageSize], load, { immediate: true })
+watch(contentId, loadContent, { immediate: true })
 
 function snapshotSummary(revision: Revision): string {
   const body = revision.snapshot.body ?? ''
@@ -146,6 +131,7 @@ function snapshotSummary(revision: Revision): string {
         :page-size="pageSize"
         :total="total"
         @update:page="changePage"
+        @update:page-size="changePageSize"
       />
     </template>
   </div>

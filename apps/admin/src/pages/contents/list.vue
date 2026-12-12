@@ -10,6 +10,7 @@ import DataTableWrap from '@/components/DataTableWrap.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import ErrorState from '@/components/ErrorState.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import { useRoutePagination } from '@/lib/useRoutePagination'
 import PaginationBar from '@/components/PaginationBar.vue'
 import RejectDialog from '@/components/RejectDialog.vue'
 import StatusTag from '@/components/StatusTag.vue'
@@ -21,6 +22,7 @@ import { useSessionStore } from '@/stores/session'
 import { useUiStore } from '@/stores/ui'
 
 const route = useRoute()
+const { page, pageSize, changePage, changePageSize } = useRoutePagination()
 const router = useRouter()
 const session = useSessionStore()
 const ui = useUiStore()
@@ -54,11 +56,6 @@ function readStatus(value: unknown): ContentStatus | undefined {
     : undefined
 }
 
-function readPage(value: unknown, fallback: number): number {
-  const parsed = Number(value)
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback
-}
-
 const filters = computed(() => {
   const type = readType(route.query.type)
   const category = type && typeof route.query.category === 'string' ? route.query.category : undefined
@@ -66,8 +63,8 @@ const filters = computed(() => {
     type,
     category,
     status: readStatus(route.query.status),
-    page: readPage(route.query.page, 1),
-    pageSize: readPage(route.query.pageSize, 20),
+    page: page.value,
+    pageSize: pageSize.value,
   }
 })
 
@@ -132,21 +129,6 @@ function onStatusChange(event: Event): void {
 
 function resetFilters(): void {
   void router.replace({ query: {} })
-}
-
-function changePage(page: number): void {
-  const query = { ...route.query, page: String(page) }
-  void router.replace({ query })
-}
-
-function changePageSize(pageSize: number): void {
-  const query: Record<string, string> = {}
-  for (const [key, value] of Object.entries(route.query)) {
-    if (typeof value === 'string') query[key] = value
-  }
-  query.pageSize = String(pageSize)
-  delete query.page
-  void router.replace({ query })
 }
 
 function actionsFor(row: AdminContent): ContentAction[] {

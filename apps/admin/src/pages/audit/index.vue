@@ -7,6 +7,7 @@ import DataTableWrap from '@/components/DataTableWrap.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import ErrorState from '@/components/ErrorState.vue'
 import PageHeader from '@/components/PageHeader.vue'
+import { useRoutePagination } from '@/lib/useRoutePagination'
 import PaginationBar from '@/components/PaginationBar.vue'
 import { AUDIT_ACTION_LABEL, AUDIT_RESULT_LABEL } from '@/lib/dict'
 import { describeError } from '@/lib/errors'
@@ -14,6 +15,7 @@ import { actorLabel, formatDateTime, shortId } from '@/lib/format'
 import { useSessionStore } from '@/stores/session'
 
 const route = useRoute()
+const { page, pageSize, changePage, changePageSize } = useRoutePagination()
 const router = useRouter()
 const session = useSessionStore()
 
@@ -28,11 +30,8 @@ const filters = computed(() => ({
   action: typeof route.query.action === 'string' && route.query.action ? route.query.action : undefined,
   from: typeof route.query.from === 'string' && route.query.from ? route.query.from : undefined,
   to: typeof route.query.to === 'string' && route.query.to ? route.query.to : undefined,
-  page: (() => {
-    const value = Number(route.query.page)
-    return Number.isInteger(value) && value > 0 ? value : 1
-  })(),
-  pageSize: 20,
+  page: page.value,
+  pageSize: pageSize.value,
 }))
 
 async function load(): Promise<void> {
@@ -94,10 +93,6 @@ function toLocalInput(iso: string | undefined): string {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return ''
   return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}T${pad2(date.getHours())}:${pad2(date.getMinutes())}`
-}
-
-function changePage(page: number): void {
-  void router.replace({ query: { ...route.query, page: String(page) } })
 }
 
 function resultTone(result: string): string {
@@ -199,6 +194,7 @@ function resultTone(result: string): string {
         :page-size="filters.pageSize"
         :total="total"
         @update:page="changePage"
+        @update:page-size="changePageSize"
       />
     </template>
   </div>
