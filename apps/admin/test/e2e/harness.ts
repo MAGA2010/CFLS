@@ -13,6 +13,7 @@
  * `document.cookie` when a test needs to simulate a page reload.
  */
 
+import { transferableAbortController } from 'node:util'
 import { randomUUID } from 'node:crypto'
 import { buildApp } from '../../../api/src/app.js'
 import type { AppConfig } from '../../../api/src/config.js'
@@ -138,9 +139,18 @@ export function installBrowserFetch(): BrowserFetch {
     const headers = new Headers(init.headers)
     headers.set('origin', E2E_ORIGIN)
     if (jar.size > 0) headers.set('cookie', serializeJar(jar))
-    const response = await original(input, { ...init, headers })
-    applySetCookies(jar, response)
-    return response
+    // Node fetch requires a native signal; jsdom supplies a DOM-realm signal.
+    const controller = transferableAbortController()
+    const abort = () => controller.abort(init.signal?.reason)
+    if (init.signal?.aborted) abort()
+    else init.signal?.addEventListener('abort', abort, { once: true })
+    try {
+      const response = await original(input, { ...init, headers, signal: controller.signal })
+      applySetCookies(jar, response)
+      return response
+    } finally {
+      init.signal?.removeEventListener('abort', abort)
+    }
   }
 
   globalThis.fetch = patched as typeof fetch

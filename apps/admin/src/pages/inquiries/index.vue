@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import * as api from '@/api'
 import type { Inquiry, InquiryKind } from '@/api/types'
 import DataTableWrap from '@/components/DataTableWrap.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import ErrorState from '@/components/ErrorState.vue'
+import ModalShell from '@/components/ModalShell.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import PaginationBar from '@/components/PaginationBar.vue'
 import { INQUIRY_KIND_LABEL, INQUIRY_STATUS_LABEL } from '@/lib/dict'
@@ -24,6 +25,9 @@ const detail = ref<Inquiry | null>(null)
 const detailLoading = ref(false)
 const detailError = ref('')
 
+let listRequest = 0
+let detailRequest = 0
+
 const filters = computed(() => {
   const kind = route.query.kind
   return {
@@ -37,6 +41,7 @@ const filters = computed(() => {
 })
 
 async function load(): Promise<void> {
+  const request = ++listRequest
   loading.value = true
   errorMessage.value = ''
   try {
@@ -45,14 +50,16 @@ async function load(): Promise<void> {
       page: filters.value.page,
       pageSize: filters.value.pageSize,
     })
+    if (request !== listRequest) return
     items.value = result.items
     total.value = result.meta.total
   } catch (error) {
+    if (request !== listRequest) return
     items.value = []
     total.value = 0
     errorMessage.value = describeError(error)
   } finally {
-    loading.value = false
+    if (request === listRequest) loading.value = false
   }
 }
 
@@ -72,19 +79,22 @@ function changePage(page: number): void {
 }
 
 async function openDetail(row: Inquiry): Promise<void> {
+  const request = ++detailRequest
   detail.value = row
   detailLoading.value = true
   detailError.value = ''
   try {
-    detail.value = await api.getInquiry(row.id)
+    const result = await api.getInquiry(row.id)
+    if (request === detailRequest) detail.value = result
   } catch (error) {
-    detailError.value = describeError(error)
+    if (request === detailRequest) detailError.value = describeError(error)
   } finally {
-    detailLoading.value = false
+    if (request === detailRequest) detailLoading.value = false
   }
 }
 
 function closeDetail(): void {
+  ++detailRequest
   detail.value = null
   detailError.value = ''
 }
@@ -93,12 +103,10 @@ async function reloadDetail(): Promise<void> {
   if (detail.value) await openDetail(detail.value)
 }
 
-function onKeydown(event: KeyboardEvent): void {
-  if (event.key === 'Escape' && detail.value) closeDetail()
-}
-
-onMounted(() => document.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
+onBeforeUnmount(() => {
+  ++listRequest
+  ++detailRequest
+})
 </script>
 
 <template>
@@ -181,57 +189,55 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
       />
     </template>
 
-    <Teleport to="body">
-      <div v-if="detail" class="drawer-overlay" @mousedown.self="closeDetail">
-        <aside class="drawer" role="dialog" aria-modal="true" aria-label="测试咨询详情">
-          <header class="drawer-head">
-            <div>
-              <h2>测试咨询详情</h2>
-              <p class="hint">只读，仅用于测试环境核对。</p>
-            </div>
-            <button type="button" class="btn btn-quiet btn-sm" @click="closeDetail">关闭</button>
-          </header>
-
-          <div v-if="detailLoading" class="drawer-body">
-            <span class="skeleton" />
-          </div>
-
-          <ErrorState v-else-if="detailError" :message="detailError" @retry="reloadDetail" />
-
-          <dl v-else class="drawer-body detail">
-            <div>
-              <dt>类型</dt>
-              <dd>{{ INQUIRY_KIND_LABEL[detail.kind] ?? detail.kind }}</dd>
-            </div>
-            <div>
-              <dt>测试姓名</dt>
-              <dd>{{ detail.testName }}</dd>
-            </div>
-            <div>
-              <dt>测试联系方式</dt>
-              <dd class="mono">{{ detail.testContact }}</dd>
-            </div>
-            <div>
-              <dt>提交时间</dt>
-              <dd>{{ formatDateTime(detail.createdAt) }}</dd>
-            </div>
-            <div>
-              <dt>状态</dt>
-              <dd>{{ INQUIRY_STATUS_LABEL[detail.status] ?? detail.status }}</dd>
-            </div>
-            <div>
-              <dt>留言</dt>
-              <dd class="message">{{ detail.message || '（无留言）' }}</dd>
-            </div>
-            <div>
-              <dt>记录编号</dt>
-              <dd class="mono">{{ detail.id }}</dd>
-            </div>
-            <p class="synthetic-note">本条记录为合成数据，不含真实个人信息。</p>
-          </dl>
-        </aside>
+    <ModalShell
+      :open="Boolean(detail)"
+      title="测试咨询详情"
+      description="只读，仅用于测试环境核对。"
+      placement="end"
+      :width="440"
+      @close="closeDetail"
+    >
+      <div v-if="detailLoading">
+        <span class="skeleton" />
       </div>
-    </Teleport>
+
+      <ErrorState v-else-if="detailError" :message="detailError" @retry="reloadDetail" />
+
+      <dl v-else-if="detail" class="detail">
+        <div>
+          <dt>类型</dt>
+          <dd>{{ INQUIRY_KIND_LABEL[detail.kind] ?? detail.kind }}</dd>
+        </div>
+        <div>
+          <dt>测试姓名</dt>
+          <dd>{{ detail.testName }}</dd>
+        </div>
+        <div>
+          <dt>测试联系方式</dt>
+          <dd class="mono">{{ detail.testContact }}</dd>
+        </div>
+        <div>
+          <dt>提交时间</dt>
+          <dd>{{ formatDateTime(detail.createdAt) }}</dd>
+        </div>
+        <div>
+          <dt>状态</dt>
+          <dd>{{ INQUIRY_STATUS_LABEL[detail.status] ?? detail.status }}</dd>
+        </div>
+        <div>
+          <dt>留言</dt>
+          <dd class="message">{{ detail.message || '（无留言）' }}</dd>
+        </div>
+        <div>
+          <dt>记录编号</dt>
+          <dd class="mono">{{ detail.id }}</dd>
+        </div>
+        <p class="synthetic-note">本条记录为合成数据，不含真实个人信息。</p>
+      </dl>
+      <template #footer>
+        <button type="button" class="btn btn-quiet btn-sm" @click="closeDetail">关闭</button>
+      </template>
+    </ModalShell>
   </div>
 </template>
 
@@ -286,56 +292,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   height: 12px;
   border-radius: 4px;
   background: var(--surface-sunken);
-}
-
-.drawer-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: rgba(16, 24, 40, 0.36);
-  display: flex;
-  justify-content: flex-end;
-}
-
-.drawer {
-  width: 440px;
-  max-width: 92vw;
-  height: 100%;
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  flex-direction: column;
-  animation: slide 0.16s ease-out;
-}
-
-@keyframes slide {
-  from {
-    transform: translateX(12px);
-    opacity: 0.6;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-
-.drawer-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-.drawer-head h2 {
-  font-size: 15px;
-  font-weight: 650;
-}
-
-.drawer-body {
-  padding: 18px 20px;
-  overflow-y: auto;
 }
 
 .detail {
