@@ -4,13 +4,12 @@ import type { ContentSummary } from '../api/public'
 import { formatLocalTime } from '../lib/time'
 
 const props = defineProps<{ article: ContentSummary }>()
-const emit = defineEmits<{ tap: [id: string] }>()
 if (import.meta.env.DEV && !props.article) throw new Error('ArticleCard requires an article.')
 const timestamp = computed(() => formatLocalTime(props.article.publishedAt))
 </script>
 
 <template>
-  <button class="article-card" hover-class="card-pressed" :aria-label="article.title" @tap.stop="emit('tap', article.id)">
+  <view class="article-card" hover-class="card-pressed">
     <view class="article-copy">
       <text class="article-title">{{ article.title }}</text>
       <text v-if="article.summary" class="article-summary">{{ article.summary }}</text>
@@ -20,7 +19,7 @@ const timestamp = computed(() => formatLocalTime(props.article.publishedAt))
       </view>
     </view>
     <view class="article-chevron" aria-hidden="true" />
-  </button>
+  </view>
 </template>
 
 <style scoped lang="scss">

@@ -28,7 +28,13 @@ const emit = defineEmits<{ open: []; article: [id: string]; retry: [] }>()
     <LoadingSkeleton v-if="state.status === 'loading'" variant="list" />
     <ErrorState v-else-if="state.status === 'error'" :error="state.error" @retry="emit('retry')" />
     <template v-else-if="state.data.length">
-      <ArticleCard v-for="article in state.data" :key="article.id" :article="article" @tap="emit('article', $event)" />
+      <view
+        v-for="article in state.data" :key="article.id"
+        class="home-card-tap" role="button" :aria-label="article.title"
+        @tap="emit('article', article.id)"
+      >
+        <ArticleCard :article="article" />
+      </view>
     </template>
     <EmptyState v-else-if="!hideEmpty" :kind="empty" />
     <slot />
@@ -37,6 +43,7 @@ const emit = defineEmits<{ open: []; article: [id: string]; retry: [] }>()
 
 <style scoped lang="scss">
 .home-section { display: flex; flex-direction: column; gap: $space-2; min-width: 0; }
+.home-card-tap { display: block; min-width: 0; }
 .home-section-head { display: flex; align-items: center; justify-content: space-between; gap: $space-2; }
 .section-title {
   min-width: 0;

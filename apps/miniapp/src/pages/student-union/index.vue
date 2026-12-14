@@ -90,12 +90,14 @@ onPullDownRefresh(async () => {
           />
           <template v-else-if="segment.resource.state.value.status === 'ready'">
             <view v-if="segment.resource.state.value.data.length" class="segment-list">
-              <ArticleCard
+              <view
                 v-for="article in segment.resource.state.value.data"
                 :key="article.id"
-                :article="article"
-                @tap="openArticle"
-              />
+                class="segment-card-tap" role="button" :aria-label="article.title"
+                @tap="openArticle(article.id)"
+              >
+                <ArticleCard :article="article" />
+              </view>
             </view>
             <EmptyState v-else :kind="segment.empty" />
             <button
