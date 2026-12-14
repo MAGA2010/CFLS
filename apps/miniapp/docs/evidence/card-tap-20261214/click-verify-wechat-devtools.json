@@ -1,0 +1,29 @@
+{
+  "news": {
+    "cards": [
+      "合成新闻：联调通知一",
+      "合成新闻：联调通知二",
+      "合成新闻：联调通知三"
+    ],
+    "cardWrappers": 3,
+    "afterTap": {
+      "path": "pages/news/detail",
+      "query": {
+        "id": "984c5c0e-ed4d-44cb-a79d-12eee5837656"
+      },
+      "idIsUuid": true,
+      "bodyText": "新闻详情 测试环境·合成数据 合成新闻：联调通知一 2026-12-14 12:01 合成示例 这是一条合成新闻。"
+    }
+  },
+  "home": {
+    "cardWrappers": 9,
+    "afterTap": {
+      "path": "pages/news/detail",
+      "query": {
+        "id": "984c5c0e-ed4d-44cb-a79d-12eee5837656"
+      },
+      "idIsUuid": true,
+      "bodyText": "新闻详情 测试环境·合成数据 合成新闻：联调通知一 2026-12-14 12:01 合成示例 这是一条合成新闻。"
+    }
+  }
+}
