@@ -3,6 +3,54 @@
 // Edit the upstream contract and regenerate this public API projection.
 
 export interface paths {
+    "/v1/public/activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPublicActivities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/activities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPublicActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/activities/{id}/registrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createActivityRegistration"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/contents": {
         parameters: {
             query?: never;
@@ -35,6 +83,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/media/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPublicMedia"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/test-inquiries": {
         parameters: {
             query?: never;
@@ -56,12 +120,104 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Activity: {
+            /** Format: date-time */
+            endsAt: string;
+            /** Format: uuid */
+            id: string;
+            location?: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** @enum {string} */
+            status: "scheduled" | "cancelled" | "finished";
+            title: string;
+        };
+        ActivityListResponse: {
+            data?: components["schemas"]["Activity"][];
+            meta?: components["schemas"]["PaginationMeta"];
+            /** Format: uuid */
+            requestId?: string;
+        };
+        ActivityRegistrationCreate: {
+            testContact: string;
+            testName: string;
+        };
+        ActivityRegistrationResponse: {
+            data?: {
+                /** Format: uuid */
+                activityId?: string;
+                /** Format: uuid */
+                id?: string;
+                status?: string;
+            };
+            /** Format: uuid */
+            requestId?: string;
+        };
+        ActivityResponse: {
+            data?: components["schemas"]["Activity"];
+            /** Format: uuid */
+            requestId?: string;
+        };
+        /** @description Discriminated structured block; type selects the shape. Unknown types are rejected. */
+        ContentBlock: {
+            id?: string;
+            text: string;
+            /** @enum {string} */
+            type: "paragraph";
+        } | {
+            id?: string;
+            /** @enum {integer} */
+            level: 2 | 3;
+            text: string;
+            /** @enum {string} */
+            type: "heading";
+        } | {
+            alt?: string;
+            caption?: string;
+            id?: string;
+            /** @enum {string} */
+            type: "image";
+            /** Format: uri */
+            url: string;
+        } | {
+            id?: string;
+            items: {
+                date: string;
+                description?: string;
+                title: string;
+            }[];
+            /** @enum {string} */
+            type: "timeline";
+        } | {
+            id?: string;
+            items: {
+                answer: string;
+                question: string;
+            }[];
+            /** @enum {string} */
+            type: "faq";
+        } | {
+            headers: string[];
+            id?: string;
+            rows: string[][];
+            /** @enum {string} */
+            type: "table";
+        } | {
+            id?: string;
+            items: {
+                location?: string;
+                time: string;
+                title: string;
+            }[];
+            /** @enum {string} */
+            type: "schedule";
+        };
         /** @enum {string} */
         ContentType: "school" | "academics" | "outcomes" | "campus" | "student_union" | "news" | "admissions" | "contact";
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "AUTH_FAILED" | "FORBIDDEN" | "SELF_REVIEW_FORBIDDEN" | "CSRF_INVALID" | "NOT_FOUND" | "VERSION_CONFLICT" | "INVALID_TRANSITION" | "IDEMPOTENCY_CONFLICT" | "RATE_LIMITED" | "INTERNAL_ERROR";
+                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "AUTH_FAILED" | "FORBIDDEN" | "SELF_REVIEW_FORBIDDEN" | "CSRF_INVALID" | "NOT_FOUND" | "VERSION_CONFLICT" | "INVALID_TRANSITION" | "IDEMPOTENCY_CONFLICT" | "CONFLICT" | "RATE_LIMITED" | "INTERNAL_ERROR";
                 details?: unknown;
                 message: string;
             };
@@ -84,13 +240,14 @@ export interface components {
             total: number;
         };
         PublicContent: {
+            blocks?: components["schemas"]["ContentBlock"][] | null;
             body: string;
             category: string;
             /** Format: uuid */
             id: string;
             isDemo: boolean;
             /** Format: date-time */
-            publishedAt: string;
+            publishedAt: string | null;
             summary: string | null;
             title: string;
             type: components["schemas"]["ContentType"];
@@ -143,19 +300,101 @@ export interface components {
             };
         };
     };
-    parameters: never;
+    parameters: {
+        ActivityId: string;
+        MediaId: string;
+    };
     requestBodies: never;
     headers: never;
     pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    listPublicActivities: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Scheduled/finished activities */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityListResponse"];
+                };
+            };
+        };
+    };
+    getPublicActivity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ActivityId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Activity */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityResponse"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    createActivityRegistration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ActivityId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivityRegistrationCreate"];
+            };
+        };
+        responses: {
+            /** @description Registration created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityRegistrationResponse"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
     listPublicContents: {
         parameters: {
             query?: {
                 category?: string;
+                /** @description Case-insensitive match on title/summary/body */
+                keyword?: string;
                 page?: number;
                 pageSize?: number;
+                /** @description YYYY-MM filter on published_at */
+                publishedMonth?: string;
                 type?: components["schemas"]["ContentType"];
             };
             header?: never;
@@ -208,6 +447,29 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    getPublicMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["MediaId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Image bytes */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Content-Type"?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
     createTestInquiry: {
         parameters: {
             query?: never;
@@ -254,7 +516,11 @@ export interface operations {
 export const apiPaths = {
   "listPublicContents": "/v1/public/contents",
   "getPublicContent": "/v1/public/contents/{id}",
-  "createTestInquiry": "/v1/public/test-inquiries"
+  "createTestInquiry": "/v1/public/test-inquiries",
+  "listPublicActivities": "/v1/public/activities",
+  "getPublicActivity": "/v1/public/activities/{id}",
+  "createActivityRegistration": "/v1/public/activities/{id}/registrations",
+  "getPublicMedia": "/v1/public/media/{id}"
 } as const
 
 export const apiHeaders = {
@@ -284,6 +550,7 @@ export const errorCodes = [
   "VERSION_CONFLICT",
   "INVALID_TRANSITION",
   "IDEMPOTENCY_CONFLICT",
+  "CONFLICT",
   "RATE_LIMITED",
   "INTERNAL_ERROR"
 ] as const

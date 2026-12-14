@@ -49,6 +49,8 @@ paths:
       parameters:
         - { name: type, in: query, schema: { $ref: '#/components/schemas/ContentType' } }
         - { name: category, in: query, schema: { type: string, maxLength: 40 } }
+        - { name: keyword, in: query, schema: { type: string, maxLength: 120 }, description: Case-insensitive match on title/summary/body }
+        - { name: publishedMonth, in: query, schema: { type: string, pattern: '^\\d{4}-(0[1-9]|1[0-2])$' }, description: YYYY-MM filter on published_at }
         - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
         - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
       responses:
@@ -175,6 +177,10 @@ paths:
         - { name: type, in: query, schema: { $ref: '#/components/schemas/ContentType' } }
         - { name: category, in: query, schema: { type: string, maxLength: 40 } }
         - { name: status, in: query, schema: { $ref: '#/components/schemas/ContentStatus' } }
+        - { name: keyword, in: query, schema: { type: string, maxLength: 120 } }
+        - { name: authorId, in: query, schema: { type: string, format: uuid } }
+        - { name: updatedFrom, in: query, schema: { type: string, format: date-time } }
+        - { name: updatedTo, in: query, schema: { type: string, format: date-time } }
         - { name: page, in: query, schema: { type: integer, minimum: 1 } }
         - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
       responses:
@@ -351,6 +357,142 @@ paths:
               schema: { $ref: '#/components/schemas/AuditListResponse' }
         '401': { $ref: '#/components/responses/Unauthenticated' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/public/activities:
+    get:
+      tags: [Public, Activities]
+      operationId: listPublicActivities
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200': { description: Scheduled/finished activities, cancelled hidden, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityListResponse' } } } }
+  /v1/public/activities/{id}:
+    get:
+      tags: [Public, Activities]
+      operationId: getPublicActivity
+      parameters: [{ $ref: '#/components/parameters/ActivityId' }]
+      responses:
+        '200': { description: Activity, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityResponse' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/public/activities/{id}/registrations:
+    post:
+      tags: [Public, Activities]
+      operationId: createActivityRegistration
+      parameters: [{ $ref: '#/components/parameters/ActivityId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityRegistrationCreate' } } } }
+      responses:
+        '201': { description: Registration created, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityRegistrationResponse' } } } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /v1/public/media/{id}:
+    get:
+      tags: [Public, Media]
+      operationId: getPublicMedia
+      parameters: [{ $ref: '#/components/parameters/MediaId' }]
+      responses:
+        '200': { description: Image bytes, headers: { Content-Type: { schema: { type: string } }, Cache-Control: { schema: { type: string } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/admin/stats:
+    get:
+      tags: [Admin, Stats]
+      operationId: getAdminStats
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Aggregate dashboard stats, content: { application/json: { schema: { $ref: '#/components/schemas/StatsResponse' } } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+  /v1/admin/activities:
+    get:
+      tags: [Admin, Activities]
+      operationId: listAdminActivities
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: All activities incl. cancelled with registration counts, content: { application/json: { schema: { $ref: '#/components/schemas/AdminActivityListResponse' } } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+    post:
+      tags: [Admin, Activities]
+      operationId: createAdminActivity
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityCreate' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityResponse' } } } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/admin/activities/{id}:
+    patch:
+      tags: [Admin, Activities]
+      operationId: updateAdminActivityStatus
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters: [{ $ref: '#/components/parameters/ActivityId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityStatusUpdate' } } } }
+      responses:
+        '200': { description: Updated, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityResponse' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/admin/activities/{id}/registrations:
+    get:
+      tags: [Admin, Activities]
+      operationId: listActivityRegistrations
+      security: [{ sessionCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/ActivityId' }]
+      responses:
+        '200': { description: Registrations, content: { application/json: { schema: { $ref: '#/components/schemas/ActivityRegistrationListResponse' } } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/admin/media:
+    get:
+      tags: [Admin, Media]
+      operationId: listAdminMedia
+      security: [{ sessionCookie: [] }]
+      responses:
+        '200': { description: Media assets, content: { application/json: { schema: { $ref: '#/components/schemas/MediaListResponse' } } } }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+    post:
+      tags: [Admin, Media]
+      operationId: uploadAdminMedia
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '201': { description: Uploaded, content: { application/json: { schema: { $ref: '#/components/schemas/MediaResponse' } } } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/admin/users/{id}/category-grants:
+    get:
+      tags: [Admin, CategoryGrants]
+      operationId: listCategoryGrants
+      security: [{ sessionCookie: [] }]
+      parameters: [{ $ref: '#/components/parameters/UserId' }]
+      responses:
+        '200': { description: Grants, content: { application/json: { schema: { $ref: '#/components/schemas/CategoryGrantListResponse' } } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    put:
+      tags: [Admin, CategoryGrants]
+      operationId: putCategoryGrant
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters: [{ $ref: '#/components/parameters/UserId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CategoryGrantCreate' } } } }
+      responses:
+        '201': { description: Granted, content: { application/json: { schema: { $ref: '#/components/schemas/CategoryGrantResponse' } } } }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    delete:
+      tags: [Admin, CategoryGrants]
+      operationId: deleteCategoryGrant
+      security: [{ sessionCookie: [], csrfHeader: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/UserId' }
+        - { name: type, in: query, required: true, schema: { type: string } }
+        - { name: category, in: query, required: true, schema: { type: string } }
+      responses:
+        '204': { description: Revoked }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '403': { $ref: '#/components/responses/Forbidden' }
 components:
   securitySchemes:
     sessionCookie:
@@ -448,6 +590,21 @@ components:
       in: path
       required: true
       schema: { type: string, format: uuid }
+    ActivityId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    MediaId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    UserId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
   requestBodies:
     VersionRequest:
       required: true
@@ -524,6 +681,9 @@ components:
     PublicContent:
       type: object
       additionalProperties: false
+      # `blocks` is intentionally optional in the contract even though the
+      # current presenter always emits it: it is a P1 addition, and older
+      # clients / synthetic fixtures may omit it. The field is nullable.
       required: [id, type, category, title, summary, body, publishedAt, isDemo]
       properties:
         id: { type: string, format: uuid }
@@ -532,7 +692,11 @@ components:
         title: { type: string }
         summary: { type: [string, 'null'] }
         body: { type: string }
-        publishedAt: { type: string, format: date-time }
+        blocks:
+          oneOf:
+            - { type: array, items: { $ref: '#/components/schemas/ContentBlock' } }
+            - { type: 'null' }
+        publishedAt: { type: [string, 'null'], format: date-time }
         isDemo: { type: boolean }
     AdminContent:
       allOf:
@@ -555,6 +719,7 @@ components:
         title: { type: string, minLength: 1, maxLength: 120 }
         summary: { type: string, maxLength: 300 }
         body: { type: string, maxLength: 20000, default: '' }
+        blocks: { type: array, maxItems: 100, items: { $ref: '#/components/schemas/ContentBlock' } }
         isDemo: { type: boolean }
     ContentPatch:
       type: object
@@ -566,6 +731,10 @@ components:
         title: { type: string, minLength: 1, maxLength: 120 }
         summary: { type: [string, 'null'], maxLength: 300 }
         body: { type: string, maxLength: 20000 }
+        blocks:
+          oneOf:
+            - { type: array, maxItems: 100, items: { $ref: '#/components/schemas/ContentBlock' } }
+            - { type: 'null' }
         isDemo: { type: boolean }
         version: { type: integer, minimum: 1 }
     LoginRequest:
@@ -603,6 +772,12 @@ components:
               type: array
               items: { $ref: '#/components/schemas/Role' }
             environment: { type: string, enum: [local, staging, production] }
+            csrfToken:
+              type: string
+              description: >-
+                Present when the readable cfls_csrf cookie is valid. The admin
+                console uses it as X-CSRF-Token after a page refresh. Omitted
+                when the cookie is missing or invalid; the client then re-logs in.
         requestId: { type: string, format: uuid }
     TestInquiryCreate:
       type: object
@@ -679,7 +854,7 @@ components:
           properties:
             code:
               type: string
-              enum: [VALIDATION_FAILED, UNAUTHENTICATED, AUTH_FAILED, FORBIDDEN, SELF_REVIEW_FORBIDDEN, CSRF_INVALID, NOT_FOUND, VERSION_CONFLICT, INVALID_TRANSITION, IDEMPOTENCY_CONFLICT, RATE_LIMITED, INTERNAL_ERROR]
+              enum: [VALIDATION_FAILED, UNAUTHENTICATED, AUTH_FAILED, FORBIDDEN, SELF_REVIEW_FORBIDDEN, CSRF_INVALID, NOT_FOUND, VERSION_CONFLICT, INVALID_TRANSITION, IDEMPOTENCY_CONFLICT, CONFLICT, RATE_LIMITED, INTERNAL_ERROR]
             message: { type: string }
             details: {}
         requestId: { type: string, format: uuid }
@@ -690,4 +865,243 @@ components:
           type: object
           properties:
             status: { type: string, enum: [ok, ready, unavailable] }
+        requestId: { type: string, format: uuid }
+    # ---- P1 sprint: structured blocks, activities, media, stats, grants ----
+    ContentBlock:
+      type: object
+      description: Discriminated structured block; type selects the shape. Unknown types are rejected.
+      oneOf:
+        - type: object
+          required: [type, text]
+          properties:
+            id: { type: string }
+            type: { type: string, enum: [paragraph] }
+            text: { type: string, maxLength: 10000 }
+        - type: object
+          required: [type, level, text]
+          properties:
+            id: { type: string }
+            type: { type: string, enum: [heading] }
+            level: { type: integer, enum: [2, 3] }
+            text: { type: string, maxLength: 200 }
+        - type: object
+          required: [type, url]
+          properties:
+            id: { type: string }
+            type: { type: string, enum: [image] }
+            url: { type: string, format: uri, maxLength: 500 }
+            caption: { type: string, maxLength: 200 }
+            alt: { type: string, maxLength: 200 }
+        - type: object
+          required: [type, items]
+          properties:
+            id: { type: string }
+            type: { type: string, enum: [timeline] }
+            items:
+              type: array
+              minItems: 1
+              maxItems: 50
+              items:
+                type: object
+                required: [date, title]
+                properties:
+                  date: { type: string, maxLength: 40 }
+                  title: { type: string, maxLength: 200 }
+                  description: { type: string, maxLength: 2000 }
+        - type: object
+          required: [type, items]
+          properties:
+            id: { type: string }
+            type: { type: string, enum: [faq] }
+            items:
+              type: array
+              minItems: 1
+              maxItems: 50
+              items:
+                type: object
+                required: [question, answer]
+                properties:
+                  question: { type: string, maxLength: 300 }
+                  answer: { type: string, maxLength: 5000 }
+        - type: object
+          required: [type, headers, rows]
+          properties:
+            id: { type: string }
+            type: { type: string, enum: [table] }
+            headers: { type: array, minItems: 1, maxItems: 12, items: { type: string, maxLength: 100 } }
+            rows: { type: array, minItems: 1, maxItems: 100, items: { type: array, items: { type: string, maxLength: 1000 } } }
+        - type: object
+          required: [type, items]
+          properties:
+            id: { type: string }
+            type: { type: string, enum: [schedule] }
+            items:
+              type: array
+              minItems: 1
+              maxItems: 50
+              items:
+                type: object
+                required: [time, title]
+                properties:
+                  time: { type: string, maxLength: 40 }
+                  title: { type: string, maxLength: 200 }
+                  location: { type: string, maxLength: 200 }
+    Activity:
+      type: object
+      required: [id, title, startsAt, endsAt, status]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string, maxLength: 120 }
+        location: { type: string, nullable: true, maxLength: 200 }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        status: { type: string, enum: [scheduled, cancelled, finished] }
+    ActivityCreate:
+      type: object
+      additionalProperties: false
+      required: [title, startsAt, endsAt]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        location: { type: string, maxLength: 200 }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        status: { type: string, enum: [scheduled, cancelled, finished] }
+    ActivityStatusUpdate:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { type: string, enum: [scheduled, cancelled, finished] }
+    ActivityResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/Activity' }
+        requestId: { type: string, format: uuid }
+    ActivityListResponse:
+      type: object
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/Activity' } }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+        requestId: { type: string, format: uuid }
+    AdminActivity:
+      allOf:
+        - $ref: '#/components/schemas/Activity'
+        - type: object
+          properties:
+            registrationCount: { type: integer, minimum: 0 }
+    AdminActivityListResponse:
+      type: object
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/AdminActivity' } }
+        requestId: { type: string, format: uuid }
+    ActivityRegistrationCreate:
+      type: object
+      additionalProperties: false
+      required: [testName, testContact]
+      properties:
+        testName: { type: string, minLength: 1, maxLength: 40 }
+        testContact: { type: string, minLength: 3, maxLength: 100 }
+    ActivityRegistration:
+      type: object
+      required: [id, testName, testContact, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        testName: { type: string }
+        testContact: { type: string }
+        status: { type: string, enum: [new, viewed] }
+        createdAt: { type: string, format: date-time }
+    ActivityRegistrationResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            activityId: { type: string, format: uuid }
+            status: { type: string }
+        requestId: { type: string, format: uuid }
+    ActivityRegistrationListResponse:
+      type: object
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/ActivityRegistration' } }
+        requestId: { type: string, format: uuid }
+    MediaAsset:
+      type: object
+      required: [id, filename, contentType, sizeBytes, url, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        ownerId: { type: string, format: uuid }
+        filename: { type: string }
+        contentType: { type: string, enum: [image/png, image/jpeg, image/webp] }
+        sizeBytes: { type: integer, minimum: 1, maximum: 5242880 }
+        url: { type: string }
+        createdAt: { type: string, format: date-time }
+    MediaResponse:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/MediaAsset' }
+        requestId: { type: string, format: uuid }
+    MediaListResponse:
+      type: object
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/MediaAsset' } }
+        requestId: { type: string, format: uuid }
+    StatsResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          required: [byStatus, pendingReview, publishedLast7Days, testInquiries, recentActions]
+          properties:
+            byStatus:
+              type: object
+              properties:
+                draft: { type: integer }
+                pending_review: { type: integer }
+                approved: { type: integer }
+                published: { type: integer }
+            pendingReview: { type: integer }
+            publishedLast7Days: { type: integer }
+            testInquiries: { type: integer }
+            recentActions:
+              type: array
+              items:
+                type: object
+                properties:
+                  id: { type: string, format: uuid }
+                  actorId: { type: string, nullable: true }
+                  action: { type: string }
+                  targetType: { type: string }
+                  targetId: { type: string, nullable: true }
+                  result: { type: string }
+                  createdAt: { type: string, format: date-time }
+        requestId: { type: string, format: uuid }
+    CategoryGrant:
+      type: object
+      required: [type, category]
+      properties:
+        type: { type: string }
+        category: { type: string }
+    CategoryGrantCreate:
+      type: object
+      additionalProperties: false
+      required: [type, category]
+      properties:
+        type: { type: string }
+        category: { type: string }
+    CategoryGrantResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          required: [userId, type, category]
+          properties:
+            userId: { type: string, format: uuid }
+            type: { type: string }
+            category: { type: string }
+        requestId: { type: string, format: uuid }
+    CategoryGrantListResponse:
+      type: object
+      properties:
+        data: { type: array, items: { $ref: '#/components/schemas/CategoryGrant' } }
         requestId: { type: string, format: uuid }

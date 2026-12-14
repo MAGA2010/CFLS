@@ -16,6 +16,7 @@
 import { randomUUID } from 'node:crypto'
 import { buildApp } from '../../../api/src/app.js'
 import type { AppConfig } from '../../../api/src/config.js'
+import { TYPE_CATEGORY_PAIRS } from '../../../api/src/constants.js'
 import { createDatabase, type Database } from '../../../api/src/db.js'
 import { runMigrations } from '../../../api/src/migrate.js'
 import { hashPassword } from '../../../api/src/security.js'
@@ -43,7 +44,7 @@ function e2eConfig(port: number): AppConfig {
     port,
     databaseUrl: 'memory://',
     sessionSecret: 'e2e-session-secret-at-least-32-bytes',
-    corsOrigin: E2E_ORIGIN,
+    corsOrigins: [E2E_ORIGIN],
     inquiryEnabled: true,
     autoMigrate: false,
     sessionIdleTtlMin: 120,
@@ -75,6 +76,7 @@ export async function startApi(): Promise<E2eServer> {
     [E2E_USERS.admissions, ['admissions']],
     [E2E_USERS.admin, ['admin']],
   ]
+  const editorIdByUsername = new Map<string, string>()
   for (const [username, assigned] of roles) {
     const id = randomUUID()
     await db.query('INSERT INTO users (id, username, password_hash) VALUES ($1,$2,$3)', [
@@ -84,6 +86,21 @@ export async function startApi(): Promise<E2eServer> {
     ])
     for (const role of assigned) {
       await db.query('INSERT INTO user_roles (user_id, role) VALUES ($1,$2)', [id, role])
+    }
+    if (username === E2E_USERS.editor) editorIdByUsername.set(username, id)
+  }
+
+  // The e2e suite exercises the real UI draft/submit flow across columns; the
+  // column-level authorization itself is covered by the API unit tests
+  // (item 10), so grant the e2e editor every valid type:category pair to keep
+  // the UI flow focused on rendering and state transitions.
+  const editorId = editorIdByUsername.get(E2E_USERS.editor)
+  if (editorId) {
+    for (const [type, category] of TYPE_CATEGORY_PAIRS) {
+      await db.query(
+        'INSERT INTO user_category_grants (user_id, type, category) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING',
+        [editorId, type, category],
+      )
     }
   }
 

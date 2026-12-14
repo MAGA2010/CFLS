@@ -1,11 +1,28 @@
 import { z } from 'zod';
 
+// CORS_ORIGIN accepts a comma-separated allow-list of exact origins, e.g.
+// "http://127.0.0.1:5173,http://127.0.0.1:5174". Wildcard "*" is never allowed.
+const corsOriginSchema = z
+  .string()
+  .min(1)
+  .transform((raw) =>
+    raw
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean),
+  )
+  .refine((origins) => origins.length > 0, { message: 'CORS_ORIGIN must contain at least one origin' })
+  .refine((origins) => origins.every((origin) => /^https?:\/\/[^\s/]+$/.test(origin)), {
+    message: 'CORS_ORIGIN entries must be absolute http(s) origins without a path',
+  })
+  .refine((origins) => !origins.includes('*'), { message: 'CORS_ORIGIN wildcard "*" is forbidden' });
+
 const configSchema = z.object({
   NODE_ENV: z.enum(['local', 'staging', 'production']).default('local'),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   DATABASE_URL: z.string().min(1),
   SESSION_SECRET: z.string().min(32),
-  CORS_ORIGIN: z.string().url(),
+  CORS_ORIGIN: corsOriginSchema,
   INQUIRY_ENABLED: z.enum(['true', 'false']).default('false'),
   AUTO_MIGRATE: z.enum(['true', 'false']).default('false'),
   SESSION_IDLE_TTL_MIN: z.coerce.number().int().positive().default(120),
@@ -23,7 +40,7 @@ export type AppConfig = {
   port: number;
   databaseUrl: string;
   sessionSecret: string;
-  corsOrigin: string;
+  corsOrigins: string[];
   inquiryEnabled: boolean;
   autoMigrate: boolean;
   sessionIdleTtlMin: number;
@@ -48,7 +65,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     port: value.PORT,
     databaseUrl: value.DATABASE_URL,
     sessionSecret: value.SESSION_SECRET,
-    corsOrigin: value.CORS_ORIGIN,
+    corsOrigins: value.CORS_ORIGIN,
     inquiryEnabled: value.INQUIRY_ENABLED === 'true',
     autoMigrate: value.AUTO_MIGRATE === 'true',
     sessionIdleTtlMin: value.SESSION_IDLE_TTL_MIN,

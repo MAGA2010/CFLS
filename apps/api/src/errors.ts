@@ -24,6 +24,7 @@ export const errors = {
     new AppError(409, 'VERSION_CONFLICT', 'The resource version has changed', { currentVersion }),
   invalidTransition: () => new AppError(409, 'INVALID_TRANSITION', 'The requested status transition is not allowed'),
   idempotencyConflict: () => new AppError(409, 'IDEMPOTENCY_CONFLICT', 'Idempotency key was used with different content'),
+  conflict: (message = 'Resource state conflict') => new AppError(409, 'CONFLICT', message),
   rateLimited: () => new AppError(429, 'RATE_LIMITED', 'Too many requests'),
   internal: () => new AppError(500, 'INTERNAL_ERROR', 'Internal server error'),
 };

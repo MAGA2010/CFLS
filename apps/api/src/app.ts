@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import cookie from '@fastify/cookie';
 import cors from '@fastify/cors';
+import multipart from '@fastify/multipart';
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { AppConfig } from './config.js';
 import type { Database } from './db.js';
@@ -13,6 +14,10 @@ import { contentRoutes } from './routes/contents.js';
 import { healthRoutes } from './routes/health.js';
 import { inquiryRoutes } from './routes/inquiries.js';
 import { publicContentRoutes } from './routes/public-content.js';
+import { statsRoutes } from './routes/stats.js';
+import { categoryGrantRoutes } from './routes/category-grants.js';
+import { mediaRoutes } from './routes/media.js';
+import { activityRoutes } from './routes/activities.js';
 
 interface BuildOptions {
   config: AppConfig;
@@ -58,8 +63,22 @@ export async function buildApp(options: BuildOptions): Promise<FastifyInstance> 
   });
 
   await app.register(cookie);
+  await app.register(multipart, {
+    limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  });
   await app.register(cors, {
-    origin: config.corsOrigin,
+    origin: (origin, callback) => {
+      // Same-origin / non-browser requests (curl, server-to-server) have no Origin.
+      if (!origin) {
+        callback(null, true);
+        return;
+      }
+      if (config.corsOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(null, false);
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   });
@@ -98,5 +117,9 @@ export async function buildApp(options: BuildOptions): Promise<FastifyInstance> 
   await contentRoutes(app, db, config);
   await inquiryRoutes(app, db, config);
   await auditRoutes(app, db, config);
+  await statsRoutes(app, db, config);
+  await categoryGrantRoutes(app, db, config);
+  await mediaRoutes(app, db, config);
+  await activityRoutes(app, db, config);
   return app;
 }

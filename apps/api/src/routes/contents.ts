@@ -5,11 +5,13 @@ import { TRANSITIONS, type AccessKey, type Role } from '../constants.js';
 import type { Database } from '../db.js';
 import { errors } from '../errors.js';
 import { adminContent, toIso, type ContentRow } from '../presenters.js';
-import { appendAudit, requireAuth } from '../security.js';
+import { appendAudit, assertCategoryGranted, getUserCategoryGrants, requireAuth } from '../security.js';
 import type { AuthContext } from '../types.js';
 import {
   contentCreateSchema,
   contentPatchSchema,
+  parseDateRange,
+  parseKeyword,
   parsePagination,
   parseStatus,
   parseType,
@@ -30,6 +32,8 @@ interface ActionShape {
   version: number;
   reason?: string;
 }
+
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const ACTION_ACCESS: Record<keyof typeof TRANSITIONS, AccessKey> = {
   submit: 'content.submit',
@@ -82,6 +86,11 @@ export async function contentRoutes(app: FastifyInstance, db: Database, config: 
     if (query.category !== undefined && !category) throw errors.validation('Invalid category');
     if (category && !type) throw errors.validation('type is required when category is provided');
     if (type && category && !validPair(type, category)) throw errors.validation('Invalid type/category pair');
+    const keyword = parseKeyword(query.keyword);
+    const authorId = typeof query.authorId === 'string' && query.authorId ? query.authorId : undefined;
+    if (authorId && !UUID_V4.test(authorId)) throw errors.validation('Invalid authorId');
+    const updatedFrom = parseDateRange(query.updatedFrom, 'updatedFrom');
+    const updatedTo = parseDateRange(query.updatedTo, 'updatedTo');
 
     const conditions: string[] = [];
     const values: unknown[] = [];
@@ -96,6 +105,22 @@ export async function contentRoutes(app: FastifyInstance, db: Database, config: 
     if (status) {
       values.push(status);
       conditions.push(`status = $${values.length}`);
+    }
+    if (keyword) {
+      values.push(`%${keyword}%`);
+      conditions.push(`(title ILIKE $${values.length} OR summary ILIKE $${values.length} OR body ILIKE $${values.length})`);
+    }
+    if (authorId) {
+      values.push(authorId);
+      conditions.push(`author_id = $${values.length}`);
+    }
+    if (updatedFrom) {
+      values.push(updatedFrom);
+      conditions.push(`updated_at >= $${values.length}`);
+    }
+    if (updatedTo) {
+      values.push(updatedTo);
+      conditions.push(`updated_at <= $${values.length}`);
     }
     if (auth.user.roles.includes('editor') && !auth.user.roles.includes('admin') && !auth.user.roles.includes('reviewer')) {
       values.push(auth.user.id);
@@ -118,14 +143,16 @@ export async function contentRoutes(app: FastifyInstance, db: Database, config: 
   app.post('/v1/admin/contents', async (request, reply) => {
     const auth = await requireAuth(db, request, reply, config, 'content.create', { write: true });
     const body = contentCreateSchema.parse(request.body);
+    const grants = await getUserCategoryGrants(db, auth.user.id);
+    assertCategoryGranted(auth, grants, body.type, body.category);
     const id = randomUUID();
     const row = await db.transaction(async (tx) => {
       const inserted = await tx.query<ContentRow>(
         `INSERT INTO contents
-         (id, type, category, title, summary, body, status, version, author_id, is_demo)
-         VALUES ($1,$2,$3,$4,$5,$6,'draft',1,$7,$8)
+         (id, type, category, title, summary, body, blocks, status, version, author_id, is_demo)
+         VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,'draft',1,$8,$9)
          RETURNING *`,
-        [id, body.type, body.category, body.title, body.summary ?? null, body.body, auth.user.id, body.isDemo],
+        [id, body.type, body.category, body.title, body.summary ?? null, body.body, body.blocks ? JSON.stringify(body.blocks) : null, auth.user.id, body.isDemo],
       );
       const created = inserted.rows[0];
       if (!created) throw errors.internal();
@@ -169,13 +196,16 @@ export async function contentRoutes(app: FastifyInstance, db: Database, config: 
     const nextType = body.type ?? current.type;
     const nextCategory = body.category ?? current.category;
     if (!validPair(nextType, nextCategory)) throw errors.validation('Invalid type/category pair');
+    const grants = await getUserCategoryGrants(db, auth.user.id);
+    assertCategoryGranted(auth, grants, nextType, nextCategory);
 
     const row = await db.transaction(async (tx) => {
+      const nextBlocks = body.blocks === undefined ? current.blocks : body.blocks;
       const updated = await tx.query<ContentRow>(
         `UPDATE contents
-            SET type=$1, category=$2, title=$3, summary=$4, body=$5, is_demo=$6,
+            SET type=$1, category=$2, title=$3, summary=$4, body=$5, blocks=$6::jsonb, is_demo=$7,
                 version=version+1, updated_at=now()
-          WHERE id=$7 AND version=$8 AND status='draft'
+          WHERE id=$8 AND version=$9 AND status='draft'
           RETURNING *`,
         [
           nextType,
@@ -183,6 +213,7 @@ export async function contentRoutes(app: FastifyInstance, db: Database, config: 
           body.title ?? current.title,
           body.summary === undefined ? current.summary : body.summary,
           body.body ?? current.body,
+          nextBlocks === null || nextBlocks === undefined ? null : JSON.stringify(nextBlocks),
           body.isDemo ?? current.is_demo,
           id,
           body.version,
@@ -261,6 +292,8 @@ export async function contentRoutes(app: FastifyInstance, db: Database, config: 
       if (action === 'submit') {
         if (!hasRole(auth, ['editor', 'admin'])) throw errors.forbidden();
         if (!auth.user.roles.includes('admin') && current.author_id !== auth.user.id) throw errors.forbidden();
+        const grants = await getUserCategoryGrants(db, auth.user.id);
+        assertCategoryGranted(auth, grants, current.type, current.category);
       } else {
         if (!hasRole(auth, ['reviewer', 'admin'])) throw errors.forbidden();
         if (current.author_id === auth.user.id) throw errors.selfReview();

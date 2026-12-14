@@ -47,16 +47,20 @@ function safeEqual(left: string, right: string): boolean {
   return leftBuffer.length === rightBuffer.length && timingSafeEqual(leftBuffer, rightBuffer);
 }
 
+export function isTrustedOrigin(origin: string, config: AppConfig): boolean {
+  return config.corsOrigins.includes(origin);
+}
+
 export function verifyTrustedOrigin(request: FastifyRequest, config: AppConfig): void {
   const origin = request.headers.origin;
   if (typeof origin === 'string') {
-    if (origin === config.corsOrigin) return;
+    if (isTrustedOrigin(origin, config)) return;
     throw errors.csrf();
   }
   const referer = request.headers.referer;
   if (typeof referer === 'string') {
     try {
-      if (new URL(referer).origin === config.corsOrigin) return;
+      if (isTrustedOrigin(new URL(referer).origin, config)) return;
     } catch {
       // Fall through to the uniform CSRF error.
     }
@@ -173,6 +177,31 @@ export async function requireAuth(
   }
   if (options.write) verifyCsrf(request, config.sessionSecret);
   return auth;
+}
+
+/**
+ * Column-level grants (item 10). Admins and reviewers are unrestricted by
+ * role; editors may only create/edit/submit content in granted type:category
+ * pairs. An editor with zero grants is treated as "no columns" (deny by
+ * default), which is safer than silently allowing everything.
+ */
+export async function getUserCategoryGrants(db: Queryable, userId: string): Promise<Set<string>> {
+  const result = await db.query<{ type: string; category: string }>(
+    'SELECT type, category FROM user_category_grants WHERE user_id = $1',
+    [userId],
+  );
+  return new Set(result.rows.map((row) => `${row.type}:${row.category}`));
+}
+
+export function assertCategoryGranted(
+  auth: AuthContext,
+  grants: Set<string>,
+  type: string,
+  category: string,
+): void {
+  if (auth.user.roles.includes('admin') || auth.user.roles.includes('reviewer')) return;
+  if (!auth.user.roles.includes('editor')) return;
+  if (!grants.has(`${type}:${category}`)) throw errors.forbidden();
 }
 
 export async function appendAudit(
