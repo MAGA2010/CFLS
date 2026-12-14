@@ -7,6 +7,7 @@ export interface ContentRow extends Record<string, unknown> {
   title: string;
   summary: string | null;
   body: string;
+  blocks: unknown;
   status: ContentStatus;
   version: number;
   author_id: string;
@@ -25,9 +26,24 @@ export function publicContent(row: ContentRow) {
     title: row.title,
     summary: row.summary,
     body: row.body,
+    blocks: normalizeBlocks(row.blocks),
     publishedAt: toIso(row.published_at),
     isDemo: row.is_demo,
   };
+}
+
+// pg returns jsonb as a parsed object; tolerate a raw string defensively.
+function normalizeBlocks(value: unknown): unknown[] | null {
+  if (value == null) return null;
+  if (typeof value === 'string') {
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+  return Array.isArray(value) ? value : null;
 }
 
 export function adminContent(row: ContentRow) {

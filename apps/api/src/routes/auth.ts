@@ -1,3 +1,4 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { AppConfig } from '../config.js';
 import { CSRF_COOKIE, SESSION_COOKIE, type Role } from '../constants.js';
@@ -21,6 +22,12 @@ interface LoginRow extends Record<string, unknown> {
   password_hash: string;
   status: string;
   roles: string[] | null;
+}
+
+function safeEqual(left: string, right: string): boolean {
+  const leftBuffer = Buffer.from(left);
+  const rightBuffer = Buffer.from(right);
+  return leftBuffer.length === rightBuffer.length && timingSafeEqual(leftBuffer, rightBuffer);
 }
 
 export async function authRoutes(
@@ -84,12 +91,27 @@ export async function authRoutes(
 
   app.get('/v1/admin/me', async (request, reply) => {
     const auth = await loadSession(db, request, config);
+    // The readable CSRF cookie is "<token>.<hmac>". On a page refresh the
+    // browser still holds it; return the raw token so the admin console can
+    // keep sending write requests without a fresh login. If the cookie is
+    // missing or fails verification, omit csrfToken and let the client
+    // re-login (write requests will then surface CSRF_INVALID).
+    let csrfToken: string | undefined;
+    const signedCsrf = request.cookies[CSRF_COOKIE];
+    if (typeof signedCsrf === 'string') {
+      const [token, signature] = signedCsrf.split('.');
+      if (token && signature) {
+        const expected = createHmac('sha256', config.sessionSecret).update(token).digest('base64url');
+        if (safeEqual(signature, expected)) csrfToken = token;
+      }
+    }
     return reply.send({
       data: {
         id: auth.user.id,
         username: auth.user.username,
         roles: auth.user.roles,
         environment: config.nodeEnv,
+        ...(csrfToken ? { csrfToken } : {}),
       },
       requestId: request.id,
     });

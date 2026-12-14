@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "dev:seeded": "tsx src/dev-seeded.ts",
     "start": "node dist/server.js",
     "build": "esbuild src/server.ts src/seed.ts src/migrate.ts --bundle --platform=node --format=esm --packages=external --sourcemap --outdir=dist",
     "lint": "oxlint src test -D correctness -D suspicious",
@@ -15,12 +16,16 @@
     "seed:staging": "tsx src/seed.ts staging",
     "seed:local:compiled": "node dist/seed.js local",
     "seed:staging:compiled": "node dist/seed.js staging",
+    "accounts:create": "tsx src/admin-accounts.ts create",
+    "accounts:disable": "tsx src/admin-accounts.ts disable",
+    "accounts:reset-password": "tsx src/admin-accounts.ts reset-password",
     "test:smoke": "tsx test/smoke.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.14",
     "@fastify/cookie": "^11.0.2",
     "@fastify/cors": "^11.1.0",
+    "@fastify/multipart": "^9.0.3",
     "bcryptjs": "^3.0.2",
     "fastify": "^5.6.1",
     "pg": "^8.16.3",

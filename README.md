@@ -74,7 +74,7 @@ docker compose -f infra/docker-compose.yml exec api node apps/api/dist/seed.js l
 pnpm install --frozen-lockfile
 DATABASE_URL='memory://' \
 SESSION_SECRET='local-only-random-secret-at-least-32-bytes' \
-CORS_ORIGIN='http://127.0.0.1:5173' \
+CORS_ORIGIN='http://127.0.0.1:5173,http://127.0.0.1:5174' \
 INQUIRY_ENABLED=true \
 AUTO_MIGRATE=true \
 pnpm dev
@@ -86,6 +86,7 @@ pnpm dev
 
 ```bash
 pnpm dev          # AUTO_MIGRATE=true 时启动前执行迁移
+pnpm dev:seeded   # 同进程迁移+种子+启动（memory:// 也有账号，无需 Docker/PG）
 pnpm build        # API TypeScript 构建
 pnpm lint         # oxlint
 pnpm typecheck    # TypeScript strict
@@ -93,13 +94,27 @@ pnpm test         # Vitest + PGlite/PostgreSQL
 pnpm migrate      # 前向迁移
 pnpm seed:local   # local 合成数据，生产硬拒绝
 pnpm seed:staging # staging 合成数据，生产硬拒绝
+pnpm generate:types # 从 openapi.yaml 生成全量 TS 类型到 packages/contracts/generated.ts
 ```
+
+**最快本地启动（无 Docker/PostgreSQL）**：
+
+```bash
+pnpm install --frozen-lockfile
+DATABASE_URL='memory://' SESSION_SECRET='local-only-random-secret-at-least-32-bytes' \
+CORS_ORIGIN='http://127.0.0.1:5173,http://127.0.0.1:5174' \
+INQUIRY_ENABLED=true pnpm dev:seeded
+```
+
+启动后控制台只打印一次 `demo-editor/reviewer/admissions/admin` 的随机密码，用 `demo-admin` 登录 `http://127.0.0.1:3000/v1/admin/sessions`。`memory://` 进程退出数据清空，仅用于本地联调，不代表可部署数据库。
 
 测试若设置 `TEST_DATABASE_URL` 会使用真实 PostgreSQL；否则使用 PGlite。CI 同时运行真实 Postgres 迁移、二次迁移幂等检查和种子。
 
+**生成客户端类型**：改完 `packages/contracts/openapi.yaml` 后运行 `pnpm generate:types`，全量类型输出到 `packages/contracts/generated.ts`，B/C 可直接引用；admin/miniapp 各自的 `generate:types` 会生成各自的投影。
+
 ## 浏览器后台接入约定
 
-1. 登录 `POST /v1/admin/sessions`。服务端设置 `cfls_session`（HttpOnly）和 `cfls_csrf`（可供 JS 读取），响应 `data.csrfToken` 也返回当前 token。
+1. 登录 `POST /v1/admin/sessions`。服务端设置 `cfls_session`（HttpOnly）和 `cfls_csrf`（可供 JS 读取），响应 `data.csrfToken` 返回当前 token；页面刷新后 `GET /v1/admin/me` 也会在 cookie 有效时返回 `data.csrfToken`，无需重新登录。
 2. 所有管理端写请求同时发送 cookie 和 `X-CSRF-Token`。
 3. 管理端响应不缓存；收到 401 清会话并回登录页，收到 403 保留表单，收到 409 保留输入并展示当前版本。
 4. 客户端只依据 `error.code` 分派，不匹配 `message` 文案。

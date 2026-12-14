@@ -9,3 +9,6 @@ backups/
 .pglite/
 .tmp/
 .DS_Store
+# Local media uploads (item 8); production uses object storage.
+apps/api/var/
+var/media/

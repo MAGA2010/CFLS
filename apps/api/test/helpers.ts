@@ -5,6 +5,7 @@ import type { AppConfig } from '../src/config.js';
 import { createDatabase, type Database } from '../src/db.js';
 import { runMigrations } from '../src/migrate.js';
 import { hashPassword } from '../src/security.js';
+import { TYPE_CATEGORY_PAIRS } from '../src/constants.js';
 
 export const TEST_PASSWORD = 'Test-only-password-123!';
 
@@ -22,7 +23,7 @@ export function testConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     port: 3000,
     databaseUrl: process.env.TEST_DATABASE_URL ?? 'memory://',
     sessionSecret: 'test-session-secret-at-least-32-bytes',
-    corsOrigin: 'http://127.0.0.1:5173',
+    corsOrigins: ['http://127.0.0.1:5173', 'http://127.0.0.1:5174'],
     inquiryEnabled: true,
     autoMigrate: false,
     sessionIdleTtlMin: 120,
@@ -60,12 +61,28 @@ export async function createTestContext(overrides: Partial<AppConfig> = {}): Pro
     passwordHash,
   ]);
   await db.query("INSERT INTO user_roles (user_id, role) VALUES ($1,'editor'), ($1,'reviewer')", [multiId]);
+
+  // Test editors are granted every column by default so the existing workflow
+  // tests exercise the happy path. A dedicated column-grant test creates a
+  // restricted editor to verify denial.
+  const editorId = await db.query<{ id: string }>('SELECT id FROM users WHERE username = $1', ['test-editor']);
+  const editorUserId = editorId.rows[0]!.id;
+  const grantRows = TYPE_CATEGORY_PAIRS.map((_, i) => `($1,$${i * 2 + 2},$${i * 2 + 3})`).join(',');
+  const grantParams: unknown[] = [editorUserId];
+  for (const [type, category] of TYPE_CATEGORY_PAIRS) {
+    grantParams.push(type, category);
+  }
+  await db.query(
+    `INSERT INTO user_category_grants (user_id, type, category) VALUES ${grantRows} ON CONFLICT DO NOTHING`,
+    grantParams,
+  );
+
   const app = await buildApp({ config, db, dummyPasswordHash: passwordHash });
   const login = async (username: string) => {
     const response = await app.inject({
       method: 'POST',
       url: '/v1/admin/sessions',
-      headers: { origin: config.corsOrigin },
+      headers: { origin: config.corsOrigins[0] },
       payload: { username, password: TEST_PASSWORD },
     });
     if (response.statusCode !== 200) throw new Error(`Login failed: ${response.statusCode} ${response.body}`);

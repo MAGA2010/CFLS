@@ -33,6 +33,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAdminActivities"];
+        put?: never;
+        post: operations["createAdminActivity"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/activities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateAdminActivityStatus"];
+        trace?: never;
+    };
+    "/v1/admin/activities/{id}/registrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listActivityRegistrations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/audit-events": {
         parameters: {
             query?: never;
@@ -227,6 +275,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listAdminMedia"];
+        put?: never;
+        post: operations["uploadAdminMedia"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/sessions": {
         parameters: {
             query?: never;
@@ -255,6 +319,86 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["logout"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAdminStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/{id}/category-grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listCategoryGrants"];
+        put: operations["putCategoryGrant"];
+        post?: never;
+        delete: operations["deleteCategoryGrant"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/activities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPublicActivities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/activities/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPublicActivity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/activities/{id}/registrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["createActivityRegistration"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -292,6 +436,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/media/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPublicMedia"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/test-inquiries": {
         parameters: {
             query?: never;
@@ -313,6 +473,81 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Activity: {
+            /** Format: date-time */
+            endsAt: string;
+            /** Format: uuid */
+            id: string;
+            location?: string | null;
+            /** Format: date-time */
+            startsAt: string;
+            /** @enum {string} */
+            status: "scheduled" | "cancelled" | "finished";
+            title: string;
+        };
+        ActivityCreate: {
+            /** Format: date-time */
+            endsAt: string;
+            location?: string;
+            /** Format: date-time */
+            startsAt: string;
+            /** @enum {string} */
+            status?: "scheduled" | "cancelled" | "finished";
+            title: string;
+        };
+        ActivityListResponse: {
+            data?: components["schemas"]["Activity"][];
+            meta?: components["schemas"]["PaginationMeta"];
+            /** Format: uuid */
+            requestId?: string;
+        };
+        ActivityRegistration: {
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            status: "new" | "viewed";
+            testContact: string;
+            testName: string;
+        };
+        ActivityRegistrationCreate: {
+            testContact: string;
+            testName: string;
+        };
+        ActivityRegistrationListResponse: {
+            data?: components["schemas"]["ActivityRegistration"][];
+            /** Format: uuid */
+            requestId?: string;
+        };
+        ActivityRegistrationResponse: {
+            data?: {
+                /** Format: uuid */
+                activityId?: string;
+                /** Format: uuid */
+                id?: string;
+                status?: string;
+            };
+            /** Format: uuid */
+            requestId?: string;
+        };
+        ActivityResponse: {
+            data?: components["schemas"]["Activity"];
+            /** Format: uuid */
+            requestId?: string;
+        };
+        ActivityStatusUpdate: {
+            /** @enum {string} */
+            status: "scheduled" | "cancelled" | "finished";
+        };
+        AdminActivity: components["schemas"]["Activity"] & {
+            registrationCount?: number;
+        };
+        AdminActivityListResponse: {
+            data?: components["schemas"]["AdminActivity"][];
+            /** Format: uuid */
+            requestId?: string;
+        };
         AdminContent: components["schemas"]["PublicContent"] & {
             /** Format: uuid */
             authorId: string;
@@ -342,7 +577,85 @@ export interface components {
             /** Format: uuid */
             requestId?: string;
         };
+        CategoryGrant: {
+            category: string;
+            type: string;
+        };
+        CategoryGrantCreate: {
+            category: string;
+            type: string;
+        };
+        CategoryGrantListResponse: {
+            data?: components["schemas"]["CategoryGrant"][];
+            /** Format: uuid */
+            requestId?: string;
+        };
+        CategoryGrantResponse: {
+            data?: {
+                category: string;
+                type: string;
+                /** Format: uuid */
+                userId: string;
+            };
+            /** Format: uuid */
+            requestId?: string;
+        };
+        /** @description Discriminated structured block; type selects the shape. Unknown types are rejected. */
+        ContentBlock: {
+            id?: string;
+            text: string;
+            /** @enum {string} */
+            type: "paragraph";
+        } | {
+            id?: string;
+            /** @enum {integer} */
+            level: 2 | 3;
+            text: string;
+            /** @enum {string} */
+            type: "heading";
+        } | {
+            alt?: string;
+            caption?: string;
+            id?: string;
+            /** @enum {string} */
+            type: "image";
+            /** Format: uri */
+            url: string;
+        } | {
+            id?: string;
+            items: {
+                date: string;
+                description?: string;
+                title: string;
+            }[];
+            /** @enum {string} */
+            type: "timeline";
+        } | {
+            id?: string;
+            items: {
+                answer: string;
+                question: string;
+            }[];
+            /** @enum {string} */
+            type: "faq";
+        } | {
+            headers: string[];
+            id?: string;
+            rows: string[][];
+            /** @enum {string} */
+            type: "table";
+        } | {
+            id?: string;
+            items: {
+                location?: string;
+                time: string;
+                title: string;
+            }[];
+            /** @enum {string} */
+            type: "schedule";
+        };
         ContentCreate: {
+            blocks?: components["schemas"]["ContentBlock"][];
             /** @default  */
             body: string;
             category: string;
@@ -352,6 +665,7 @@ export interface components {
             type: components["schemas"]["ContentType"];
         };
         ContentPatch: {
+            blocks?: components["schemas"]["ContentBlock"][] | null;
             body?: string;
             category?: string;
             isDemo?: boolean;
@@ -367,7 +681,7 @@ export interface components {
         ErrorResponse: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "AUTH_FAILED" | "FORBIDDEN" | "SELF_REVIEW_FORBIDDEN" | "CSRF_INVALID" | "NOT_FOUND" | "VERSION_CONFLICT" | "INVALID_TRANSITION" | "IDEMPOTENCY_CONFLICT" | "RATE_LIMITED" | "INTERNAL_ERROR";
+                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "AUTH_FAILED" | "FORBIDDEN" | "SELF_REVIEW_FORBIDDEN" | "CSRF_INVALID" | "NOT_FOUND" | "VERSION_CONFLICT" | "INVALID_TRANSITION" | "IDEMPOTENCY_CONFLICT" | "CONFLICT" | "RATE_LIMITED" | "INTERNAL_ERROR";
                 details?: unknown;
                 message: string;
             };
@@ -423,8 +737,33 @@ export interface components {
             /** Format: uuid */
             requestId?: string;
         };
+        MediaAsset: {
+            /** @enum {string} */
+            contentType: "image/png" | "image/jpeg" | "image/webp";
+            /** Format: date-time */
+            createdAt: string;
+            filename: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            ownerId?: string;
+            sizeBytes: number;
+            url: string;
+        };
+        MediaListResponse: {
+            data?: components["schemas"]["MediaAsset"][];
+            /** Format: uuid */
+            requestId?: string;
+        };
+        MediaResponse: {
+            data?: components["schemas"]["MediaAsset"];
+            /** Format: uuid */
+            requestId?: string;
+        };
         MeResponse: {
             data?: {
+                /** @description Present when the readable cfls_csrf cookie is valid. The admin console uses it as X-CSRF-Token after a page refresh. Omitted when the cookie is missing or invalid; the client then re-logs in. */
+                csrfToken?: string;
                 /** @enum {string} */
                 environment: "local" | "staging" | "production";
                 /** Format: uuid */
@@ -441,13 +780,14 @@ export interface components {
             total: number;
         };
         PublicContent: {
+            blocks?: components["schemas"]["ContentBlock"][] | null;
             body: string;
             category: string;
             /** Format: uuid */
             id: string;
             isDemo: boolean;
             /** Format: date-time */
-            publishedAt: string;
+            publishedAt: string | null;
             summary: string | null;
             title: string;
             type: components["schemas"]["ContentType"];
@@ -469,6 +809,32 @@ export interface components {
         };
         /** @enum {string} */
         Role: "editor" | "reviewer" | "admissions" | "admin";
+        StatsResponse: {
+            data?: {
+                byStatus: {
+                    approved?: number;
+                    draft?: number;
+                    pending_review?: number;
+                    published?: number;
+                };
+                pendingReview: number;
+                publishedLast7Days: number;
+                recentActions: {
+                    action?: string;
+                    actorId?: string | null;
+                    /** Format: date-time */
+                    createdAt?: string;
+                    /** Format: uuid */
+                    id?: string;
+                    result?: string;
+                    targetId?: string | null;
+                    targetType?: string;
+                }[];
+                testInquiries: number;
+            };
+            /** Format: uuid */
+            requestId?: string;
+        };
         TestInquiryCreate: {
             /** @constant */
             isTest: true;
@@ -558,7 +924,10 @@ export interface components {
         };
     };
     parameters: {
+        ActivityId: string;
         ContentId: string;
+        MediaId: string;
+        UserId: string;
     };
     requestBodies: {
         VersionRequest: {
@@ -623,6 +992,103 @@ export interface operations {
             };
         };
     };
+    listAdminActivities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description All activities incl. cancelled with registration counts */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminActivityListResponse"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+        };
+    };
+    createAdminActivity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivityCreate"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityResponse"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    updateAdminActivityStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ActivityId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivityStatusUpdate"];
+            };
+        };
+        responses: {
+            /** @description Updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityResponse"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listActivityRegistrations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ActivityId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Registrations */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityRegistrationListResponse"];
+                };
+            };
+            403: components["responses"]["Forbidden"];
+        };
+    };
     listAuditEvents: {
         parameters: {
             query?: {
@@ -654,11 +1120,15 @@ export interface operations {
     listAdminContents: {
         parameters: {
             query?: {
+                authorId?: string;
                 category?: string;
+                keyword?: string;
                 page?: number;
                 pageSize?: number;
                 status?: components["schemas"]["ContentStatus"];
                 type?: components["schemas"]["ContentType"];
+                updatedFrom?: string;
+                updatedTo?: string;
             };
             header?: never;
             path?: never;
@@ -992,6 +1462,56 @@ export interface operations {
             401: components["responses"]["Unauthenticated"];
         };
     };
+    listAdminMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Media assets */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaListResponse"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+        };
+    };
+    uploadAdminMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Uploaded */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaResponse"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
     login: {
         parameters: {
             query?: never;
@@ -1042,12 +1562,188 @@ export interface operations {
             403: components["responses"]["Forbidden"];
         };
     };
+    getAdminStats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Aggregate dashboard stats */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatsResponse"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+        };
+    };
+    listCategoryGrants: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["UserId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Grants */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryGrantListResponse"];
+                };
+            };
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    putCategoryGrant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["UserId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryGrantCreate"];
+            };
+        };
+        responses: {
+            /** @description Granted */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryGrantResponse"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    deleteCategoryGrant: {
+        parameters: {
+            query: {
+                category: string;
+                type: string;
+            };
+            header?: never;
+            path: {
+                id: components["parameters"]["UserId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Revoked */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["ValidationError"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    listPublicActivities: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Scheduled/finished activities */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityListResponse"];
+                };
+            };
+        };
+    };
+    getPublicActivity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ActivityId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Activity */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityResponse"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    createActivityRegistration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["ActivityId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivityRegistrationCreate"];
+            };
+        };
+        responses: {
+            /** @description Registration created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityRegistrationResponse"];
+                };
+            };
+            400: components["responses"]["ValidationError"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+        };
+    };
     listPublicContents: {
         parameters: {
             query?: {
                 category?: string;
+                /** @description Case-insensitive match on title/summary/body */
+                keyword?: string;
                 page?: number;
                 pageSize?: number;
+                /** @description YYYY-MM filter on published_at */
+                publishedMonth?: string;
                 type?: components["schemas"]["ContentType"];
             };
             header?: never;
@@ -1096,6 +1792,29 @@ export interface operations {
                         requestId: string;
                     };
                 };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getPublicMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["MediaId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Image bytes */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    "Content-Type"?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             404: components["responses"]["NotFound"];
         };

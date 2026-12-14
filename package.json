@@ -15,6 +15,8 @@
     "migrate": "pnpm --filter @cfls/api migrate",
     "seed:local": "pnpm --filter @cfls/api seed:local",
     "seed:staging": "pnpm --filter @cfls/api seed:staging",
-    "test:smoke": "pnpm --filter @cfls/api test:smoke"
+    "test:smoke": "pnpm --filter @cfls/api test:smoke",
+    "generate:types": "pnpm --filter @cfls/contracts generate:types",
+    "dev:seeded": "pnpm --filter @cfls/api dev:seeded"
   }
 }

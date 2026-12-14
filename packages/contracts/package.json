@@ -2,5 +2,13 @@
   "name": "@cfls/contracts",
   "version": "1.0.0",
   "private": true,
-  "files": ["openapi.yaml", "examples"]
+  "type": "module",
+  "files": ["openapi.yaml", "examples", "generated.ts"],
+  "scripts": {
+    "generate:types": "node tools/generate-types.mjs"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "yaml": "^2.8.3"
+  }
 }

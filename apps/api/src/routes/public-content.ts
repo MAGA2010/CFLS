@@ -3,7 +3,7 @@ import type { AppConfig } from '../config.js';
 import type { Database } from '../db.js';
 import { errors } from '../errors.js';
 import { publicContent, type ContentRow } from '../presenters.js';
-import { parsePagination, parseType } from '../validation.js';
+import { parseKeyword, parsePagination, parseType, parseYearMonth } from '../validation.js';
 
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -19,6 +19,8 @@ export async function publicContentRoutes(
     const category = typeof query.category === 'string' ? query.category : undefined;
     if (query.category !== undefined && !category) throw errors.validation('Invalid category');
     if (category && !type) throw errors.validation('type is required when category is provided');
+    const keyword = parseKeyword(query.keyword);
+    const month = parseYearMonth(query.publishedMonth);
 
     const conditions = ["status = 'published'"];
     const values: unknown[] = [];
@@ -29,6 +31,14 @@ export async function publicContentRoutes(
     if (category) {
       values.push(category);
       conditions.push(`category = $${values.length}`);
+    }
+    if (keyword) {
+      values.push(`%${keyword}%`);
+      conditions.push(`(title ILIKE $${values.length} OR summary ILIKE $${values.length} OR body ILIKE $${values.length})`);
+    }
+    if (month) {
+      values.push(month.start, month.end);
+      conditions.push(`published_at >= $${values.length - 1} AND published_at < $${values.length}`);
     }
     const where = conditions.join(' AND ');
     const count = await db.query<{ total: string }>(`SELECT count(*) AS total FROM contents WHERE ${where}`, values);
