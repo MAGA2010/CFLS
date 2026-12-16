@@ -8,8 +8,8 @@ import {
   contactChannelDefinitions, contactChannels, unconfirmedChannels,
 } from '../src/lib/contact'
 import {
-  homeGridEntries, homeRequestCount, homeSections, upcomingActivitiesBlockedNote,
-} from '../src/lib/home'
+  feedIntro, feedNavTitle, feedPageSize, feedTitle, homeRequestBudget, typeLabel,
+} from '../src/lib/feed'
 import { catalogGroups, route } from '../src/lib/routes'
 import { segmentByKey, segmentFilter, studentUnionSegments } from '../src/lib/studentUnion'
 
@@ -21,32 +21,26 @@ function readPagesConfig(): { pages: Array<{ path: string }>; tabBar: { list: Ar
   return JSON.parse(source.replace(/^\s*\/\/.*$/gm, ''))
 }
 
-describe('首页配置（BX-601 请求数预算）', () => {
-  it('固定 7 个数据区块且区块类型唯一，满足首屏 ≤7 次请求目标', () => {
-    expect(homeSections).toHaveLength(7)
-    expect(homeRequestCount).toBe(7)
-    expect(new Set(homeSections.map(({ filter }) => filter.type)).size).toBe(7)
-    expect(new Set(homeSections.map(({ key }) => key)).size).toBe(7)
+describe('首页图文流（BX-601 请求数预算）', () => {
+  it('首屏只发 1 次请求，仍在 ≤7 的预算内', () => {
+    expect(homeRequestBudget).toBe(1)
+    expect(homeRequestBudget).toBeLessThanOrEqual(7)
   })
 
-  it('每个区块使用契约内的内容类型，列表条数不超过 3', () => {
-    const allowed = new Set<string>(contentTypes)
-    for (const section of homeSections) {
-      expect(allowed.has(section.filter.type)).toBe(true)
-      expect(section.size).toBeGreaterThanOrEqual(1)
-      expect(section.size).toBeLessThanOrEqual(3)
-      expect(section.title.length).toBeGreaterThan(0)
-      expect(section.link.length).toBeGreaterThan(0)
-    }
+  it('首页是一条流而不是按栏目切块：每页条数与说明文案固定', () => {
+    expect(feedPageSize).toBeGreaterThanOrEqual(10)
+    expect(feedPageSize).toBeLessThanOrEqual(50)
+    expect(feedIntro).toContain('发布时间')
+    expect(feedNavTitle).toBe('学校发布')
+    expect(feedTitle).toBe('成都外国语学校国际部')
   })
 
-  it('宫格入口只使用契约内容类型，且活动区块明确标注接口未接入', () => {
-    const allowed = new Set<string>(contentTypes)
-    expect(homeGridEntries).toHaveLength(8)
-    for (const entry of homeGridEntries) {
-      expect(allowed.has(entry.filter.type)).toBe(true)
+  it('契约内每个内容类型都能在图文流里显示中文标签', () => {
+    for (const type of contentTypes) {
+      expect(typeLabel(type)).not.toBe(type)
+      expect(typeLabel(type).length).toBeGreaterThan(0)
     }
-    expect(upcomingActivitiesBlockedNote).toContain('尚未接入')
+    expect(typeLabel('not_a_type')).toBe('校园内容')
   })
 })
 

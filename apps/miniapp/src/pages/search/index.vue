@@ -110,12 +110,14 @@ onLoad((options) => {
           <text class="search-scanned">已检查 {{ scanned }} 条已发布内容</text>
         </view>
         <view v-if="resultCount > 0" class="search-results">
-          <ArticleCard
+          <view
             v-for="article in items"
             :key="article.id"
-            :article="article"
-            @tap="open"
-          />
+            class="search-card-tap" role="button" :aria-label="article.title"
+            @tap="open(article.id)"
+          >
+            <ArticleCard :article="article" />
+          </view>
         </view>
         <view v-if="noResults" class="search-empty-hint">
           <text>没有找到与“{{ keyword }}”匹配的已发布内容，可尝试更短的关键词。</text>

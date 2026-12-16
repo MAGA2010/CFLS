@@ -2,6 +2,7 @@ import { ref } from 'vue'
 import { onLoad, onPullDownRefresh, onShareAppMessage } from '@dcloudio/uni-app'
 import { publicApi } from '../api'
 import { notFound } from '../api/client'
+import { feedTitle } from '../lib/feed'
 import { detailUrl, route } from '../lib/routes'
 import { useResource } from './useResource'
 
@@ -22,7 +23,7 @@ export function useDetailPage(news = false) {
   })
   onShareAppMessage(() => state.value.status === 'ready'
     ? { title: state.value.data.title, path: detailUrl(id.value, news) }
-    : { title: '校园指南', path: route.home })
+    : { title: feedTitle, path: route.home })
 
   return { state, load }
 }

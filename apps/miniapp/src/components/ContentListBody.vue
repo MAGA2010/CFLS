@@ -25,10 +25,13 @@ defineProps<{ list: ReturnType<typeof useListPage>['list']; news?: boolean }>()
       </text>
     </button>
     <text v-if="list.loadingMore" class="end-status" role="status">正在加载更多</text>
-    <ArticleCard
-      v-for="article in list.items" :key="article.id" :article="article"
-      @tap="openDetail($event, news)"
-    />
+    <view
+      v-for="article in list.items" :key="article.id"
+      class="card-tap" role="button" :aria-label="article.title"
+      @tap="openDetail(article.id, news)"
+    >
+      <ArticleCard :article="article" />
+    </view>
     <EmptyState
       v-if="!list.initialLoading && !list.error && !list.items.length"
       :kind="news ? 'no-content' : 'pending-school'"
@@ -39,6 +42,7 @@ defineProps<{ list: ReturnType<typeof useListPage>['list']; news?: boolean }>()
 
 <style scoped lang="scss">
 .content-list { display: flex; flex-direction: column; gap: $space-2; }
+.card-tap { display: block; min-width: 0; }
 .pagination-retry {
   display: flex;
   flex-direction: column;

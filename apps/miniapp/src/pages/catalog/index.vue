@@ -6,6 +6,10 @@ import { catalogGroups, openList, openSearch } from '../../lib/routes'
 <template>
   <AppPageContainer title="栏目">
     <view class="catalog">
+      <view class="catalog-cover">
+        <image class="catalog-image" src="/static/campus/arch.jpg" mode="aspectFill" aria-label="成外校园" />
+        <text class="catalog-heading">探索成外</text>
+      </view>
       <button class="catalog-search" hover-class="catalog-pressed" @tap="openSearch">
         搜索标题或摘要
       </button>
@@ -29,8 +33,13 @@ import { catalogGroups, openList, openSearch } from '../../lib/routes'
 </template>
 
 <style scoped lang="scss">
+.catalog-cover { position: relative; height: 32vw; max-height: 205px; overflow: hidden; border-radius: 12px; }
+.catalog-image { display: block; width: 100%; height: 100%; }
+.catalog-heading { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 18px; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: white; background: linear-gradient(0deg, rgba(7,28,54,.76), transparent 75%); }
 .catalog { display: flex; flex-direction: column; gap: $space-4; }
 .catalog-search {
+  display: flex;
+  align-items: center;
   width: 100%;
   min-height: $tap-min-height;
   margin: 0;
@@ -48,7 +57,7 @@ import { catalogGroups, openList, openSearch } from '../../lib/routes'
   font-size: calc(#{$font-title} * var(--cfls-font-scale, 1));
   font-weight: 750;
 }
-.group-entries { overflow: hidden; background: $surface; border-radius: $radius-md; }
+.group-entries { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow: hidden; background: $surface; border-radius: $radius-md; }
 .catalog-link {
   display: flex;
   align-items: center;
@@ -65,7 +74,10 @@ import { catalogGroups, openList, openSearch } from '../../lib/routes'
   text-align: left;
   white-space: normal;
 }
-.catalog-link:last-child { border-bottom: 0; }
+.catalog-link::after, .catalog-search::after { border: 0; }
+.catalog-link:nth-child(odd):last-child { grid-column: span 2; }
+.catalog-link:nth-child(even) { border-left: 1px solid $border; }
+.catalog-link { text-align: left; font-size: calc(14px * var(--cfls-font-scale, 1)); }
 .catalog-pressed { background: $brand-wash; }
 .catalog-chevron {
   flex: 0 0 $space-1;

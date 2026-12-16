@@ -1,0 +1,1063 @@
+{
+  "tool": "apps/miniapp/tools/h5-audit.mjs",
+  "capturedAt": "2026-12-12T08:10:10.433Z",
+  "git": {
+    "commit": "66a72d37e8bfa38b214cf3073a9586211ab20d07",
+    "branch": "feat/miniapp-parent-feed"
+  },
+  "environment": {
+    "h5": "http://127.0.0.1:5174 (vite dev server, unminified; NOT the WeChat production package)",
+    "api": "http://127.0.0.1:3001 (local synthetic API on PGlite, a Postgres 16 compatible layer, not a native PostgreSQL 16 server)",
+    "browser": "Edg/158.0.4370.61",
+    "node": "v22.23.4",
+    "viewports": [
+      {
+        "width": 375,
+        "height": 844,
+        "deviceScaleFactor": 2,
+        "mobile": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 2,
+        "mobile": true
+      }
+    ],
+    "screenshotFormat": "png",
+    "scenarios": [
+      "normal"
+    ]
+  },
+  "fixtures": {
+    "longTitle": null,
+    "longContent": null,
+    "noImage": null,
+    "emptyCategory": null,
+    "emptyKeyword": "巡检空结果accf3a4f",
+    "cleanup": "all published fixtures are unpublished in a finally block"
+  },
+  "summary": {
+    "entries": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "pageOverflow": [],
+    "homeBusinessRequests": [
+      {
+        "viewport": 375,
+        "businessGet": 1
+      },
+      {
+        "viewport": 390,
+        "businessGet": 1
+      }
+    ]
+  },
+  "notVerified": [
+    "WeChat runtime (375px, system maximum font, first paint, native sharing, wx.addPhoneCalendar)",
+    "Real devices and the WeChat developer tools simulator",
+    "The H5 dev server is unminified; its timings do not represent the WeChat production package",
+    "System font scaling: the font scale variable is only computed under MP-WEIXIN, so H5 always renders at scale 1"
+  ],
+  "entries": [
+    {
+      "scenario": "normal",
+      "page": "home",
+      "path": "/pages/home/index",
+      "viewport": 375,
+      "expect": [
+        "学校发布",
+        "成都外国语学校国际部",
+        "合成：学校概况"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "学校发布 测试环境·合成数据 成都外国语学校国际部 学校发布的全部内容，按发布时间排列 搜索 学校介绍 最新 2026-12-11 23:53 合成：学校概况 用于本地联调的虚构学校介绍。 课程体系 2026-12-11 23:52 合成：课程体系总览 用于测试课程栏目。 升学指导 2026-12-11 23:51 合成：升学成果 用于测试升学栏目。 校园生活 2026-12-11 23:50 合成：校园设施 用于测试校园栏目。 学生会 2026-12-11 23:49 合成：学生会 用于测试学生会栏目。 校园新闻 2026-12-11 23:48 合成新闻：联调通知一 第一条合成新闻。 校园新闻 2026-12-11 23:47 合成新闻：联调通知二 第二条合成新闻。 校园新闻 2026-12-11 23:46 合成新闻：联调通知三 第三条合成新闻。 招生信息 2026-12-11 23",
+      "location": "/#/pages/home/index",
+      "apiRequests": {
+        "total": 85,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "paint": {
+        "firstContentfulPaint": 4260,
+        "domContentLoaded": 4053,
+        "load": 4200
+      },
+      "homeBusinessRequests": 1,
+      "screenshot": "cfls-h5-375-normal-home.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "catalog",
+      "path": "/pages/catalog/index",
+      "viewport": 375,
+      "expect": [
+        "搜索标题或摘要",
+        "课程体系"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "栏目 测试环境·合成数据 搜索标题或摘要 学校介绍 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 课程体系 课程体系总览 基础课程 AP 课程 A-Level 课程 学科目录 校历 升学指导 升学指导体系 升学去向与成就 招生信息 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 校园生活 社团、体育与艺术 寄宿、餐饮与健康 校园设施 学生会 学生会专区 校园新闻 新闻、活动与通知 联系学校 联系我们 首页 栏目 新闻",
+      "location": "/#/pages/catalog/index",
+      "apiRequests": {
+        "total": 64,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-catalog.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 375,
+      "expect": [
+        "搜索内容",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 合成新闻：联调通知一 第一条合成新闻。 2026-12-11 23:48 合成示例 合成新闻：联调通知二 第二条合成新闻。 2026-12-11 23:47 合成示例 合成新闻：联调通知三 第三条合成新闻。 2026-12-11 23:46 合成示例 没有更多了 首页 栏目 新闻",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 90,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-news-list.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=35718543-6a95-4469-8e4f-60ffe90fcd83",
+      "viewport": 375,
+      "expect": [
+        "新闻详情",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 成都外国语学校国际部 校园新闻 · 动态 合成新闻：联调通知一 第一条合成新闻。 2026-12-11 23:48 合成示例 这是一条合成新闻。",
+      "location": "/#/pages/news/detail?id=35718543-6a95-4469-8e4f-60ffe90fcd83",
+      "apiRequests": {
+        "total": 110,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/35718543-6a95-4469-8e4f-60ffe90fcd83",
+          "OPTIONS /v1/public/contents/35718543-6a95-4469-8e4f-60ffe90fcd83"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-news-detail.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-list",
+      "path": "/pages/content/list?type=admissions",
+      "viewport": 375,
+      "expect": [
+        "招生信息",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 384,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 478,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 560,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 654,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "招生信息 测试环境·合成数据 搜索内容 全部 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 测试咨询 合成：招生常见问题 用于测试招生栏目。 2026-12-11 23:45 合成示例 没有更多了",
+      "location": "/#/pages/content/list?type=admissions",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-content-list.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=fa0fc710-5c55-4da1-968f-3f3b09350c67",
+      "viewport": 375,
+      "expect": [
+        "内容详情",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 成都外国语学校国际部 招生信息 · 常见问题 合成：招生常见问题 用于测试招生栏目。 2026-12-11 23:45 合成示例 合成招生问答。",
+      "location": "/#/pages/content/detail?id=fa0fc710-5c55-4da1-968f-3f3b09350c67",
+      "apiRequests": {
+        "total": 110,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/fa0fc710-5c55-4da1-968f-3f3b09350c67",
+          "OPTIONS /v1/public/contents/fa0fc710-5c55-4da1-968f-3f3b09350c67"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-content-detail.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "search",
+      "path": "/pages/search/index",
+      "viewport": 375,
+      "expect": [
+        "输入关键词开始搜索",
+        "当前为客户端检索"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 394,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 464,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 522,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 604,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 686,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 搜索标题或摘要 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 输入关键词开始搜索 在 8 个内容类型各自最新一页中检索标题与摘要。 当前为客户端检索：服务端搜索接口尚未提供，结果仅覆盖已加载范围。",
+      "location": "/#/pages/search/index",
+      "apiRequests": {
+        "total": 82,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-search.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "search-result",
+      "path": "/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "viewport": 375,
+      "expect": [
+        "找到",
+        "条相关内容",
+        "已检查"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 394,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 464,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 522,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 604,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 686,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 找到 10 条相关内容 已检查 10 条已发布内容 合成：学校概况 用于本地联调的虚构学校介绍。 2026-12-11 23:53 合成示例 合成：课程体系总览 用于测试课程栏目。 2026-12-11 23:52 合成示例 合成：升学成果 用于测试升学栏目。 2026-12-11 23:51 合成示例 合成：校园设施 用于测试校园栏目。 2026-12-11 23:50 合成示例 合成：学生会 用于测试学生会栏目。 2026-12-11 23:49 合成示例 合成新闻：联调通知一 第一条合成新闻。 2026-12-11 23:48 合成示例 合成新闻：联调通知二 第二条合成新闻。 2026-12-11 23:47 合成示例 合成新闻：联调通知三 第三条合成新闻。 2026",
+      "location": "/#/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "apiRequests": {
+        "total": 97,
+        "apiTotal": 16,
+        "apiGet": 8,
+        "apiPost": 0,
+        "apiOptions": 8,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=school&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=academics&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=campus&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=contact&page=1&pageSize=20",
+          "GET /v1/public/contents?type=school&page=1&pageSize=20",
+          "GET /v1/public/contents?type=academics&page=1&pageSize=20",
+          "GET /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "GET /v1/public/contents?type=campus&page=1&pageSize=20",
+          "GET /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=contact&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-search-result.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "student-union",
+      "path": "/pages/student-union/index",
+      "viewport": 375,
+      "expect": [
+        "学生会专区",
+        "合成：学生会"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "学生会 测试环境·合成数据 学生会专区 简介、动态、通知与招新分开展示，内容均来自已发布数据。 简介 动态 通知 招新 合成：学生会 用于测试学生会栏目。 2026-12-11 23:49 合成示例 查看全部简介 意见反馈与联系 如需联系学生会，请通过“联系我们”页面的已发布渠道；当前未提供在线收集表单。 本页为测试环境页面，所有示例内容均为合成数据。",
+      "location": "/#/pages/student-union/index",
+      "apiRequests": {
+        "total": 84,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=student_union&category=overview&page=1&pageSize=5",
+          "GET /v1/public/contents?type=student_union&category=overview&page=1&pageSize=5"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-student-union.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "contact",
+      "path": "/pages/contact/index",
+      "viewport": 375,
+      "expect": [
+        "联系渠道",
+        "待学校确认"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "联系我们 测试环境·合成数据 合成：联系我们 2026-12-11 23:44 合成示例 合成联系方式页面，不包含真实联系人。 联系渠道 地址、电话、地图与社交账号仅在收到学校确认后展示。当前未取得确认信息，因此不提供可点击的拨号或导航入口。 学校地址 待学校确认 咨询电话 待学校确认 地图位置 待学校确认 公众号 / 社交账号 待学校确认 联系邮箱 待学校确认 微信客服 需在小程序后台配置后开放，当前未接入 微信客服需要在小程序后台完成配置后开放，当前未接入。 本页为测试环境页面，仅展示已发布的合成数据。",
+      "location": "/#/pages/contact/index",
+      "apiRequests": {
+        "total": 105,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?type=contact&category=contact&page=1&pageSize=5",
+          "OPTIONS /v1/public/contents?type=contact&category=contact&page=1&pageSize=5"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-contact.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "inquiry-visit",
+      "path": "/pages/inquiry/index?kind=visit",
+      "viewport": 375,
+      "expect": [
+        "测试环境：仅可填写虚构信息",
+        "提交测试咨询"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "测试咨询 测试环境·合成数据 测试环境：仅可填写虚构信息，非正式报名渠道 类型（必填） 咨询 参观 测试称呼（必填） 0/40 填写虚构称呼 测试联系方式（必填） 0/100 例如 demo@example.invalid 留言 0/500 可选，填写虚构内容 提交测试咨询",
+      "location": "/#/pages/inquiry/index?kind=visit",
+      "apiRequests": {
+        "total": 81,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-375-normal-inquiry-visit.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "home",
+      "path": "/pages/home/index",
+      "viewport": 390,
+      "expect": [
+        "学校发布",
+        "成都外国语学校国际部",
+        "合成：学校概况"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "学校发布 测试环境·合成数据 成都外国语学校国际部 学校发布的全部内容，按发布时间排列 搜索 学校介绍 最新 2026-12-11 23:53 合成：学校概况 用于本地联调的虚构学校介绍。 课程体系 2026-12-11 23:52 合成：课程体系总览 用于测试课程栏目。 升学指导 2026-12-11 23:51 合成：升学成果 用于测试升学栏目。 校园生活 2026-12-11 23:50 合成：校园设施 用于测试校园栏目。 学生会 2026-12-11 23:49 合成：学生会 用于测试学生会栏目。 校园新闻 2026-12-11 23:48 合成新闻：联调通知一 第一条合成新闻。 校园新闻 2026-12-11 23:47 合成新闻：联调通知二 第二条合成新闻。 校园新闻 2026-12-11 23:46 合成新闻：联调通知三 第三条合成新闻。 招生信息 2026-12-11 23",
+      "location": "/#/pages/home/index",
+      "apiRequests": {
+        "total": 84,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "paint": {
+        "firstContentfulPaint": 1256,
+        "domContentLoaded": 1214,
+        "load": 1239
+      },
+      "homeBusinessRequests": 1,
+      "screenshot": "cfls-h5-390-normal-home.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "catalog",
+      "path": "/pages/catalog/index",
+      "viewport": 390,
+      "expect": [
+        "搜索标题或摘要",
+        "课程体系"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "栏目 测试环境·合成数据 搜索标题或摘要 学校介绍 学校概况 校长致辞 使命愿景校训 发展历程 管理团队与师资 认证与合作 课程体系 课程体系总览 基础课程 AP 课程 A-Level 课程 学科目录 校历 升学指导 升学指导体系 升学去向与成就 招生信息 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 校园生活 社团、体育与艺术 寄宿、餐饮与健康 校园设施 学生会 学生会专区 校园新闻 新闻、活动与通知 联系学校 联系我们 首页 栏目 新闻",
+      "location": "/#/pages/catalog/index",
+      "apiRequests": {
+        "total": 64,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-catalog.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-list",
+      "path": "/pages/news/list",
+      "viewport": 390,
+      "expect": [
+        "搜索内容",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻 测试环境·合成数据 搜索内容 合成新闻：联调通知一 第一条合成新闻。 2026-12-11 23:48 合成示例 合成新闻：联调通知二 第二条合成新闻。 2026-12-11 23:47 合成示例 合成新闻：联调通知三 第三条合成新闻。 2026-12-11 23:46 合成示例 没有更多了 首页 栏目 新闻",
+      "location": "/#/pages/news/list",
+      "apiRequests": {
+        "total": 90,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-news-list.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "news-detail",
+      "path": "/pages/news/detail?id=35718543-6a95-4469-8e4f-60ffe90fcd83",
+      "viewport": 390,
+      "expect": [
+        "新闻详情",
+        "合成新闻：联调通知一"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "新闻详情 测试环境·合成数据 成都外国语学校国际部 校园新闻 · 动态 合成新闻：联调通知一 第一条合成新闻。 2026-12-11 23:48 合成示例 这是一条合成新闻。",
+      "location": "/#/pages/news/detail?id=35718543-6a95-4469-8e4f-60ffe90fcd83",
+      "apiRequests": {
+        "total": 110,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/35718543-6a95-4469-8e4f-60ffe90fcd83",
+          "OPTIONS /v1/public/contents/35718543-6a95-4469-8e4f-60ffe90fcd83"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-news-detail.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-list",
+      "path": "/pages/content/list?type=admissions",
+      "viewport": 390,
+      "expect": [
+        "招生信息",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 399,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 497,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 582,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 679,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "招生信息 测试环境·合成数据 搜索内容 全部 为什么选择我们 申请流程 入学要求与测试 学费与费用 常见问题 咨询与预约 测试咨询 合成：招生常见问题 用于测试招生栏目。 2026-12-11 23:45 合成示例 没有更多了",
+      "location": "/#/pages/content/list?type=admissions",
+      "apiRequests": {
+        "total": 88,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-content-list.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "content-detail",
+      "path": "/pages/content/detail?id=fa0fc710-5c55-4da1-968f-3f3b09350c67",
+      "viewport": 390,
+      "expect": [
+        "内容详情",
+        "合成：招生常见问题"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "内容详情 测试环境·合成数据 成都外国语学校国际部 招生信息 · 常见问题 合成：招生常见问题 用于测试招生栏目。 2026-12-11 23:45 合成示例 合成招生问答。",
+      "location": "/#/pages/content/detail?id=fa0fc710-5c55-4da1-968f-3f3b09350c67",
+      "apiRequests": {
+        "total": 110,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents/fa0fc710-5c55-4da1-968f-3f3b09350c67",
+          "OPTIONS /v1/public/contents/fa0fc710-5c55-4da1-968f-3f3b09350c67"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-content-detail.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "search",
+      "path": "/pages/search/index",
+      "viewport": 390,
+      "expect": [
+        "输入关键词开始搜索",
+        "当前为客户端检索"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 409,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 482,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 542,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 627,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 712,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 搜索标题或摘要 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 输入关键词开始搜索 在 8 个内容类型各自最新一页中检索标题与摘要。 当前为客户端检索：服务端搜索接口尚未提供，结果仅覆盖已加载范围。",
+      "location": "/#/pages/search/index",
+      "apiRequests": {
+        "total": 82,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-search.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "search-result",
+      "path": "/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "viewport": 390,
+      "expect": [
+        "找到",
+        "条相关内容",
+        "已检查"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 409,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 482,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 542,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 627,
+          "clipped": true,
+          "insideScrollContainer": true
+        },
+        {
+          "tag": "uni-button",
+          "cls": "filter-chip",
+          "right": 712,
+          "clipped": true,
+          "insideScrollContainer": true
+        }
+      ],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "搜索 测试环境·合成数据 清除 搜索 全部 学校介绍 课程体系 升学指导 校园生活 学生会 新闻 招生信息 联系我们 找到 10 条相关内容 已检查 10 条已发布内容 合成：学校概况 用于本地联调的虚构学校介绍。 2026-12-11 23:53 合成示例 合成：课程体系总览 用于测试课程栏目。 2026-12-11 23:52 合成示例 合成：升学成果 用于测试升学栏目。 2026-12-11 23:51 合成示例 合成：校园设施 用于测试校园栏目。 2026-12-11 23:50 合成示例 合成：学生会 用于测试学生会栏目。 2026-12-11 23:49 合成示例 合成新闻：联调通知一 第一条合成新闻。 2026-12-11 23:48 合成示例 合成新闻：联调通知二 第二条合成新闻。 2026-12-11 23:47 合成示例 合成新闻：联调通知三 第三条合成新闻。 2026",
+      "location": "/#/pages/search/index?keyword=%E5%90%88%E6%88%90",
+      "apiRequests": {
+        "total": 98,
+        "apiTotal": 16,
+        "apiGet": 8,
+        "apiPost": 0,
+        "apiOptions": 8,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=school&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=academics&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=campus&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=news&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "OPTIONS /v1/public/contents?type=contact&page=1&pageSize=20",
+          "GET /v1/public/contents?type=school&page=1&pageSize=20",
+          "GET /v1/public/contents?type=academics&page=1&pageSize=20",
+          "GET /v1/public/contents?type=outcomes&page=1&pageSize=20",
+          "GET /v1/public/contents?type=campus&page=1&pageSize=20",
+          "GET /v1/public/contents?type=student_union&page=1&pageSize=20",
+          "GET /v1/public/contents?type=news&page=1&pageSize=20",
+          "GET /v1/public/contents?type=admissions&page=1&pageSize=20",
+          "GET /v1/public/contents?type=contact&page=1&pageSize=20"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-search-result.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "student-union",
+      "path": "/pages/student-union/index",
+      "viewport": 390,
+      "expect": [
+        "学生会专区",
+        "合成：学生会"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "学生会 测试环境·合成数据 学生会专区 简介、动态、通知与招新分开展示，内容均来自已发布数据。 简介 动态 通知 招新 合成：学生会 用于测试学生会栏目。 2026-12-11 23:49 合成示例 查看全部简介 意见反馈与联系 如需联系学生会，请通过“联系我们”页面的已发布渠道；当前未提供在线收集表单。 本页为测试环境页面，所有示例内容均为合成数据。",
+      "location": "/#/pages/student-union/index",
+      "apiRequests": {
+        "total": 85,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "OPTIONS /v1/public/contents?type=student_union&category=overview&page=1&pageSize=5",
+          "GET /v1/public/contents?type=student_union&category=overview&page=1&pageSize=5"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-student-union.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "contact",
+      "path": "/pages/contact/index",
+      "viewport": 390,
+      "expect": [
+        "联系渠道",
+        "待学校确认"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "联系我们 测试环境·合成数据 合成：联系我们 2026-12-11 23:44 合成示例 合成联系方式页面，不包含真实联系人。 联系渠道 地址、电话、地图与社交账号仅在收到学校确认后展示。当前未取得确认信息，因此不提供可点击的拨号或导航入口。 学校地址 待学校确认 咨询电话 待学校确认 地图位置 待学校确认 公众号 / 社交账号 待学校确认 联系邮箱 待学校确认 微信客服 需在小程序后台配置后开放，当前未接入 微信客服需要在小程序后台完成配置后开放，当前未接入。 本页为测试环境页面，仅展示已发布的合成数据。",
+      "location": "/#/pages/contact/index",
+      "apiRequests": {
+        "total": 105,
+        "apiTotal": 2,
+        "apiGet": 1,
+        "apiPost": 0,
+        "apiOptions": 1,
+        "apiPaths": [
+          "GET /v1/public/contents?type=contact&category=contact&page=1&pageSize=5",
+          "OPTIONS /v1/public/contents?type=contact&category=contact&page=1&pageSize=5"
+        ]
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-contact.png"
+    },
+    {
+      "scenario": "normal",
+      "page": "inquiry-visit",
+      "path": "/pages/inquiry/index?kind=visit",
+      "viewport": 390,
+      "expect": [
+        "测试环境：仅可填写虚构信息",
+        "提交测试咨询"
+      ],
+      "status": "pass",
+      "notes": [],
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "pageOverflow": false,
+      "offenders": [],
+      "images": {
+        "total": 3,
+        "broken": 0
+      },
+      "text": "测试咨询 测试环境·合成数据 测试环境：仅可填写虚构信息，非正式报名渠道 类型（必填） 咨询 参观 测试称呼（必填） 0/40 填写虚构称呼 测试联系方式（必填） 0/100 例如 demo@example.invalid 留言 0/500 可选，填写虚构内容 提交测试咨询",
+      "location": "/#/pages/inquiry/index?kind=visit",
+      "apiRequests": {
+        "total": 81,
+        "apiTotal": 0,
+        "apiGet": 0,
+        "apiPost": 0,
+        "apiOptions": 0,
+        "apiPaths": []
+      },
+      "expectFound": true,
+      "screenshot": "cfls-h5-390-normal-inquiry-visit.png"
+    }
+  ]
+}

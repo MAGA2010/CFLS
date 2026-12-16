@@ -14,15 +14,17 @@
     { "path": "pages/contact/index", "style": { "navigationBarTitleText": "联系我们", "enablePullDownRefresh": true } }
   ],
   "globalStyle": {
+    "rpxCalcMaxDeviceWidth": 440,
+    "rpxCalcBaseDeviceWidth": 390,
     "navigationStyle": "custom",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#F5F6F7",
+    "backgroundColor": "#F4F6F9",
     "backgroundTextStyle": "dark",
     "onReachBottomDistance": 120
   },
   "tabBar": {
     "color": "#646A73",
-    "selectedColor": "#1647B9",
+    "selectedColor": "#194B91",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
