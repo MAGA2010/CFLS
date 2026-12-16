@@ -64,6 +64,10 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
           <view class="arrow" />
         </button>
       </view>
+      <view class="publication-head">
+        <text class="publication-title" role="heading" aria-level="1">校园发布</text>
+        <button class="publication-index" hover-class="pressed" @tap="showCatalog">栏目导航 ›</button>
+      </view>
       <scroll-view class="categories" scroll-x :show-scrollbar="false" :scroll-into-view="'cat-' + Math.max(0, active - 1)" scroll-with-animation>
         <view class="tabs">
           <button v-for="(filter, index) in filters" :id="'cat-' + index" :key="filter.title"
@@ -135,7 +139,7 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
 <style scoped lang="scss">
 .home { display: flex; flex-direction: column; }
 .gallery { position: relative; background: #183960; }
-.album { height: 54vw; max-height: 324px; min-height: 184px; }
+.album { height: 35vw; max-height: 224px; min-height: 122px; }
 .photo { display: block; width: 100%; height: 100%; }
 .caption {
   position: absolute;
@@ -145,7 +149,7 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
   justify-content: flex-end;
   padding: 0 5% 5%;
   color: white;
-  background: linear-gradient(180deg, transparent 32%, rgba(4, 19, 42, .13) 50%, rgba(3, 18, 40, .87));
+  background: linear-gradient(180deg, transparent 44%, rgba(3, 18, 40, .80));
 }
 .eyebrow { display: flex; align-items: center; gap: 9px; font-size: 12px; letter-spacing: 3px; }
 .eyebrow::before { content: ''; width: 22px; height: 2px; background: #f1c375; }
@@ -169,14 +173,24 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
 }
 .count { margin-left: 4px; opacity: .8; font-size: 12px; }
 .arrow { margin-left: 10px; width: 8px; height: 8px; border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg); }
+.publication-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 18px 0; background: $surface;
+}
+.publication-title { color: $brand-ink; font: 700 calc(24px * var(--cfls-font-scale, 1))/1.3 "Songti SC", STSong, SimSun, serif; }
+.publication-index {
+  color: $text-secondary; font-size: calc(13px * var(--cfls-font-scale, 1));
+  margin: 0; padding: 0 0 0 8px; min-height: 44px; line-height: 44px; background: transparent;
+}
+.publication-index::after { border: 0; }
 .categories { width: 100%; background: white; border-bottom: 1px solid $border; }
 .tabs { display: inline-flex; justify-content: space-between; min-width: 100%; box-sizing: border-box; padding: 0 18px; gap: 23px; }
 .category {
   flex-shrink: 0; position: relative; padding: 0; margin: 0; color: $text-secondary;
-  background: transparent; font-size: calc(15px * var(--cfls-font-scale, 1)); line-height: 52px;
+  background: transparent; font-size: calc(15px * var(--cfls-font-scale, 1)); line-height: 45px;
 }
 .selected { color: $brand-ink; font-weight: 700; }
-.selected::before { position: absolute; content: ''; left: 25%; right: 25%; height: 3px; bottom: 0; border-radius: 3px; background: $brand; }
+.selected::before { position: absolute; content: ''; left: 25%; right: 25%; height: 2px; bottom: 0; background: $brand; }
 .feed { background: $surface; padding: 0 18px; }
 .feed-row + .feed-row { border-top: 1px solid $border; }
 .next::after, .category::after { border: 0; }
@@ -190,7 +204,7 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
   .caption { padding: 0 32px 26px; }
   .next { bottom: 24px; font-size: 19px; }
   .count { font-size: 15px; }
-  .tabs { padding: 0 30px; }
+  .publication-head, .tabs { padding-right: 30px; padding-left: 30px; }
   .category { font-size: 16px; line-height: 58px; }
   .feed { padding: 0 30px; }
 }
@@ -213,8 +227,7 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
   flex-direction: column;
   gap: $space-2;
   padding: $space-3;
-  border-radius: $radius-md;
-  background: $surface;
+  border-top: 1px solid $border;
 }
 .browse-title,
 .admissions-title {
