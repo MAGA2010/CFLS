@@ -13,6 +13,8 @@ const showFilters = computed(() => categories.value.length > 1)
   <AppPageContainer :title="title">
     <view class="news-page">
       <view class="news-actions">
+        <image class="news-photo" src="/static/campus/motto.jpg" mode="aspectFill" aria-label="成外教学楼" />
+        <text class="news-heading">校园新闻</text>
         <button class="search-entry" hover-class="search-pressed" @tap="openSearch">搜索内容</button>
       </view>
       <scroll-view v-if="showFilters" class="filter-scroll" scroll-x aria-label="按分类筛选新闻">
@@ -35,8 +37,12 @@ const showFilters = computed(() => categories.value.length > 1)
 
 <style scoped lang="scss">
 .news-page { display: flex; flex-direction: column; gap: $space-3; }
-.news-actions { display: flex; justify-content: flex-end; }
+.news-actions { position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 16px; height: 32vw; max-height: 190px; border-radius: 12px; overflow: hidden; }
+.news-photo, .news-actions::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.news-actions::after { content: ''; background: linear-gradient(0deg, rgba(8,25,51,.8), transparent 80%); }
+.news-heading { position: relative; color: white; z-index: 1; font-size: 24px; font-weight: 700; letter-spacing: 2px; }
 .search-entry {
+  z-index: 1; display: flex; align-items: center;
   min-height: $tap-min-height;
   margin: 0;
   padding: 0 $space-3;

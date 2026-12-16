@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { ContentSummary } from '../api/public'
 import type { ResourceState } from '../composables/useResource'
+import { articleTitle, campusPhoto } from '../lib/campus'
 import { categoryLabel } from '../lib/categories'
 import { extractScheduleItems } from '../lib/calendar'
 import { parseContentDocument } from '../lib/contentBlocks'
@@ -35,13 +36,14 @@ const scheduleItems = computed(() =>
       <text class="detail-source">{{ feedTitle }}</text>
       <text class="detail-tag">{{ labels.type }} · {{ labels.category }}</text>
     </view>
-    <text class="detail-title" :aria-label="state.data.title">{{ state.data.title }}</text>
+    <text class="detail-title" :aria-label="state.data.title">{{ articleTitle(state.data) }}</text>
     <text v-if="state.data.summary" class="detail-summary">{{ state.data.summary }}</text>
     <view class="detail-meta">
       <text>{{ formatLocalTime(state.data.publishedAt) }}</text>
       <text v-if="state.data.isDemo" class="detail-demo">合成示例</text>
     </view>
-    <view class="article-rule" aria-hidden="true" />
+    <image v-if="campusPhoto(state.data)" class="campus-view" :src="campusPhoto(state.data)" mode="aspectFill" aria-label="成外校园风光配图" />
+    <view v-else class="article-rule" aria-hidden="true" />
     <ArticleBody :body="state.data.body" />
     <!-- #ifdef MP-WEIXIN -->
     <text class="share-hint">点击右上角 · 转发给家人或朋友</text>
@@ -54,12 +56,13 @@ const scheduleItems = computed(() =>
 </template>
 
 <style scoped lang="scss">
+.campus-view { width: 100%; height: 46vw; max-height: 340px; border-radius: 8px; }
 .detail {
   display: flex;
   flex-direction: column;
   gap: $space-3;
   min-width: 0;
-  padding: $space-4 $space-3;
+  padding: 22px 18px;
   background: $surface;
   border-radius: $radius-md;
 }

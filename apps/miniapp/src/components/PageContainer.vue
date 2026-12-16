@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useMock } from '../lib/config'
-import { goBackOrHome } from '../lib/routes'
+import { goBackOrHome, openSearch } from '../lib/routes'
 
-const props = defineProps<{ title: string; back?: boolean }>()
+const props = defineProps<{ title: string; back?: boolean; home?: boolean }>()
 if (import.meta.env.DEV && !props.title) throw new Error('PageContainer requires a title.')
 
 let top = 0
@@ -21,22 +21,28 @@ if (systemSize > 16) fontScale = Math.min(systemSize / 16, 2)
 
 const frameStyle = { '--cfls-font-scale': String(fontScale) }
 const navStyle = { paddingTop: `${top}px` }
-const rowStyle = { minHeight: `${minHeight}px`, marginRight: `${trailing}px` }
+const rowStyle = { minHeight: `${minHeight}px`, marginRight: trailing ? `${trailing}px` : 'auto' }
 </script>
 
 <template>
-  <view class="page-frame" :style="frameStyle">
+  <view class="page-frame" :class="{ front: home }" :style="frameStyle">
     <view class="page-head" :style="navStyle">
       <view class="nav-row" :style="rowStyle">
         <button v-if="back" class="back-button" aria-label="返回" hover-class="back-pressed" @tap="goBackOrHome">
           <view class="back-arrow" aria-hidden="true" />
         </button>
-        <text class="page-title">{{ title }}</text>
-      </view>
-      <view class="environment">
-        <view class="environment-dot" aria-hidden="true" />
-        <text>测试环境·合成数据</text>
-        <text v-if="useMock" class="environment-mode">接口模拟</text>
+        <view v-if="home" class="identity">
+          <image class="wordmark" src="/static/campus/wordmark.png" mode="aspectFit" aria-label="成都外国语学校" />
+          <text class="division">国际部</text>
+        </view>
+        <text v-else class="page-title">{{ title }}</text>
+        <view class="environment">
+          <text>测试环境·合成数据</text>
+          <text v-if="useMock" class="environment-mode">接口模拟</text>
+        </view>
+        <button v-if="home" class="find" aria-label="搜索内容" hover-class="back-pressed" @tap="openSearch">
+          <view class="lens" />
+        </button>
       </view>
     </view>
     <view class="page-body"><slot /></view>
@@ -91,26 +97,35 @@ const rowStyle = { minHeight: `${minHeight}px`, marginRight: `${trailing}px` }
   border-left: 2px solid currentColor;
   transform: rotate(45deg);
 }
-.environment {
-  display: flex;
-  align-items: center;
-  gap: $space-1;
-  padding: $space-1 $space-4 $space-2;
-  color: $brand-ink;
-  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-  line-height: 1.35;
+.identity { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.wordmark { width: 150px; height: 40px; min-width: 0; }
+.division { flex: none; border-left: 1px solid #b8c4d2; padding-left: 10px; font-size: 15px; line-height: 1.2; font-weight: 650; }
+.nav-row { max-width: 760px; margin-left: auto; box-sizing: border-box; }
+.front .nav-row { padding: 8px 14px 8px 20px; }
+.environment { margin-left: auto; color: $text-secondary; font-size: 11px; white-space: nowrap; }
+.find { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; color: $text-primary; flex-shrink: 0; }
+.find::after { border: 0; }
+.lens { position: relative; width: 15px; height: 15px; border: 2px solid; border-radius: 50%; margin: -4px 4px 0 0; }
+.lens::after { position: absolute; content: ''; width: 9px; height: 2px; background: currentColor; transform: rotate(45deg); bottom: -4px; right: -7px; }
+.front .page-head { border-bottom: 0; }
+.front .page-body { padding: 0 0 24px; }
+@media (max-width: 480px) {
+  .front .nav-row { padding: 6px 6px 6px 14px; }
+  .wordmark { width: 122px; }
+  .identity { gap: 6px; }
+  .division { font-size: 13px; padding-left: 6px; }
+  .environment { font-size: 10px; }
 }
-.environment-dot {
-  flex: 0 0 $space-1;
-  height: $space-1;
-  border-radius: 50%;
-  background: $brand;
-}
+/* #ifdef MP-WEIXIN */
+.front .nav-row { flex-wrap: wrap; gap: 0; }
+.front .wordmark { width: 112px; }
+.front .environment { order: 3; width: 100%; }
+/* #endif */
 .environment-mode { margin-left: $space-2; }
 .page-body {
   box-sizing: border-box;
   width: 100%;
-  max-width: 1040rpx;
+  max-width: 760px;
   margin: 0 auto;
   padding: $space-3 $space-4 calc(#{$space-4} + env(safe-area-inset-bottom));
 }

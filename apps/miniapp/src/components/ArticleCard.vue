@@ -1,80 +1,65 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { ContentSummary } from '../api/public'
+import { articleTitle, campusPhoto } from '../lib/campus'
+import { typeLabel } from '../lib/feed'
 import { formatLocalTime } from '../lib/time'
 
-const props = defineProps<{ article: ContentSummary }>()
-const emit = defineEmits<{ tap: [id: string] }>()
-if (import.meta.env.DEV && !props.article) throw new Error('ArticleCard requires an article.')
-const timestamp = computed(() => formatLocalTime(props.article.publishedAt))
+const props = defineProps<{ article: ContentSummary; lead?: boolean; inFeed?: boolean }>()
+const photo = computed(() => campusPhoto(props.article))
+const date = computed(() => formatLocalTime(props.article.publishedAt).slice(0, 10).replace(/-/g, '.'))
 </script>
 
 <template>
-  <button class="article-card" hover-class="card-pressed" :aria-label="article.title" @tap.stop="emit('tap', article.id)">
+  <view class="article-card" :class="{ compact: inFeed }" hover-class="card-pressed">
     <view class="article-copy">
-      <text class="article-title">{{ article.title }}</text>
-      <text v-if="article.summary" class="article-summary">{{ article.summary }}</text>
+      <text class="article-title">{{ articleTitle(article) }}</text>
+      <text v-if="article.summary && !article.isDemo" class="article-summary">{{ article.summary }}</text>
       <view class="article-meta">
-        <text>{{ timestamp }}</text>
-        <text v-if="article.isDemo" class="demo-label">合成示例</text>
+        <text v-if="lead" class="latest">最新</text>
+        <text class="section">{{ typeLabel(article.type) }}</text>
+        <text class="date">{{ date }}</text>
       </view>
     </view>
-    <view class="article-chevron" aria-hidden="true" />
-  </button>
+    <image v-if="photo" class="thumb" mode="aspectFill" :src="photo" lazy-load aria-hidden="true" />
+  </view>
 </template>
 
 <style scoped lang="scss">
 .article-card {
   display: flex;
+  gap: 16px;
   align-items: center;
-  justify-content: space-between;
-  gap: $space-3;
-  width: 100%;
-  min-height: $tap-min-height;
-  padding: $space-3;
-  color: $text-primary;
-  text-align: left;
+  padding: 15px 14px;
   background: $surface;
-  border-radius: $radius-md;
+  border-radius: 10px;
+  text-align: left;
+  color: $text-primary;
 }
 .card-pressed { background: $brand-wash; }
 .article-copy { flex: 1; min-width: 0; }
-.article-title {
+.article-title, .article-summary {
   display: -webkit-box;
-  overflow: hidden;
-  font-size: calc(#{$font-title} * var(--cfls-font-scale, 1));
-  font-weight: 650;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-.article-summary {
-  display: block;
   overflow: hidden;
-  margin-top: $space-1;
-  color: $text-secondary;
-  font-size: calc(#{$font-body} * var(--cfls-font-scale, 1));
+  overflow-wrap: anywhere;
+  font-size: calc(17px * var(--cfls-font-scale, 1));
+  font-weight: 650;
   line-height: 1.45;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.article-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-1 $space-2;
-  margin-top: $space-1;
-  color: $text-secondary;
-  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-  line-height: 1.4;
+.article-summary { margin-top: 5px; color: $text-secondary; font-weight: 400; font-size: calc(14px * var(--cfls-font-scale, 1)); }
+.article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 12px; color: $text-secondary; font-size: calc(12px * var(--cfls-font-scale, 1)); line-height: 1.45; }
+.latest { color: #a44424; font-size: 11px; background: #fff1e7; border-radius: 3px; padding: 1px 5px; }
+.section { color: $brand-ink; }
+.date { display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
+.date::before { content: ''; width: 3px; height: 3px; background: #a6b4c2; border-radius: 50%; margin-right: 9px; }
+.thumb { flex: none; width: 32%; height: 19vw; max-height: 106px; border-radius: 7px; background: $bg-page; }
+@media (min-width: 560px) {
+  .article-title { font-size: calc(21px * var(--cfls-font-scale, 1)); }
+  .article-meta { font-size: 13px; margin-top: 17px; }
+  .thumb { width: 166px; }
+  .article-card { padding: 19px 18px; }
 }
-.demo-label { color: $brand-ink; }
-.article-chevron {
-  flex: 0 0 $space-1;
-  height: $space-1;
-  margin-right: $space-1;
-  border-top: 2px solid $brand-ink;
-  border-right: 2px solid $brand-ink;
-  transform: rotate(45deg);
-}
+.compact { padding-left: 0; padding-right: 0; border-radius: 0; }
 </style>

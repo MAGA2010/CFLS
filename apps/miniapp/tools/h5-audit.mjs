@@ -598,6 +598,11 @@ async function runEntry(context, entry, viewport) {
   return record
 }
 
+// The visible demo titles omit the synthetic prefix. Non-demo titles stay intact.
+function visibleTitle({ title, isDemo }) {
+  return isDemo ? title.replace(/^合成(?:新闻)?[：:]/, '') || title : title
+}
+
 function buildEntries(context) {
   const { baseline, fixtures, options } = context
   const entries = []
@@ -606,7 +611,7 @@ function buildEntries(context) {
     push('normal', {
       page: 'home',
       path: '/pages/home/index',
-      expect: ['学校发布', '成都外国语学校国际部', baseline.feedTitle],
+      expect: ['国际部', '测试环境·合成数据', '成外印象', '最新发布', baseline.feedTitle],
       home: 1,
     })
     push('normal', { page: 'catalog', path: '/pages/catalog/index', expect: ['搜索标题或摘要', '课程体系'] })
@@ -790,18 +795,18 @@ async function main() {
   // comes from the unfiltered public list, not from the news-only list.
   const feed = await listPublic(options, { page: 1, pageSize: 20 })
   if (!feed.data.length) fail('the synthetic API has no published content; seed it before auditing')
-  baseline.feedTitle = feed.data[0].title
+  baseline.feedTitle = visibleTitle(feed.data[0])
   const news = await listPublic(options, { type: 'news', page: 1, pageSize: 20 })
   if (!news.data.length) fail('the synthetic API has no published news; seed it before auditing')
   baseline.newsId = news.data[0].id
-  baseline.newsTitle = news.data[0].title
+  baseline.newsTitle = visibleTitle(news.data[0])
   const admissions = await listPublic(options, { type: 'admissions', page: 1, pageSize: 20 })
   if (!admissions.data.length) fail('the synthetic API has no published admissions content; seed it before auditing')
   baseline.admissionsId = admissions.data[0].id
-  baseline.admissionsTitle = admissions.data[0].title
+  baseline.admissionsTitle = visibleTitle(admissions.data[0])
   const union = await listPublic(options, { type: 'student_union', category: 'overview', page: 1, pageSize: 5 })
   if (!union.data.length) fail('the synthetic API has no published student union overview; seed it before auditing')
-  baseline.unionTitle = union.data[0].title
+  baseline.unionTitle = visibleTitle(union.data[0])
 
   const fixtures = { longToken: 'LONGTOKEN' + 'X'.repeat(32), emptyKeyword: '巡检空结果' + randomUUID().slice(0, 8) }
   const published = []

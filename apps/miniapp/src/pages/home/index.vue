@@ -1,25 +1,39 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref } from 'vue'
 import { onLoad, onPullDownRefresh, onReachBottom } from '@dcloudio/uni-app'
 import { canSubmitInquiry, publicApi } from '../../api'
 import AppButton from '../../components/AppButton.vue'
 import EmptyState from '../../components/EmptyState.vue'
 import ErrorState from '../../components/ErrorState.vue'
 import FeedCard from '../../components/FeedCard.vue'
+import type { ContentType } from '../../api/public'
+import { views } from '../../lib/campus'
 import LoadingSkeleton from '../../components/LoadingSkeleton.vue'
 import AppPageContainer from '../../components/PageContainer.vue'
 import { useContentList } from '../../composables/useContentList'
-import { feedIntro, feedNavTitle, feedPageSize, feedTitle } from '../../lib/feed'
-import { openDetail, openList, openSearch, route } from '../../lib/routes'
+import { feedNavTitle, feedPageSize } from '../../lib/feed'
+import { openList, route } from '../../lib/routes'
 
+const slide = ref(0)
+const filters: { title: string; type?: ContentType }[] = [
+  { title: '最新发布' }, { title: '学校介绍', type: 'school' },
+  { title: '课程体系', type: 'academics' }, { title: '招生信息', type: 'admissions' },
+  { title: '校园生活', type: 'campus' }, { title: '升学指导', type: 'outcomes' },
+]
+const active = ref(0)
 const { items, initialLoading, loadingMore, error, paginationError, hasMore, refresh, loadMore } =
-  useContentList((page) => publicApi.list({ page, pageSize: feedPageSize }))
+  useContentList((page) => {
+    const type = filters[active.value]?.type
+    return type ? publicApi.list({ type, page, pageSize: feedPageSize })
+      : publicApi.list({ page, pageSize: feedPageSize })
+  })
 
-const lead = computed(() => items.value[0])
-const rest = computed(() => items.value.slice(1))
-
-const isNews = (type: string) => type === 'news'
-const open = (id: string, type: string) => openDetail(id, isNews(type))
+function choose(index: number) {
+  if (index === active.value) return
+  active.value = index
+  items.value = []
+  void refresh()
+}
 
 onLoad(() => { void refresh() })
 onPullDownRefresh(async () => {
@@ -33,18 +47,30 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
 </script>
 
 <template>
-  <AppPageContainer :title="feedNavTitle">
+  <AppPageContainer :title="feedNavTitle" home>
     <view class="home">
-      <view class="masthead">
-        <view class="masthead-copy">
-          <text class="masthead-name">{{ feedTitle }}</text>
-          <text class="masthead-intro">{{ feedIntro }}</text>
-        </view>
-        <button class="search-entry" hover-class="search-pressed" aria-label="搜索内容" @tap="openSearch">
-          <view class="search-glass" aria-hidden="true" />
-          <text class="search-label">搜索</text>
+      <view class="gallery">
+        <swiper class="album" circular :current="slide" @change="slide = $event.detail.current">
+          <swiper-item v-for="photo in views" :key="photo.key">
+            <image class="photo" :src="'/static/campus/' + photo.key + '.jpg'" mode="aspectFill" :aria-label="photo.alt" />
+            <view class="caption">
+              <text class="eyebrow">成外印象</text>
+              <text class="headline">{{ photo.title }}</text>
+            </view>
+          </swiper-item>
+        </swiper>
+        <button class="next" aria-label="下一张校园照片" hover-class="pressed" @tap="slide = (slide + 1) % views.length">
+          <text>0{{ slide + 1 }}</text><text class="count"> / 0{{ views.length }}</text>
+          <view class="arrow" />
         </button>
       </view>
+      <scroll-view class="categories" scroll-x :show-scrollbar="false" :scroll-into-view="'cat-' + Math.max(0, active - 1)" scroll-with-animation>
+        <view class="tabs">
+          <button v-for="(filter, index) in filters" :id="'cat-' + index" :key="filter.title"
+            class="category" :class="{ selected: active === index }" :aria-pressed="active === index"
+            hover-class="pressed" @tap="choose(index)">{{ filter.title }}</button>
+        </view>
+      </scroll-view>
 
       <LoadingSkeleton v-if="initialLoading" variant="list" />
 
@@ -54,11 +80,8 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
 
       <template v-else>
         <view class="feed">
-          <view v-if="lead" class="feed-lead">
-            <FeedCard :article="lead" lead @tap="open(lead.id, lead.type)" />
-          </view>
-          <view v-for="item in rest" :key="item.id" class="feed-row">
-            <FeedCard :article="item" @tap="open(item.id, item.type)" />
+          <view v-for="(item, index) in items" :key="item.id" class="feed-row">
+            <FeedCard :article="item" :lead="index === 0 && active === 0" />
           </view>
         </view>
 
@@ -110,68 +133,68 @@ const showInquiry = (kind: 'consultation' | 'visit') => uni.navigateTo({ url: `$
 </template>
 
 <style scoped lang="scss">
-.home { display: flex; flex-direction: column; gap: $space-3; }
-
-.masthead {
-  position: relative;
+.home { display: flex; flex-direction: column; }
+.gallery { position: relative; background: #183960; }
+.album { height: 54vw; max-height: 324px; min-height: 184px; }
+.photo { display: block; width: 100%; height: 100%; }
+.caption {
+  position: absolute;
+  inset: 0;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: $space-3;
-  padding: $space-4;
-  overflow: hidden;
-  border-radius: $radius-md;
-  background: #183F9E;
-  color: $surface;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 5% 5%;
+  color: white;
+  background: linear-gradient(180deg, transparent 32%, rgba(4, 19, 42, .13) 50%, rgba(3, 18, 40, .87));
 }
-.masthead-copy { display: flex; flex-direction: column; gap: $space-1; min-width: 0; }
-.masthead-name {
-  font-size: calc(36rpx * var(--cfls-font-scale, 1));
-  font-weight: 700;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+.eyebrow { display: flex; align-items: center; gap: 9px; font-size: 12px; letter-spacing: 3px; }
+.eyebrow::before { content: ''; width: 22px; height: 2px; background: #f1c375; }
+.headline {
+  font: 700 24px/1.35 "Songti SC", "STSong", "SimSun", serif;
+  margin-top: 6px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 5px rgba(0,0,0,.25);
 }
-.masthead-intro {
-  color: #C9D8FF;
-  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-.search-entry {
+.next {
+  position: absolute;
+  right: 4%; bottom: 5%;
   display: flex;
-  flex: 0 0 auto;
   align-items: center;
-  gap: $space-1;
-  min-height: $tap-min-height;
-  margin: 0;
-  padding: 0 $space-3;
-  border: $border-hairline solid #A9C2FF;
-  border-radius: $radius-md;
-  background: #F2F5FF;
-  color: $brand-ink;
-  font-size: calc(#{$font-caption} * var(--cfls-font-scale, 1));
-  font-weight: 700;
-  line-height: 1.3;
+  padding: 0 6px;
+  height: 44px;
+  color: white;
+  background: transparent;
+  font: 600 14px/1 Georgia, serif;
+  letter-spacing: 1px;
 }
-.search-pressed { background: #D5E2FF; }
-.search-glass {
-  width: 22rpx;
-  height: 22rpx;
-  border: 2px solid currentColor;
-  border-radius: 50%;
+.count { margin-left: 4px; opacity: .8; font-size: 12px; }
+.arrow { margin-left: 10px; width: 8px; height: 8px; border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg); }
+.categories { width: 100%; background: white; border-bottom: 1px solid $border; }
+.tabs { display: inline-flex; justify-content: space-between; min-width: 100%; box-sizing: border-box; padding: 0 18px; gap: 23px; }
+.category {
+  flex-shrink: 0; position: relative; padding: 0; margin: 0; color: $text-secondary;
+  background: transparent; font-size: calc(15px * var(--cfls-font-scale, 1)); line-height: 52px;
 }
-
-.feed {
-  padding: 0 $space-3;
-  background: $surface;
-  border-radius: $radius-md;
+.selected { color: $brand-ink; font-weight: 700; }
+.selected::before { position: absolute; content: ''; left: 25%; right: 25%; height: 3px; bottom: 0; border-radius: 3px; background: $brand; }
+.feed { background: $surface; padding: 0 18px; }
+.feed-row + .feed-row { border-top: 1px solid $border; }
+.next::after, .category::after { border: 0; }
+.pressed { opacity: .72; }
+@media (max-width: 359px) {
+  .headline { font-size: 20px; letter-spacing: 0; }
+  .next { right: 2%; bottom: 3%; }
 }
-.feed-lead {
-  padding: $space-2 0 $space-3;
-  border-bottom: $border-hairline solid $border;
+@media (min-width: 560px) {
+  .headline { font-size: 34px; }
+  .caption { padding: 0 32px 26px; }
+  .next { bottom: 24px; font-size: 19px; }
+  .count { font-size: 15px; }
+  .tabs { padding: 0 30px; }
+  .category { font-size: 16px; line-height: 58px; }
+  .feed { padding: 0 30px; }
 }
-.feed-row + .feed-row { border-top: $border-hairline solid $border; }
-
+.browse, .admissions, .footnote { margin: 0 14px 12px; }
 .feed-foot {
   display: flex;
   align-items: center;
